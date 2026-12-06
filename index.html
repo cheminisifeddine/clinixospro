@@ -171,7 +171,17 @@ window.cxSendCapi = function(payload){
   .cx-os-opt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
   .cx-os-opt:has(input:checked){border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
   .cx-os-opt input{position:absolute;opacity:0;pointer-events:none}
-  .verified-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:600}
+  .verified-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:700}
+  .fb-pill{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .review-shot-btn{display:block;width:100%;padding:0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;cursor:zoom-in;position:relative;transition:border-color .15s,box-shadow .15s}
+  .review-shot-btn:hover{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.12)}
+  .review-shot-btn img{width:100%;height:190px;object-fit:cover;object-position:top center;display:block}
+  .review-shot-contain{background:#fff;padding:8px}
+  .review-shot-contain img{height:174px;object-fit:contain;object-position:center}
+  .review-shot-dark{background:#0b141a;padding:14px}
+  .review-shot-dark img{height:162px;object-fit:contain;object-position:center}
+  .review-zoom-tag{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:9999px;background:rgba(15,23,42,.82);color:#fff;font-size:10px;font-weight:600;letter-spacing:.01em}
+  .cx-trust-quote{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin-bottom:14px}
   .cx-footer-pad{padding-bottom:6.5rem}
   @media(min-width:640px){.cx-footer-pad{padding-bottom:2.5rem}}
   /* Exact Tailwind utilities absent from precompiled styles.css */
@@ -184,8 +194,8 @@ window.cxSendCapi = function(payload){
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://clinixospro.com/#website","url":"https://clinixospro.com/","name":"ClinixOS Pro","inLanguage":"fr-DZ"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://clinixospro.com/#organization","name":"ClinixOS Pro","url":"https://clinixospro.com/","logo":{"@type":"ImageObject","url":"https://clinixospro.com/img/logo-v2.webp"},"contactPoint":{"@type":"ContactPoint","telephone":"+213558495780","contactType":"customer support","areaServed":"DZ","availableLanguage":["fr"]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Pro","url":"https://clinixospro.com/","image":"https://clinixospro.com/img/promo-hero-poster.webp","description":"Logiciel de gestion de cabinet médical 100 % hors-ligne (conforme Loi 18-07) pour médecins en Algérie : ordonnances A5/A4 FR, Arabe RTL et Hybride, Base ANPP (+6 000 médicaments), dossiers patients, salle d'attente, caisse et 2 postes inclus (Médecin + Secrétaire/Infirmier en réseau local). Compatible Windows et Mac (Intel et Apple Silicon).","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11, macOS (Intel & Apple Silicon)","softwareVersion":"4.2","publisher":{"@id":"https://clinixospro.com/#organization"},"offers":{"@type":"Offer","price":"9900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/#checkout","priceValidUntil":"2027-12-31"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://clinixospro.com/#faq","inLanguage":"fr-DZ","mainEntity":[{"@type":"Question","name":"Comment marche la synchronisation 2 postes (Médecin + Secrétaire / Infirmier) sans Internet ?","acceptedAnswer":{"@type":"Answer","text":"Les 2 postes inclus communiquent en temps réel sur le réseau local (Wi-Fi ou câble Ethernet) de votre cabinet, sans connexion Internet. Le secrétariat gère l'accueil et la file d'attente pendant que vous consultez. Une extension à plus de 2 postes reste possible."}},{"@type":"Question","name":"Comment mettre à jour les nouveaux médicaments ANPP et le logiciel ?","acceptedAnswer":{"@type":"Answer","text":"La base algérienne ANPP (+6 000 médicaments) est intégrée hors-ligne avec recherche instantanée en 2 lettres et ordonnances A5/A4 en Français, Arabe RTL et Hybride. Vous pouvez ajouter des médicaments librement et bénéficier des mises à jour gratuites intégrées avec sauvegarde automatique SQLite."}},{"@type":"Question","name":"Est-il compatible Windows et Mac (Intel et Apple Silicon) ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Compatible Windows (7, 8, 10, 11) et macOS (Intel et Apple Silicon M1/M2/M3/M4), y compris en réseau local mixte. Sauvegarde et restauration en 1 clic sur clé USB incluses en cas de changement d'ordinateur."}},{"@type":"Question","name":"Mes dossiers patients sont-ils conformes à la Loi 18-07 ?","acceptedAnswer":{"@type":"Answer","text":"Oui. ClinixOS Pro est 100 % hors-ligne : vos données patients restent stockées uniquement au cabinet sur vos ordinateurs, sans serveur cloud externe, en conformité avec la Loi 18-07."}},{"@type":"Question","name":"Comment fonctionne la garantie satisfait ou remboursé 15 jours par BaridiMob ?","acceptedAnswer":{"@type":"Answer","text":"Testez ClinixOS Pro pendant 15 jours dans votre cabinet. S'il ne vous convient pas, un simple message WhatsApp avec votre RIP BaridiMob suffit pour un remboursement intégral des 9 900 DA par BaridiMob."}},{"@type":"Question","name":"Comment se passent la livraison clé USB dans les 58 wilayas et l'installation ?","acceptedAnswer":{"@type":"Answer","text":"Livraison rapide sur clé USB dans les 58 wilayas du samedi au jeudi. Vous ouvrez et vérifiez le colis avant de régler 9 900 DA en espèces à la livraison. L'assistance à l'installation sur WhatsApp et des vidéos pas-à-pas sont incluses."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Pro","url":"https://clinixospro.com/","image":"https://clinixospro.com/img/promo-hero-poster.webp","description":"Logiciel de gestion de cabinet médical 100 % hors-ligne (conforme Loi 18-07) pour médecins en Algérie : ordonnances A5/A4 FR, Arabe RTL et Hybride, Base ANPP (+6 000 médicaments), dossiers patients, salle d'attente, caisse et 2 postes inclus (Médecin + Secrétaire/Infirmier en réseau local). Compatible Windows 10/11 (64-bit) et macOS (Intel et Apple Silicon).","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 10 (64-bit), Windows 11 (64-bit), macOS (Intel & Apple Silicon)","softwareVersion":"4.2","publisher":{"@id":"https://clinixospro.com/#organization"},"offers":{"@type":"Offer","price":"9900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/#checkout","priceValidUntil":"2027-12-31"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://clinixospro.com/#faq","inLanguage":"fr-DZ","mainEntity":[{"@type":"Question","name":"Comment marche la synchronisation 2 postes (Médecin + Secrétaire / Infirmier) sans Internet ?","acceptedAnswer":{"@type":"Answer","text":"Les 2 postes inclus communiquent en temps réel sur le réseau local (Wi-Fi ou câble Ethernet) de votre cabinet, sans connexion Internet. Le secrétariat gère l'accueil et la file d'attente pendant que vous consultez. Une extension à plus de 2 postes reste possible."}},{"@type":"Question","name":"Comment mettre à jour les nouveaux médicaments ANPP et le logiciel ?","acceptedAnswer":{"@type":"Answer","text":"La base algérienne ANPP (+6 000 médicaments) est intégrée hors-ligne avec recherche instantanée en 2 lettres et ordonnances A5/A4 en Français, Arabe RTL et Hybride. Vous pouvez ajouter des médicaments librement et bénéficier des mises à jour gratuites intégrées avec sauvegarde automatique SQLite."}},{"@type":"Question","name":"Est-il compatible Windows 10/11 (64-bit) et macOS (Intel et Apple Silicon) ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Compatible Windows 10/11 (64-bit) et macOS (Intel et Apple Silicon M1/M2/M3/M4), y compris en réseau local mixte. Sauvegarde et restauration en 1 clic sur clé USB incluses en cas de changement d'ordinateur."}},{"@type":"Question","name":"Mes dossiers patients sont-ils conformes à la Loi 18-07 ?","acceptedAnswer":{"@type":"Answer","text":"Oui. ClinixOS Pro est 100 % hors-ligne : vos données patients restent stockées uniquement au cabinet sur vos ordinateurs, sans serveur cloud externe, en conformité avec la Loi 18-07."}},{"@type":"Question","name":"Comment fonctionne la garantie 15 jours satisfait ou remboursé par BaridiMob ?","acceptedAnswer":{"@type":"Answer","text":"Testez ClinixOS Pro pendant 15 jours dans votre cabinet. S'il ne vous convient pas, une confirmation rapide sur WhatsApp avec votre RIP BaridiMob suffit pour un remboursement intégral des 9 900 DA par BaridiMob."}},{"@type":"Question","name":"Comment se passent la livraison clé USB dans les 58 wilayas et l'installation ?","acceptedAnswer":{"@type":"Answer","text":"Livraison rapide 58 wilayas (48h Express, du samedi au jeudi). Vous ouvrez et vérifiez le colis avant de régler 9 900 DA en espèces à la livraison. L'assistance à l'installation sur WhatsApp et des vidéos pas-à-pas sont incluses."}}]}</script>
 <link rel="preconnect" href="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev" crossorigin/>
 <meta name="cx-version" content="2026-12-06-cro-v4"/>
 </head>
@@ -199,7 +209,7 @@ window.cxSendCapi = function(payload){
       <span id="brand-fb" class="hidden text-lg font-bold text-slate-900">ClinixOS Pro</span>
     </a>
     <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
-      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#workflow">Avantages</a>
+      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#temoignages">Avis médecins</a>
       <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#captures">Captures &amp; Démo</a>
       <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#tarif">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
       <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#faq">FAQ</a>
@@ -219,6 +229,7 @@ window.cxSendCapi = function(payload){
     </div>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-2">
+    <a href="#temoignages" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Avis médecins vérifiés</a>
     <a href="#workflow" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Avantages cabinet</a>
     <a href="#captures" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Captures &amp; Démo</a>
     <a href="#tarif" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
@@ -260,7 +271,7 @@ window.cxSendCapi = function(payload){
             <div>
               <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Licence à vie · 0 DA/mois</div>
               <div class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none mt-1 whitespace-nowrap">9&nbsp;900 <span class="text-base font-semibold text-slate-500">DA</span></div>
-              <div class="text-[11px] sm:text-xs text-slate-600 mt-1">Une seule fois · Clé USB · 58 wilayas (sam–jeu)</div>
+              <div class="text-[11px] sm:text-xs text-slate-600 mt-1">Une seule fois · Clé USB · 58 wilayas (48h Express, sam–jeu)</div>
             </div>
             <div class="text-right text-[11px] leading-snug text-slate-700">
               <div class="font-bold text-emerald-700">Paiement à la livraison</div>
@@ -310,7 +321,7 @@ window.cxSendCapi = function(payload){
           </div>
         </div>
         <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-          <span class="font-medium text-slate-700">Windows &amp; Mac (Intel + Apple Silicon)</span>
+          <span class="font-medium text-slate-700">Windows 10/11 (64-bit) &amp; macOS (Intel + Apple Silicon)</span>
           <a href="#captures" class="font-semibold text-blue-700 hover:underline whitespace-nowrap">6 écrans →</a>
         </div>
       </div>
@@ -318,13 +329,74 @@ window.cxSendCapi = function(payload){
   </div>
 </section>
 
-<!-- 2. PAIN -> WORKFLOW SPEED BLOCK -->
-<section id="workflow" class="bg-slate-50 border-y border-slate-200">
+<!-- 2. VERIFIED DOCTOR TESTIMONIALS (DIRECTLY AFTER HERO/DEMO) -->
+<section id="temoignages" class="bg-slate-50 border-y border-slate-200">
   <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Pensé pour le rythme réel des cabinets</span>
+      <span class="inline-block px-3.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">Preuves réelles · Captures authentiques</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Ce que disent les médecins <span class="text-blue-700">en Algérie</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Retours spontanés de praticiens qui utilisent ClinixOS Pro au cabinet. Cliquez sur une capture pour l'agrandir.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Card 1: Dr. Blaha Abderrahmane -->
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill fb-pill">✓ Avis vérifié Facebook</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Je vous remercie pour votre professionnalisme. Le logiciel est impeccable… Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. »</p>
+          <div class="text-xs font-bold text-slate-900">Dr. Blaha Abderrahmane</div>
+          <div class="text-[11px] text-slate-500">Chirurgien général · Échange entre confrères</div>
+        </div>
+        <button type="button" class="review-shot-btn" data-zoom-src="/img/reviews/review-blaha-full.webp" data-zoom-title="Avis vérifié Facebook — Dr. Blaha Abderrahmane (Chirurgien général)" aria-label="Agrandir la capture de l'avis Facebook du Dr. Blaha Abderrahmane">
+          <img src="/img/reviews/review-blaha-full.webp" alt="Capture authentique Facebook du Dr. Blaha Abderrahmane recommandant ClinixOS Pro" width="1056" height="1834" loading="lazy" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir l'échange</span>
+        </button>
+      </article>
+
+      <!-- Card 2: Ayoub Khelil -->
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill fb-pill">✓ Avis vérifié Facebook</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Votre logiciel est très facile à prendre en main, très intuitif. L'équipe est professionnelle, et ils ont récupéré ma base de données de mon ancien logiciel pour l'injecter dans ClinixOS. »</p>
+          <div class="text-xs font-bold text-slate-900">Ayoub Khelil</div>
+          <div class="text-[11px] text-slate-500">Praticien utilisateur · Prise en main &amp; migration</div>
+        </div>
+        <button type="button" class="review-shot-btn review-shot-contain" data-zoom-src="/img/reviews/review-ayoub.webp" data-zoom-title="Avis vérifié Facebook — Ayoub Khelil (Praticien utilisateur)" aria-label="Agrandir la capture de l'avis Facebook d'Ayoub Khelil">
+          <img src="/img/reviews/review-ayoub.webp" alt="Capture authentique Facebook d'Ayoub Khelil sur la facilité de ClinixOS Pro et la migration de sa base de données" width="1056" height="576" loading="lazy" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir l'avis</span>
+        </button>
+      </article>
+
+      <!-- Card 3: Cabinet médical WhatsApp -->
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill">✓ Retour client WhatsApp</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Merci à ClinixOS qui nous permet de consacrer plus de temps à nos patients et moins à la paperasse. Une interface claire, fiable et devenue indispensable à notre organisation. »</p>
+          <div class="text-xs font-bold text-slate-900">Cabinet médical</div>
+          <div class="text-[11px] text-slate-500">Utilisateur ClinixOS Pro · Organisation quotidienne</div>
+        </div>
+        <button type="button" class="review-shot-btn review-shot-dark" data-zoom-src="/img/reviews/review-whatsapp.webp" data-zoom-title="Retour client WhatsApp — Cabinet médical utilisateur ClinixOS Pro" aria-label="Agrandir la capture du retour client WhatsApp">
+          <img src="/img/reviews/review-whatsapp.webp" alt="Capture authentique anonymisée d'un retour client WhatsApp sur ClinixOS Pro" width="842" height="290" loading="lazy" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir</span>
+        </button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PAIN -> WORKFLOW SPEED BLOCK -->
+<section id="workflow" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Pensé pour le rythme réel des cabinets</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Moins d'administratif, <span class="text-blue-700">plus de sérénité en consultation</span></h2>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Fini les ordonnances manuscrites répétitives, les classeurs papier introuvables et les logiciels bloqués dès que la 4G ou l'ADSL coupe.</p>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed"><strong class="text-slate-900">2 à 3 minutes perdues × 30 patients = plus d'1 heure gâchée chaque jour</strong> à recopier des ordonnances et chercher des dossiers papier. ClinixOS Pro élimine ces frictions en local.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -440,7 +512,7 @@ window.cxSendCapi = function(payload){
           <svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <span>Tester la démo (demo.clinixospro.com)</span>
         </a>
-        <a href="https://www.youtube.com/playlist?list=PLFdPCyDifssU" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold transition-colors">
+        <a href="https://youtube.com/playlist?list=PLFdPCyDifssU&si=fc6oFpltseo6cCmS" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold transition-colors">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.2 3.3-6.2 3.3z"/></svg>
           <span>17 vidéos démo YouTube</span>
         </a>
@@ -449,21 +521,7 @@ window.cxSendCapi = function(payload){
   </div>
 </section>
 
-<!-- INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES -->
-<section id="temoignages" class="bg-slate-50 border-t border-slate-200 hidden">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Retours vérifiés</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Ce que disent les médecins <span class="text-blue-700">équipés en Algérie</span></h2>
-    </div>
-    <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-  </div>
-</section>
-<script>
-  /* INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES — ajoutez uniquement de VRAIS retours médecins vérifiés.
-     Format : { name, specialty, wilaya, quote, verified: true } */
-  window.CX_TESTIMONIALS = [];
-</script>
+<!-- Verified testimonials are rendered directly after the Hero section (#temoignages) -->
 
 <!-- 4. "POURQUOI 9 900 DA UNE SEULE FOIS ?" VALUE ANCHOR -->
 <section id="tarif" class="bg-slate-50 border-y border-slate-200">
@@ -524,7 +582,7 @@ window.cxSendCapi = function(payload){
           <span class="cx-step-badge">1</span>
           <h3 class="text-base font-bold text-slate-900">Commande sans paiement</h3>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">Remplissez le formulaire ci-dessous en 30 secondes sans carte bancaire ni avance. Notre équipe vous contacte pour confirmer l'adresse de livraison.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">Remplissez le formulaire ci-dessous en 30 secondes sans carte bancaire ni avance. Notre équipe effectue une <strong class="text-slate-900">confirmation rapide sur WhatsApp</strong> avant expédition.</p>
       </div>
 
       <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -532,7 +590,7 @@ window.cxSendCapi = function(payload){
           <span class="cx-step-badge">2</span>
           <h3 class="text-base font-bold text-slate-900">Clé USB 58 wilayas &amp; paiement à la livraison</h3>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>. Vous ouvrez le colis, vérifiez la clé USB, puis payez 9&nbsp;900&nbsp;DA en espèces.</p>
+        <p class="text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Livraison rapide 58 wilayas (48h Express, du samedi au jeudi)</strong>. Vous ouvrez le colis, vérifiez la clé USB, puis payez 9&nbsp;900&nbsp;DA en espèces.</p>
       </div>
 
       <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -540,7 +598,7 @@ window.cxSendCapi = function(payload){
           <span class="cx-step-badge">3</span>
           <h3 class="text-base font-bold text-slate-900">Installation assistée + Garantie 15j BaridiMob</h3>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">Installez sur Windows ou Mac grâce aux <strong class="text-slate-900">vidéos pas-à-pas et à l'assistance WhatsApp incluse</strong>. Testez 15 jours : remboursement intégral par BaridiMob si ça ne vous convient pas.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">Installez sur Windows 10/11 ou Mac grâce aux <strong class="text-slate-900">vidéos pas-à-pas et à l'assistance WhatsApp incluse</strong>. Testez 15 jours : remboursement intégral par BaridiMob si ça ne vous convient pas.</p>
       </div>
     </div>
 
@@ -560,17 +618,26 @@ window.cxSendCapi = function(payload){
     <div class="text-center max-w-2xl mx-auto mb-7">
       <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-2">Commande rapide · Paiement à la livraison</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Commandez votre clé USB. <span class="text-blue-700">Payez à la livraison.</span></h2>
-      <p class="text-sm text-slate-600">Aucun paiement en ligne. Livraison rapide dans les 58 wilayas (du samedi au jeudi) : vérifiez le colis, puis payez 9&nbsp;900&nbsp;DA.</p>
+      <p class="text-sm text-slate-600">Aucun paiement en ligne. Livraison rapide 58 wilayas (48h Express, du samedi au jeudi) : vérifiez le colis, puis payez 9&nbsp;900&nbsp;DA.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div id="checkout" class="lg:col-span-7 bg-white p-5 sm:p-7 rounded-xl border border-slate-200">
+        <!-- Compact 1-quote verified trust strip right above COD form -->
+        <div class="cx-trust-quote">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">✓ Avis vérifié Facebook</span>
+            <a href="#temoignages" class="text-[11px] font-semibold text-blue-700 hover:underline">Voir les 3 captures →</a>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-snug">« Le logiciel est impeccable… Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. » <strong class="text-slate-900">— Dr. Blaha Abderrahmane, Chirurgien général</strong></p>
+        </div>
+
         <form id="order-form" action="https://script.google.com/macros/s/AKfycbzvjQ9Yjm-oIrKqz1Ii1-XiCvNATamySYDrSEk1Pc0XEcdCBSXVmcVzgD-YoykESeS35w/exec" method="POST" novalidate class="space-y-4">
           <input type="hidden" name="product" value="ClinixOS Pro - Cle USB"/>
           <input type="hidden" id="order-price-input" name="price" value="9900"/>
           <input type="hidden" name="original_price" value="35000"/>
           <input type="hidden" name="payment" value="COD"/>
-          <input type="hidden" name="carrier" value="Livraison Rapide 58 wilayas (Sam-Jeu)"/>
+          <input type="hidden" name="carrier" value="Livraison rapide 58 wilayas (48h Express, du samedi au jeudi)"/>
           <input type="hidden" id="specialty" name="specialty" value="Médecine Générale"/>
           <input type="hidden" id="phone2" name="phone2" value=""/>
           <input type="hidden" id="promo_code" name="promo_code" value=""/>
@@ -617,8 +684,8 @@ window.cxSendCapi = function(payload){
           </div>
 
           <div>
-            <label for="address" class="block text-xs font-semibold text-slate-900 mb-1.5">Adresse / Nom du cabinet <span class="text-slate-500 font-normal">(optionnel)</span></label>
-            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Quartier, nom du cabinet ou repère (ou à confirmer par appel)" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
+            <label for="address" class="block text-xs font-semibold text-slate-900 mb-1.5">Adresse du cabinet <span class="text-slate-500 font-normal">(optionnel — cabinet ou repère)</span></label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Quartier, nom du cabinet ou repère (confirmé sur WhatsApp)" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
           </div>
 
           <div>
@@ -644,7 +711,7 @@ window.cxSendCapi = function(payload){
           </div>
 
           <p class="text-[11px] text-slate-500 leading-relaxed text-center">
-            Confirmation par appel ou WhatsApp avant expédition. Vos données restent confidentielles.
+            Confirmation rapide sur WhatsApp avant expédition. Vos données restent confidentielles.
             <a class="underline hover:underline text-slate-700" href="legal.html#confidentialite">Politique de confidentialité</a>.
           </p>
           <div id="confirmation-message" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-center"></div>
@@ -669,7 +736,7 @@ window.cxSendCapi = function(payload){
               <span class="font-semibold text-slate-900 whitespace-nowrap">9&nbsp;900&nbsp;DA</span>
             </div>
             <div class="flex items-center justify-between gap-3 text-slate-700">
-              <span>Livraison 58 wilayas (sam–jeu)</span>
+              <span>Livraison rapide 58 wilayas (48h Express, sam–jeu)</span>
               <span class="font-semibold text-emerald-700 uppercase text-xs">Incluse</span>
             </div>
             <div class="flex items-center justify-between gap-3 text-slate-700">
@@ -690,7 +757,7 @@ window.cxSendCapi = function(payload){
             <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Base ANPP (+6&nbsp;000 méd.) · Ordonnances A5/A4 FR, Arabe RTL &amp; Hybride</span></li>
             <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>2 postes en réseau local (Médecin + Secrétaire/Infirmier)</span></li>
             <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>100&nbsp;% hors-ligne (Loi 18-07) · Sauvegarde automatique SQLite</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Compatible Windows &amp; Mac (Intel + Apple Silicon)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Compatible Windows 10/11 (64-bit) &amp; macOS (Intel et Apple Silicon)</span></li>
             <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Assistance installation WhatsApp + vidéos pas-à-pas incluses</span></li>
           </ul>
         </div>
@@ -734,10 +801,10 @@ window.cxSendCapi = function(payload){
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
         <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
-          <span>3. Compatible Windows et Mac (Intel + Apple Silicon) ?</span>
+          <span>3. Compatible Windows 10/11 (64-bit) et macOS (Intel et Apple Silicon) ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> ClinixOS Pro fonctionne sur Windows (7, 8, 10, 11) et sur <strong class="text-slate-900">macOS (Intel et Apple Silicon M1/M2/M3/M4)</strong>, y compris en réseau local mixte (ex. Mac en salle de consultation + PC Windows à l'accueil). La sauvegarde et restauration en 1 clic sur clé USB sont incluses si vous changez de PC.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> ClinixOS Pro fonctionne sur <strong class="text-slate-900">Windows 10/11 (64-bit) &amp; macOS (Intel et Apple Silicon M1/M2/M3/M4)</strong>, y compris en réseau local mixte (ex. Mac en salle de consultation + PC Windows à l'accueil). La sauvegarde et restauration en 1 clic sur clé USB sont incluses si vous changez de PC.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
@@ -753,7 +820,7 @@ window.cxSendCapi = function(payload){
           <span>5. Comment fonctionne le remboursement 15 jours par BaridiMob ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous disposez de <strong class="text-slate-900">15 jours calendaires</strong> après réception pour tester ClinixOS Pro au cabinet. Si le logiciel ne vous convient pas, envoyez un simple message sur WhatsApp (<strong class="text-slate-900">0558 495 780</strong>) avec votre nom et votre RIP BaridiMob : nous vous remboursons les <strong class="text-slate-900">9&nbsp;900&nbsp;DA intégralement par BaridiMob</strong>.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous disposez de <strong class="text-slate-900">15 jours calendaires</strong> après réception pour tester ClinixOS Pro au cabinet. Si le logiciel ne vous convient pas, une <strong class="text-slate-900">confirmation rapide sur WhatsApp</strong> (<strong class="text-slate-900">0558 495 780</strong>) avec votre nom et votre RIP BaridiMob suffit : nous vous remboursons les <strong class="text-slate-900">9&nbsp;900&nbsp;DA intégralement par BaridiMob</strong>.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
@@ -761,7 +828,7 @@ window.cxSendCapi = function(payload){
           <span>6. Livraison sur clé USB dans les 58 wilayas et assistance à l'installation ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>, au cabinet ou à domicile. Vous ouvrez et vérifiez le colis avant de régler 9&nbsp;900&nbsp;DA en espèces. L'installation est guidée par nos <strong class="text-slate-900">vidéos pas-à-pas et notre assistance WhatsApp incluse</strong>.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Livraison rapide 58 wilayas (48h Express, du samedi au jeudi)</strong>, au cabinet ou à domicile, après confirmation rapide sur WhatsApp. Vous ouvrez et vérifiez le colis avant de régler 9&nbsp;900&nbsp;DA en espèces. L'installation est guidée par nos <strong class="text-slate-900">vidéos pas-à-pas et notre assistance WhatsApp incluse</strong>.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
@@ -815,7 +882,7 @@ window.cxSendCapi = function(payload){
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-2">Support praticiens</h3>
         <ul class="space-y-1.5 text-xs text-slate-600">
           <li><a class="inline-flex items-center min-h-[36px] hover:text-emerald-700 font-medium" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener">WhatsApp : 0558 495 780</a></li>
-          <li>Livraison rapide 58 wilayas (samedi au jeudi)</li>
+          <li>Livraison rapide 58 wilayas (48h Express, du samedi au jeudi)</li>
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="https://demo.clinixospro.com" target="_blank" rel="noopener">Démo interactive</a></li>
         </ul>
       </div>
@@ -984,6 +1051,13 @@ window.cxSendCapi = function(payload){
     });
     galView.addEventListener('click', function(){ openLb(lbSel.src, lbSel.alt, lbSel.title); });
   }
+
+  /* Verified review screenshots open in the zoomable lightbox */
+  document.querySelectorAll('.review-shot-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openLb(btn.getAttribute('data-zoom-src'), btn.getAttribute('aria-label') || 'Avis vérifié', btn.getAttribute('data-zoom-title') || 'Avis vérifié');
+    });
+  });
 
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lb-img');
