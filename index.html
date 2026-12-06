@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Logiciel de cabinet médical en Algérie (Hors-ligne) | ClinixOS Pro</title>
-<meta name="description" content="ClinixOS Pro : logiciel de cabinet médical 100% hors-ligne (Loi 18-07). Ordonnances A5 FR/AR en 3 sec, Base ANPP (+6 000 médicaments), 2 postes inclus. 9 900 DA à vie, livraison 48h (58 wilayas), paiement à la livraison, garantie 15j BaridiMob."/>
+<title>ClinixOS Pro — Logiciel cabinet médical hors-ligne Algérie</title>
+<meta name="description" content="Logiciel cabinet médical 100% hors-ligne (Loi 18-07) : ordonnances A5 ANPP, 2 postes LAN, Windows & Mac. 9 900 DA à vie, 58 wilayas, garantie 15j BaridiMob."/>
 <meta name="author" content="ClinixOS Pro"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <meta name="theme-color" content="#1D4ED8"/>
 <meta property="og:site_name" content="ClinixOS Pro"/>
-<meta property="og:title" content="Médecin en Algérie ? Votre cabinet en ordre en 10 minutes | ClinixOS Pro"/>
-<meta property="og:description" content="Ordonnances A5 en 3 sec (FR/AR), Base ANPP (+6 000 médicaments), 2 postes inclus, 100% hors-ligne (Loi 18-07). 9 900 DA licence à vie · Livraison 48h · Garantie 15j BaridiMob."/>
+<meta property="og:title" content="ClinixOS Pro — Logiciel de cabinet médical hors-ligne en Algérie"/>
+<meta property="og:description" content="Ordonnances A5/A4 ANPP (+6 000 médicaments) en moins de 10 sec (FR/AR/Hybride), 2 postes inclus en LAN, 100 % hors-ligne (Loi 18-07). 9 900 DA à vie · Garantie 15j BaridiMob."/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="fr_DZ"/>
 <meta property="og:url" content="https://clinixospro.com/"/>
@@ -20,8 +20,8 @@
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:alt" content="ClinixOS Pro — logiciel de gestion de cabinet médical hors-ligne en Algérie"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Médecin en Algérie ? Votre cabinet en ordre en 10 minutes | ClinixOS Pro"/>
-<meta name="twitter:description" content="Ordonnances A5 en 3 sec (FR/AR), Base ANPP, 2 postes inclus, 100% hors-ligne (Loi 18-07). 9 900 DA licence à vie, livraison 48h, garantie 15j BaridiMob."/>
+<meta name="twitter:title" content="ClinixOS Pro — Logiciel cabinet médical hors-ligne Algérie"/>
+<meta name="twitter:description" content="Ordonnances A5 ANPP, 2 postes inclus, 100 % hors-ligne (Loi 18-07), Windows & Mac. 9 900 DA licence à vie, 58 wilayas, garantie 15j BaridiMob."/>
 <meta name="twitter:image" content="https://clinixospro.com/img/og-1200x630.jpg"/>
 <meta name="twitter:image:alt" content="ClinixOS Pro — logiciel de gestion de cabinet médical en Algérie"/>
 <link rel="canonical" href="https://clinixospro.com/"/>
@@ -61,8 +61,7 @@ window.cxCookie = function(name){
   } catch(e){ return ''; }
 };
 window.cxSendCapi = function(payload){
-  /* Strictly non-blocking: uses sendBeacon or fire-and-forget keepalive fetch.
-     A CAPI/network error NEVER blocks or slows down the user or order form. */
+  /* Strictly non-blocking: uses sendBeacon or fire-and-forget keepalive fetch. */
   try {
     var fbc = window.cxCookie('_fbc');
     if (!fbc) {
@@ -105,41 +104,40 @@ window.cxSendCapi = function(payload){
     src:url('/fonts/inter-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
   html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
   @media(min-width:768px){body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}}
   section{scroll-margin-top:80px}
+  #checkout{scroll-margin-top:84px}
   select.fld-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;appearance:none;-webkit-appearance:none}
-  #sticky-cta{transform:translateY(110%);transition:transform .28s ease}
+  #sticky-cta{transform:translateY(115%);transition:transform .28s ease}
   #sticky-cta.show{transform:translateY(0)}
-  /* Floating WhatsApp pre-purchase button: visible on both desktop and mobile,
-     lifts cleanly above #sticky-cta (.wa-lifted) so it NEVER overlaps the CTA bar. */
   #wa-float{position:fixed;right:16px;bottom:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;
-    height:48px;padding:0 16px;border-radius:9999px;background:#16A34A;color:#fff;font-size:13px;font-weight:700;
-    box-shadow:0 6px 20px rgba(15,23,42,.22);border:1px solid #15803D;text-decoration:none;
+    min-height:46px;padding:0 16px;border-radius:9999px;background:#15803D;color:#fff;font-size:13px;font-weight:700;
+    box-shadow:0 8px 22px rgba(15,23,42,.22);border:1px solid #166534;text-decoration:none;
     transition:bottom .28s ease,opacity .2s ease,transform .2s ease}
-  #wa-float:hover{background:#15803D;transform:translateY(-1px)}
-  #wa-float.wa-lifted{bottom:96px}
-  #wa-float.wa-hidden{opacity:0;pointer-events:none;transform:scale(.85)}
-  #wa-float svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+  #wa-float:hover{background:#166534;transform:translateY(-1px)}
+  #wa-float.wa-lifted{bottom:90px}
+  #wa-float.wa-hidden{opacity:0;pointer-events:none;transform:scale(.88)}
+  #wa-float svg{width:19px;height:19px;fill:#fff;flex-shrink:0}
   @media(max-width:640px){
-    #wa-float{right:12px;bottom:16px;height:42px;padding:0 13px;font-size:12px;gap:6px}
-    #wa-float.wa-lifted{bottom:92px}
+    #wa-float{right:12px;bottom:16px;min-height:44px;padding:0 14px;font-size:12px;gap:6px}
+    #wa-float.wa-lifted{bottom:86px}
     #wa-float svg{width:17px;height:17px}
   }
+  .cx-dot{width:7px;height:7px;border-radius:9999px;background:#047857;display:inline-block;flex-shrink:0}
   .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
   .faq-icon{transition:transform .25s ease}
   .q-open .faq-icon{transform:rotate(180deg)}
   svg.lucide{flex-shrink:0}
-  .field-invalid{border-color:rgb(239 68 68);box-shadow:0 0 0 2px rgb(254 202 202)}
-  .win11{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(2,32,71,.10)}
-  .win11-bar{display:flex;align-items:stretch;justify-content:space-between;height:38px;background:linear-gradient(#fcfcfc,#f3f3f3);border-bottom:1px solid rgba(226,232,240,.9);user-select:none;-webkit-user-select:none}
-  .win11-title{display:flex;align-items:center;gap:8px;padding-left:12px;min-width:0;font-size:12px;font-weight:500;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .field-invalid{border-color:#dc2626 !important;box-shadow:0 0 0 2px #fecaca}
+  .field-valid{border-color:#059669 !important}
+  .win11{background:#fff;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;box-shadow:0 12px 36px rgba(15,23,42,.10)}
+  .win11-bar{display:flex;align-items:stretch;justify-content:space-between;height:36px;background:linear-gradient(#fcfcfc,#f1f5f9);border-bottom:1px solid #e2e8f0;user-select:none;-webkit-user-select:none}
+  .win11-title{display:flex;align-items:center;gap:8px;padding-left:12px;min-width:0;font-size:12px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .win11-title > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .win11-count{align-self:center;margin-right:6px;padding:2px 10px;border-radius:9999px;background:#eef2f7;border:1px solid #e2e8f0;font-size:11px;font-weight:600;color:#475569;white-space:nowrap;flex-shrink:0}
+  .win11-count{align-self:center;margin-right:8px;padding:2px 10px;border-radius:9999px;background:#eef2f7;border:1px solid #e2e8f0;font-size:11px;font-weight:600;color:#475569;white-space:nowrap;flex-shrink:0}
   .win11-right{display:flex;align-items:stretch}
-  .win11-pill{align-self:center;margin-right:6px}
-  .win11-btns{display:flex;align-items:stretch}
-  .win11-btn{width:42px;display:flex;align-items:center;justify-content:center;color:#334155}
+  .win11-pill{align-self:center;margin-right:8px}
   @media(max-width:430px){.win11-pill{display:none}}
   .hero-video-wrap{position:relative;cursor:pointer;background:#f8fafc}
   .hero-video-wrap video{display:block;width:100%;height:auto}
@@ -149,152 +147,157 @@ window.cxSendCapi = function(payload){
   .cta-long{display:none}
   .cta-short{display:inline}
   @media(min-width:640px){.cta-long{display:inline}.cta-short{display:none}}
-  #checkout{scroll-margin-top:80px}
-  .h-16{height:4rem}
-  .bg-blue-50{background-color:#eff6ff}
-  .text-blue-300{color:#93c5fd}
-  .text-red-600{color:#dc2626}
-  .border-2{border-width:2px}
-  .hero-h1{overflow-wrap:anywhere}
-  @media(max-width:390px){.hero-h1{font-size:1.78rem;line-height:1.15}}
   @media(max-width:360px){#burger{display:none}}
+  .cx-sec{padding-top:2.75rem;padding-bottom:2.75rem}
+  @media(min-width:768px){.cx-sec{padding-top:4rem;padding-bottom:4rem}}
+  .cx-hero-wrap{padding-top:1rem;padding-bottom:1.5rem}
+  @media(min-width:768px){.cx-hero-wrap{padding-top:2.5rem;padding-bottom:3rem}}
+  .cx-h1{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+  @media(min-width:640px){.cx-h1{font-size:2.75rem;line-height:1.1}}
+  .cx-proof-strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .cx-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9999px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;font-weight:600;color:#0f172a}
+  .cx-pill-em{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .cx-btn-tap{min-height:44px}
+  .cx-micro-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .cx-micro-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:background .15s ease,border-color .15s ease}
+  .cx-micro-demo{background:#fff;border:1px solid #cbd5e1;color:#1e293b}
+  .cx-micro-demo:hover{border-color:#1d4ed8;color:#1d4ed8}
+  .cx-micro-wa{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .cx-micro-wa:hover{background:#d1fae5}
+  .cx-step-badge{width:32px;height:32px;border-radius:9999px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cx-vs-bad{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px}
+  .cx-vs-good{background:#f0f7ff;border:2px solid #1d4ed8;border-radius:12px;padding:20px}
+  .cx-os-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cx-os-opt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+  .cx-os-opt:has(input:checked){border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
+  .cx-os-opt input{position:absolute;opacity:0;pointer-events:none}
   .verified-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:600}
-  .micro-trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin-top:10px;font-size:12px;font-weight:600;color:#334155}
-  .micro-trust span{display:inline-flex;align-items:center;gap:4px}
-  .micro-trust .ok{color:#059669}
-  .compact-sec{padding-top:2.75rem;padding-bottom:2.75rem}
-  @media(min-width:768px){.compact-sec{padding-top:4.25rem;padding-bottom:4.25rem}}
+  .cx-footer-pad{padding-bottom:6.5rem}
+  @media(min-width:640px){.cx-footer-pad{padding-bottom:2.5rem}}
   /* Exact Tailwind utilities absent from precompiled styles.css */
-  .p-3\.5{padding:.875rem}.p-5{padding:1.25rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}
-  .py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}
-  .pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pb-20{padding-bottom:5rem}
-  .mt-2\.5{margin-top:.625rem}.mt-3\.5{margin-top:.875rem}
-  .bg-emerald-700{background-color:#047857}.border-blue-200{border-color:#bfdbfe}.text-slate-800{color:#1e293b}
-  .gap-x-3{column-gap:.75rem}.gap-y-2{row-gap:.5rem}.whitespace-nowrap{white-space:nowrap}
+  .h-16{height:4rem}.bg-blue-50{background-color:#eff6ff}.text-blue-300{color:#93c5fd}.text-red-600{color:#dc2626}.border-2{border-width:2px}.border-blue-200{border-color:#bfdbfe}.text-slate-800{color:#1e293b}.whitespace-nowrap{white-space:nowrap}
+  .p-3\.5{padding:.875rem}.p-5{padding:1.25rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.pt-3{padding-top:.75rem}.mt-2\.5{margin-top:.625rem}
   .relative{position:relative}.absolute{position:absolute}.left-2{left:.5rem}.right-2{right:.5rem}.top-1\/2{top:50%}.-translate-y-1\/2{transform:translateY(-50%)}.h-24{height:6rem}.select-none{user-select:none}.bg-black\/50{background-color:rgb(0 0 0 / .5)}.hover\:bg-black\/70:hover{background-color:rgb(0 0 0 / .7)}
   .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}
-  @media(min-width:640px){.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:pb-8{padding-bottom:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}
-  @media(min-width:768px){.md\:pt-12{padding-top:3rem}.md\:pb-12{padding-bottom:3rem}.md\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:gap-4{gap:1rem}.md\:h-9{height:2.25rem}.md\:inline-flex{display:inline-flex}}
+  @media(min-width:640px){.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}
+  @media(min-width:768px){.md\:h-9{height:2.25rem}.md\:inline-flex{display:inline-flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://clinixospro.com/#website","url":"https://clinixospro.com/","name":"ClinixOS Pro","inLanguage":"fr-DZ"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://clinixospro.com/#organization","name":"ClinixOS Pro","url":"https://clinixospro.com/","logo":{"@type":"ImageObject","url":"https://clinixospro.com/img/logo-v2.png"},"contactPoint":{"@type":"ContactPoint","telephone":"+213558495780","contactType":"customer support","areaServed":"DZ","availableLanguage":["fr"]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Pro","url":"https://clinixospro.com/","image":"https://clinixospro.com/img/promo-hero-poster.webp","description":"Logiciel de gestion de cabinet médical 100% hors-ligne (conforme Loi 18-07) pour médecins en Algérie : ordonnances A5 FR/AR en 3 secondes, Base ANPP (+6 000 médicaments), dossiers patients, salle d'attente, caisse et 2 postes inclus (Médecin + Secrétaire en LAN).","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11, macOS","softwareVersion":"4.2","publisher":{"@id":"https://clinixospro.com/#organization"},"offers":{"@type":"Offer","price":"9900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/#checkout","priceValidUntil":"2027-12-31"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://clinixospro.com/#faq","inLanguage":"fr-DZ","mainEntity":[{"@type":"Question","name":"1. Ai-je besoin d'une connexion Internet ? Est-ce conforme à la Loi 18-07 ?","acceptedAnswer":{"@type":"Answer","text":"Non. ClinixOS Pro fonctionne à 100% hors-ligne sur votre PC, sans serveur externe. Vos dossiers patients restent strictement privés dans votre cabinet, en conformité avec la Loi 18-07."}},{"@type":"Question","name":"2. La licence 9 900 DA est-elle vraiment à vie sans abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Vous payez 9 900 DA une seule fois à la livraison : 0 DA/mois, aucun renouvellement annuel et 2 postes inclus (Médecin + Secrétaire)."}},{"@type":"Question","name":"3. Comment fonctionne la base ANPP et l'ordonnance A5 FR/AR en 3 secondes ?","acceptedAnswer":{"@type":"Answer","text":"La base de +6 000 médicaments algériens (ANPP) est intégrée hors-ligne. Vous tapez 2 lettres, choisissez la posologie en 1 clic et imprimez votre ordonnance A5 en Français, Arabe RTL ou Hybride en 3 secondes."}},{"@type":"Question","name":"4. Comment se fait la synchronisation Médecin + Secrétaire ?","acceptedAnswer":{"@type":"Answer","text":"Les 2 postes inclus communiquent directement via le réseau local (LAN) de votre cabinet, même sans Internet. La secrétaire gère les arrivées et vous voyez la file d'attente et les dossiers en temps réel."}},{"@type":"Question","name":"5. Comment se passent la livraison en 48h et le paiement ?","acceptedAnswer":{"@type":"Answer","text":"Votre clé USB ClinixOS Pro est livrée en 48h ouvrées dans les 58 wilayas. Vous ne payez rien à l'avance : vous ouvrez le colis, vérifiez votre clé USB, puis payez 9 900 DA en espèces à la livraison."}},{"@type":"Question","name":"6. Et si le logiciel ne me convient pas ?","acceptedAnswer":{"@type":"Answer","text":"Vous bénéficiez d'une garantie 15 jours satisfait ou remboursé via BaridiMob. Testez ClinixOS Pro dans votre cabinet pendant 15 jours : s'il ne vous convient pas, un message WhatsApp suffit pour un remboursement intégral par BaridiMob."}},{"@type":"Question","name":"7. Compatible Windows 7 / 10 / 11, Mac et changement de PC ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Compatible Windows 7, 8, 10, 11 et macOS (y compris en réseau local mixte). Un module de sauvegarde et restauration en 1 clic sur clé USB est inclus si vous changez d'ordinateur."}},{"@type":"Question","name":"8. Puis-je migrer mes anciens dossiers ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La migration d'anciens dossiers (EasyDoc, Daoini, Excel…) est proposée sur devis après votre commande via WhatsApp. Le pack logiciel reste à 9 900 DA une seule fois."}}]}</script>
-<link rel="preconnect" href="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev" crossorigin>
-<meta name="cx-version" content="2026-12-06-cro-v3"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://clinixospro.com/#organization","name":"ClinixOS Pro","url":"https://clinixospro.com/","logo":{"@type":"ImageObject","url":"https://clinixospro.com/img/logo-v2.webp"},"contactPoint":{"@type":"ContactPoint","telephone":"+213558495780","contactType":"customer support","areaServed":"DZ","availableLanguage":["fr"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Pro","url":"https://clinixospro.com/","image":"https://clinixospro.com/img/promo-hero-poster.webp","description":"Logiciel de gestion de cabinet médical 100 % hors-ligne (conforme Loi 18-07) pour médecins en Algérie : ordonnances A5/A4 FR, Arabe RTL et Hybride, Base ANPP (+6 000 médicaments), dossiers patients, salle d'attente, caisse et 2 postes inclus (Médecin + Secrétaire/Infirmier en réseau local). Compatible Windows et Mac (Intel et Apple Silicon).","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11, macOS (Intel & Apple Silicon)","softwareVersion":"4.2","publisher":{"@id":"https://clinixospro.com/#organization"},"offers":{"@type":"Offer","price":"9900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/#checkout","priceValidUntil":"2027-12-31"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://clinixospro.com/#faq","inLanguage":"fr-DZ","mainEntity":[{"@type":"Question","name":"Comment marche la synchronisation 2 postes (Médecin + Secrétaire / Infirmier) sans Internet ?","acceptedAnswer":{"@type":"Answer","text":"Les 2 postes inclus communiquent en temps réel sur le réseau local (Wi-Fi ou câble Ethernet) de votre cabinet, sans connexion Internet. Le secrétariat gère l'accueil et la file d'attente pendant que vous consultez. Une extension à plus de 2 postes reste possible."}},{"@type":"Question","name":"Comment mettre à jour les nouveaux médicaments ANPP et le logiciel ?","acceptedAnswer":{"@type":"Answer","text":"La base algérienne ANPP (+6 000 médicaments) est intégrée hors-ligne avec recherche instantanée en 2 lettres et ordonnances A5/A4 en Français, Arabe RTL et Hybride. Vous pouvez ajouter des médicaments librement et bénéficier des mises à jour gratuites intégrées avec sauvegarde automatique SQLite."}},{"@type":"Question","name":"Est-il compatible Windows et Mac (Intel et Apple Silicon) ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Compatible Windows (7, 8, 10, 11) et macOS (Intel et Apple Silicon M1/M2/M3/M4), y compris en réseau local mixte. Sauvegarde et restauration en 1 clic sur clé USB incluses en cas de changement d'ordinateur."}},{"@type":"Question","name":"Mes dossiers patients sont-ils conformes à la Loi 18-07 ?","acceptedAnswer":{"@type":"Answer","text":"Oui. ClinixOS Pro est 100 % hors-ligne : vos données patients restent stockées uniquement au cabinet sur vos ordinateurs, sans serveur cloud externe, en conformité avec la Loi 18-07."}},{"@type":"Question","name":"Comment fonctionne la garantie satisfait ou remboursé 15 jours par BaridiMob ?","acceptedAnswer":{"@type":"Answer","text":"Testez ClinixOS Pro pendant 15 jours dans votre cabinet. S'il ne vous convient pas, un simple message WhatsApp avec votre RIP BaridiMob suffit pour un remboursement intégral des 9 900 DA par BaridiMob."}},{"@type":"Question","name":"Comment se passent la livraison clé USB dans les 58 wilayas et l'installation ?","acceptedAnswer":{"@type":"Answer","text":"Livraison rapide sur clé USB dans les 58 wilayas du samedi au jeudi. Vous ouvrez et vérifiez le colis avant de régler 9 900 DA en espèces à la livraison. L'assistance à l'installation sur WhatsApp et des vidéos pas-à-pas sont incluses."}}]}</script>
+<link rel="preconnect" href="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev" crossorigin/>
+<meta name="cx-version" content="2026-12-06-cro-v4"/>
 </head>
 <body class="bg-white text-slate-900 antialiased">
 
+<!-- HEADER -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
   <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
-    <a href="/" class="flex items-center gap-2 shrink-0" aria-label="ClinixOS Pro — Accueil">
-      <img src="/img/logo-v2.webp" alt="ClinixOS" width="400" height="100" fetchpriority="high" decoding="async" class="h-8 md:h-9 w-auto object-contain" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none';document.getElementById('brand-fb').style.display='block'}"/>
+    <a href="/" class="inline-flex items-center gap-2 shrink-0 cx-btn-tap" aria-label="ClinixOS Pro — Accueil">
+      <img src="/img/logo-v2.webp" alt="ClinixOS Pro" width="400" height="100" fetchpriority="high" decoding="async" class="h-8 md:h-9 w-auto object-contain" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none';document.getElementById('brand-fb').style.display='block'}"/>
       <span id="brand-fb" class="hidden text-lg font-bold text-slate-900">ClinixOS Pro</span>
     </a>
     <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
-      <a class="hover:text-blue-700 transition-colors" href="#preuves">Avantages</a>
-      <a class="hover:text-blue-700 transition-colors" href="#captures">Démo</a>
-      <a class="hover:text-blue-700 transition-colors" href="#tarifs">Tarif 9&nbsp;900&nbsp;DA</a>
-      <a class="hover:text-blue-700 transition-colors" href="#faq">FAQ</a>
+      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#workflow">Avantages</a>
+      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#captures">Captures &amp; Démo</a>
+      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#tarif">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
+      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#faq">FAQ</a>
     </nav>
     <div class="flex items-center gap-2 shrink-0">
-      <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro..." target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:border-emerald-300 hover:text-emerald-700 transition-colors" aria-label="Contacter ClinixOS Pro sur WhatsApp">
+      <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 cx-btn-tap rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:border-emerald-300 hover:text-emerald-700 transition-colors">
         <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
         <span>WhatsApp</span>
       </a>
-      <a href="#checkout" class="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-semibold text-xs sm:text-sm transition-colors">
+      <a href="#checkout" class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-semibold text-xs sm:text-sm transition-colors">
         <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
         <span><span class="cta-short">Commander</span><span class="cta-long">Commander — 9&nbsp;900&nbsp;DA</span></span>
       </a>
-      <button id="burger" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-lg border border-slate-200 bg-white inline-flex items-center justify-center text-slate-700">
+      <button id="burger" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-lg border border-slate-200 bg-white inline-flex items-center justify-center text-slate-700">
         <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-2">
-    <a href="#preuves" class="block py-3 text-sm font-medium text-slate-700 border-b border-slate-100">Pourquoi ClinixOS Pro</a>
-    <a href="#captures" class="block py-3 text-sm font-medium text-slate-700 border-b border-slate-100">Voir la démo</a>
-    <a href="#tarifs" class="block py-3 text-sm font-medium text-slate-700 border-b border-slate-100">Tarif — 9&nbsp;900&nbsp;DA à vie</a>
-    <a href="#checkout" class="block py-3 text-sm font-semibold text-blue-700 border-b border-slate-100">Commander — Paiement à la livraison</a>
-    <a href="#faq" class="block py-3 text-sm font-medium text-slate-700 border-b border-slate-100">FAQ</a>
-    <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro..." target="_blank" rel="noopener" class="block py-3 text-sm font-medium text-emerald-700">WhatsApp : 0558 495 780</a>
+    <a href="#workflow" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Avantages cabinet</a>
+    <a href="#captures" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Captures &amp; Démo</a>
+    <a href="#tarif" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
+    <a href="#checkout" class="flex items-center cx-btn-tap text-sm font-semibold text-blue-700 border-b border-slate-100">Commander — Paiement à la livraison</a>
+    <a href="#faq" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">FAQ</a>
+    <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener" class="flex items-center cx-btn-tap text-sm font-semibold text-emerald-700">WhatsApp : 0558 495 780</a>
   </div>
 </header>
 
 <main id="top">
-<!-- 1. HERO -->
+<!-- 1. HERO (MOBILE-FIRST ABOVE THE FOLD) -->
 <section class="bg-white">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 pt-5 pb-6 md:pt-12 md:pb-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-hero-wrap">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
       <div class="lg:col-span-7">
-        <div class="mb-3">
-          <span class="inline-flex items-center gap-2 border border-slate-200 bg-white text-slate-700 text-xs font-medium px-3 py-1 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
-            Pour les médecins en Algérie · 100 % hors-ligne (Loi 18-07)
+        <div class="mb-2.5">
+          <span class="inline-flex items-center gap-1.5 border border-slate-200 bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="cx-dot"></span>
+            Médecins en Algérie · Conforme Loi 18-07
           </span>
         </div>
-        <h1 class="hero-h1 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12] mb-3">
-          Médecin en Algérie ? <span class="text-blue-700">Votre cabinet, en ordre en 10 minutes.</span>
+        <h1 class="cx-h1 font-bold text-slate-900 mb-2.5">
+          Ordonnances A5 en &lt; 10 sec, <span class="text-blue-700">cabinet en ordre sans abonnement.</span>
         </h1>
-        <p class="text-sm sm:text-lg text-slate-600 leading-relaxed mb-4 max-w-xl">
-          Ordonnances A5 en <strong class="text-slate-900 font-semibold">3 secondes</strong> (Français, Arabe RTL &amp; Hybride), <strong class="text-slate-900 font-semibold">Base ANPP (+6&nbsp;000 médicaments)</strong>, dossiers patients, file d'attente et caisse. <strong class="text-slate-900 font-semibold">2 postes inclus</strong> (Médecin + Secrétaire en LAN), licence à vie sans abonnement.
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-3 max-w-xl">
+          <strong class="text-slate-900 font-semibold">Base ANPP (+6&nbsp;000 médicaments)</strong> en Français, Arabe RTL &amp; Hybride, dossiers patients, file d'attente synchronisée avec votre secrétariat et caisse. Compatible Windows &amp; Mac.
         </p>
 
-        <div class="w-full max-w-xl p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 mb-4">
-          <div class="flex items-end justify-between gap-4">
+        <!-- 3-pill proof strip -->
+        <div class="cx-proof-strip" aria-label="Points clés ClinixOS Pro">
+          <span class="cx-pill cx-pill-em">100&nbsp;% Hors-Ligne</span>
+          <span class="cx-pill">2 Postes Inclus</span>
+          <span class="cx-pill">9&nbsp;900&nbsp;DA à Vie</span>
+        </div>
+
+        <!-- Offer & Primary CTA Card -->
+        <div class="w-full max-w-xl p-3.5 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-end justify-between gap-3">
             <div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Licence définitive · 2 postes inclus</div>
-              <div class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none">9&nbsp;900 <span class="text-lg font-semibold text-slate-500">DA</span></div>
-              <div class="text-xs text-slate-600 mt-1">Une seule fois à vie · 0 DA/mois · Livraison 48h incluse</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Licence à vie · 0 DA/mois</div>
+              <div class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none mt-1 whitespace-nowrap">9&nbsp;900 <span class="text-base font-semibold text-slate-500">DA</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-600 mt-1">Une seule fois · Clé USB · 58 wilayas (sam–jeu)</div>
             </div>
-            <div class="text-right text-[11px] leading-relaxed text-slate-600">
-              <div class="font-semibold text-emerald-700">Paiement à la livraison</div>
+            <div class="text-right text-[11px] leading-snug text-slate-700">
+              <div class="font-bold text-emerald-700">Paiement à la livraison</div>
               <div class="font-semibold text-slate-900">Garantie 15j BaridiMob</div>
             </div>
           </div>
-          <a href="#checkout" class="mt-3.5 flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors">
-            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-            <span>Commander ma clé USB — 9&nbsp;900&nbsp;DA</span>
-          </a>
-          <p class="mt-2 text-center text-[11px] text-slate-500">Livraison 48h ouvrées (58 wilayas) · Ouvrez le colis, vérifiez, puis payez.</p>
-        </div>
 
-        <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-600">
-          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
-            <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Base ANPP · A5 en 3 sec</span>
+          <a href="#checkout" class="mt-3 flex items-center justify-center gap-2 w-full px-4 py-3.5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors">
+            <svg class="lucide" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            <span>Commander — Paiement à la livraison</span>
+          </a>
+
+          <div class="cx-micro-row">
+            <a href="https://demo.clinixospro.com" target="_blank" rel="noopener" class="cx-micro-btn cx-micro-demo">
+              <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Voir la démo</span>
+            </a>
+            <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener" class="cx-micro-btn cx-micro-wa">
+              <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+              <span>Question WhatsApp</span>
+            </a>
           </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
-            <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M8 12h8"/></svg>
-            <span>2 postes inclus (LAN)</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
-            <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
-            <span>Hors-ligne · Loi 18-07</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
-            <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <span>Windows 7/10/11 &amp; Mac</span>
-          </div>
+          <p class="mt-2 text-center text-[11px] text-slate-600">Zéro paiement en ligne · Ouvrez et vérifiez le colis avant de payer.</p>
         </div>
       </div>
 
+      <!-- Real Product Visual Right at Fold -->
       <div class="lg:col-span-5">
         <div class="win11">
           <div class="win11-bar">
             <div class="win11-title">
               <img src="img/favicon.png" alt="" width="16" height="16"/>
-              <span>ClinixOS Pro — Démo réelle</span>
+              <span>ClinixOS Pro — Démo réelle (94 s)</span>
             </div>
             <div class="win11-right">
-              <span class="win11-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
-                <svg class="lucide" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
-                <span>Loi 18-07 · Hors-ligne</span>
-              </span>
-              <span class="win11-btns" aria-hidden="true">
-                <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 5h8"/></svg></span>
-                <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="8" height="8"/></svg></span>
-                <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 1l8 8M9 1L1 9"/></svg></span>
+              <span class="win11-pill inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                <span>100&nbsp;% hors-ligne</span>
               </span>
             </div>
           </div>
@@ -306,291 +309,258 @@ window.cxSendCapi = function(payload){
             </video>
           </div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs">
-          <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-            <svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
-            <span>Données strictement privées sur votre PC</span>
-          </span>
-          <a href="#captures" class="font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap">Captures →</a>
+        <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">Windows &amp; Mac (Intel + Apple Silicon)</span>
+          <a href="#captures" class="font-semibold text-blue-700 hover:underline whitespace-nowrap">6 écrans →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. VERIFIED TRUST STRIP (100% real numbers from ClinixOS order records) -->
-<section class="bg-slate-50 border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 py-5 md:py-6">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-      <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-center">
-        <div class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">+140</div>
-        <div class="text-xs font-semibold text-slate-900">Cabinets commandés</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">Commandes vérifiées en Algérie</div>
-      </div>
-      <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-center">
-        <div class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">41 wilayas</div>
-        <div class="text-xs font-semibold text-slate-900">Déjà livrées</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">Livraison 48h · 58 wilayas</div>
-      </div>
-      <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-center">
-        <div class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">0 DA/mois</div>
-        <div class="text-xs font-semibold text-slate-900">Licence à vie</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">2 postes inclus (Médecin + Secrétaire)</div>
-      </div>
-      <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-center">
-        <div class="text-xl md:text-2xl font-bold text-emerald-700 tracking-tight">15 jours</div>
-        <div class="text-xs font-semibold text-slate-900">Garantie BaridiMob</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">Satisfait ou remboursé à 100 %</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. PLUG-AND-PLAY TESTIMONIALS (stays hidden while CX_TESTIMONIALS = []) -->
-<section id="temoignages" class="bg-white hidden">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 compact-sec">
+<!-- 2. PAIN -> WORKFLOW SPEED BLOCK -->
+<section id="workflow" class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-2">Retours vérifiés</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Ce que disent les médecins <span class="text-blue-700">équipés en Algérie</span></h2>
-      <p class="text-sm text-slate-600">Des praticiens qui utilisent ClinixOS Pro au quotidien dans leur cabinet.</p>
-    </div>
-    <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-  </div>
-</section>
-<script>
-  /* SOCIAL PROOF — ajoutez uniquement de VRAIS témoignages médecins.
-     Format : { name, specialty, wilaya, quote, verified: true }
-     La section reste masquée automatiquement tant que le tableau est vide. */
-  window.CX_TESTIMONIALS = [];
-</script>
-<script>
-(function(){
-  'use strict';
-  var data = window.CX_TESTIMONIALS || [];
-  var sec = document.getElementById('temoignages');
-  var grid = document.getElementById('testimonial-grid');
-  if (!sec || !grid || !data.length) return;
-  data.slice(0, 6).forEach(function(t){
-    var card = document.createElement('div');
-    card.className = 'bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between';
-    var top = document.createElement('div');
-    var hdr = document.createElement('div');
-    hdr.className = 'flex items-center justify-between gap-2 mb-3';
-    var stars = document.createElement('div');
-    stars.textContent = '★★★★★';
-    stars.style.color = '#D97706';
-    stars.style.fontSize = '14px';
-    hdr.appendChild(stars);
-    if (t.verified !== false) {
-      var badge = document.createElement('span');
-      badge.className = 'verified-pill';
-      badge.textContent = '✓ Médecin vérifié';
-      hdr.appendChild(badge);
-    }
-    top.appendChild(hdr);
-    var q = document.createElement('p');
-    q.className = 'text-sm text-slate-700 leading-relaxed mb-4';
-    q.textContent = '« ' + (t.quote || '') + ' »';
-    top.appendChild(q);
-    card.appendChild(top);
-    var row = document.createElement('div');
-    row.className = 'flex items-center gap-3 pt-3 border-t border-slate-100';
-    var av = document.createElement('div');
-    av.className = 'w-9 h-9 rounded-lg bg-blue-700 text-white flex items-center justify-center text-xs font-bold shrink-0';
-    var cleanName = String(t.name || 'Dr').replace(/^\s*dr\.?\s+/i, '');
-    av.textContent = (t.initials || cleanName.split(/\s+/).map(function(w){return w[0]||'';}).join('').slice(0,2) || 'DR').toUpperCase();
-    row.appendChild(av);
-    var info = document.createElement('div');
-    var nm = document.createElement('div');
-    nm.className = 'text-xs font-bold text-slate-900';
-    nm.textContent = t.name || 'Médecin';
-    info.appendChild(nm);
-    var meta = document.createElement('div');
-    meta.className = 'text-[11px] text-slate-500';
-    meta.textContent = [t.specialty || t.role, t.wilaya || t.city].filter(Boolean).join(' · ');
-    info.appendChild(meta);
-    row.appendChild(info);
-    card.appendChild(row);
-    grid.appendChild(card);
-  });
-  sec.classList.remove('hidden');
-})();
-</script>
-
-<!-- 4. CONSOLIDATED PROOF BLOCKS (3 tight high-converting pillars) -->
-<section id="preuves" class="bg-white">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 compact-sec">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-2">Tout inclus · Prêt en 10 min</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Récupérez <span class="text-blue-700">45 à 60 minutes par jour</span> au cabinet</h2>
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Pensé pour le rythme réel des cabinets</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Moins d'administratif, <span class="text-blue-700">plus de sérénité en consultation</span></h2>
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Fini les ordonnances manuscrites répétitives, les classeurs papier introuvables et les logiciels bloqués dès que la 4G ou l'ADSL coupe.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <!-- Proof Block 1 -->
-      <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center mb-4">
-            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           </div>
-          <h3 class="text-base font-bold text-slate-900 mb-2">Ordonnance A5 en 3 secondes + Base ANPP</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">Base de <strong class="text-slate-900">+6&nbsp;000 médicaments algériens (ANPP)</strong> intégrée hors-ligne. Tapez 2 lettres, choisissez la posologie en 1 clic : imprimez en <strong class="text-slate-900">Français, Arabe RTL ou Hybride</strong>.</p>
+          <h3 class="text-base font-bold text-slate-900">Ordonnance A5/A4 ANPP en &lt; 10 secondes</h3>
         </div>
-        <ul class="space-y-1.5 text-xs text-slate-700 pt-3 border-t border-slate-200">
-          <li>✓ En-tête bilingue pro de votre cabinet (A5 / A4)</li>
-          <li>✓ Dossier patient &amp; historique retrouvés en 1 clic</li>
-          <li>✓ Fini les appels du pharmacien pour écriture illisible</li>
-        </ul>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3"><strong class="text-slate-900">Base algérienne ANPP (+6&nbsp;000 médicaments)</strong> préinstallée hors-ligne. Tapez 2 lettres, choisissez la posologie en 1 clic et imprimez en <strong class="text-slate-900">Français, Arabe RTL ou Hybride</strong> avec votre en-tête de cabinet.</p>
+        <div class="text-xs font-semibold text-emerald-700">✓ Fini les appels du pharmacien · Mises à jour gratuites intégrées</div>
       </div>
 
-      <!-- Proof Block 2 -->
-      <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center mb-4">
-            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+      <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
           </div>
-          <h3 class="text-base font-bold text-slate-900 mb-2">2 Postes (LAN) &amp; 100 % Hors-Ligne (Loi 18-07)</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">Votre PC et celui de votre secrétaire communiquent en <strong class="text-slate-900">réseau local (LAN) sans Internet</strong>. Zéro serveur externe : vos données patients restent strictement privées au cabinet.</p>
+          <h3 class="text-base font-bold text-slate-900">Zéro perte de dossiers &amp; conformité Loi 18-07</h3>
         </div>
-        <ul class="space-y-1.5 text-xs text-slate-700 pt-3 border-t border-slate-200">
-          <li>✓ File d'attente + RDV en temps réel Médecin ↔ Secrétaire</li>
-          <li>✓ Caisse journalière &amp; statistiques en dinars</li>
-          <li>✓ Sauvegarde &amp; restauration en 1 clic sur clé USB</li>
-        </ul>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">Retrouvez antécédents, allergies, bilans et anciennes ordonnances en 1 clic. Toutes les données patients restent <strong class="text-slate-900">stockées uniquement au cabinet</strong> avec <strong class="text-slate-900">sauvegarde automatique SQLite</strong> et export 1 clic sur clé USB.</p>
+        <div class="text-xs font-semibold text-emerald-700">✓ 100&nbsp;% hors-ligne · Zéro serveur externe · Secret médical préservé</div>
       </div>
 
-      <!-- Proof Block 3: Price vs Subscriptions -->
-      <div class="bg-white p-6 rounded-xl border-2 border-blue-700 flex flex-col justify-between">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-2">Comparatif transparent</div>
-          <h3 class="text-base font-bold text-slate-900 mb-3">9&nbsp;900&nbsp;DA à vie vs Abonnements annuels</h3>
-          <div class="space-y-2.5 text-xs mb-4">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">
-              <div class="font-semibold text-slate-900 mb-1">✕ Autres logiciels médicaux</div>
-              <div>30&nbsp;000 à 69&nbsp;000&nbsp;DA ou abonnement mensuel/annuel sans fin · Prix caché en « MP » · Bloqué si Internet coupe</div>
-            </div>
-            <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-slate-800">
-              <div class="font-bold text-blue-700 mb-1">✓ ClinixOS Pro — 9&nbsp;900&nbsp;DA une seule fois</div>
-              <div>0&nbsp;DA/mois à vie · 2 postes inclus · Installation USB en 2 clics · Garantie 15j BaridiMob</div>
-            </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M8 12h8"/></svg>
           </div>
+          <h3 class="text-base font-bold text-slate-900">File d'attente synchronisée (2 postes LAN inclus)</h3>
         </div>
-        <a href="#checkout" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm transition-colors">
-          <span>Commander — 9&nbsp;900&nbsp;DA à la livraison</span>
-          <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3"><strong class="text-slate-900">Médecin + Secrétaire/Infirmier</strong> travaillent ensemble en temps réel via votre réseau local (Wi-Fi ou câble), même sans Internet. Votre secrétariat gère les arrivées et les rendez-vous sans vous interrompre (extension possible).</p>
+        <div class="text-xs font-semibold text-emerald-700">✓ Réseau local mixte Windows &amp; Mac supporté nativement</div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 4 5-8"/></svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Suivi caisse exact &amp; statistiques en dinars</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">Consultations, actes, honoraires encaissés, impayés, reçus et bilans mensuels : connaissez votre chiffre d'affaires réel au dinar près dès la fin de journée, sans cahier de caisse ni calculs manuels.</p>
+        <div class="text-xs font-semibold text-emerald-700">✓ Certificats médicaux, lettres d'orientation et bilans en 1 clic</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. REAL SOFTWARE GALLERY -->
-<section id="captures" class="bg-slate-50 border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 compact-sec">
+<!-- 3. PRODUCT PROOF & INTERACTIVE DEMO SECTION -->
+<section id="captures" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-2xl mx-auto mb-7">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-2">Interface réelle</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Voyez le vrai logiciel — <span class="text-blue-700">pas une maquette</span></h2>
-      <p class="text-sm text-slate-600">Cliquez sur une vignette ou sur l'écran pour zoomer.</p>
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Vérifiez le vrai logiciel en 30 secondes</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Captures réelles &amp; <span class="text-blue-700">démo interactive</span></h2>
+      <p class="text-sm text-slate-600">Cliquez sur une vignette ou sur l'écran pour zoomer, ou testez directement la démo en ligne.</p>
     </div>
+
     <div class="win11">
       <div class="win11-bar">
         <div class="win11-title">
           <img src="img/favicon.png" alt="" width="16" height="16"/>
-          <span id="gal-title">Tableau de bord — vue d'ensemble</span>
+          <span id="gal-title">Ordonnance A5/A4 — Base ANPP (FR / AR)</span>
         </div>
         <div class="win11-right">
           <span id="gal-count" class="win11-count">1 / 6</span>
         </div>
       </div>
       <div>
-        <img id="gal-view" src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-1600.jpg" srcset="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-480.jpg 480w, https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-800.jpg 800w, https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-1600.jpg 1600w" sizes="(max-width:767px) 100vw, 1120px" alt="Tableau de bord ClinixOS Pro — rendez-vous du jour, chiffre d'affaires et dernières consultations" width="1600" height="900" loading="lazy" decoding="async" class="w-full h-auto block transition-opacity duration-200 cursor-zoom-in"/>
+        <img id="gal-view" src="/img/ordonnance-800.webp" srcset="/img/ordonnance-480.webp 480w, /img/ordonnance-800.webp 800w, /img/ordonnance-1600.jpg 1600w" sizes="(max-width:767px) 100vw, 1120px" alt="Éditeur d'ordonnance A5 ClinixOS Pro — Base ANPP (+6 000 médicaments)" width="1600" height="900" loading="lazy" decoding="async" class="w-full h-auto block transition-opacity duration-200 cursor-zoom-in"/>
       </div>
       <div class="px-4 md:px-5 py-3 border-t border-slate-200">
-        <p id="gal-caption" class="text-xs sm:text-sm text-slate-600 text-center">RDV du jour, chiffre d'affaires en dinars et dernières consultations : toute votre journée en un coup d'œil.</p>
+        <p id="gal-caption" class="text-xs sm:text-sm text-slate-600 text-center">Base ANPP (+6 000 médicaments algériens), recherche en 2 lettres et impression A5/A4 en Français, Arabe RTL ou Hybride.</p>
       </div>
     </div>
+
     <div id="gal-thumbs" class="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-1600.jpg" data-alt="Tableau de bord ClinixOS Pro" data-title="Tableau de bord — vue d'ensemble" data-caption="RDV du jour, chiffre d'affaires en dinars et dernières consultations : toute votre journée en un coup d'œil." aria-label="Voir : Tableau de bord" class="gal-thumb rounded-lg overflow-hidden border-2 border-blue-700 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-480.jpg" alt="Vignette tableau de bord" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
-        <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Tableau de bord</span>
-      </button>
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/patients-1600.jpg" data-alt="Liste des patients ClinixOS Pro" data-title="Patients — recherche en 1 clic" data-caption="Dossiers complets, wilayas, groupes sanguins, allergies : retrouvez n'importe quel patient en une seconde." aria-label="Voir : Patients" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/patients-480.jpg" alt="Vignette dossiers patients" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
-        <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Patients</span>
-      </button>
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/ordonnance-1600.jpg" data-alt="Éditeur d'ordonnance A5 ClinixOS Pro — Base ANPP" data-title="Ordonnance A5 — 3 secondes (FR / AR)" data-caption="Base ANPP (+6 000 médicaments), posologies en 1 clic : ordonnance A5 en Français, Arabe RTL ou Hybride en 3 secondes." aria-label="Voir : Ordonnance A5" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/ordonnance-480.jpg" alt="Vignette ordonnance A5" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
+      <button type="button" data-full="/img/ordonnance-1600.jpg" data-webp="/img/ordonnance-800.webp" data-alt="Éditeur d'ordonnance A5 ClinixOS Pro — Base ANPP" data-title="Ordonnance A5/A4 — Base ANPP (FR / AR)" data-caption="Base ANPP (+6 000 médicaments algériens), recherche en 2 lettres et impression A5/A4 en Français, Arabe RTL ou Hybride." aria-label="Voir : Ordonnance A5" class="gal-thumb rounded-lg overflow-hidden border-2 border-blue-700 bg-white transition">
+        <img src="/img/ordonnance-480.webp" alt="Vignette ordonnance A5" width="480" height="270" loading="lazy" decoding="async"/>
         <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Ordonnance A5</span>
       </button>
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/file-attente-1600.jpg" data-alt="File d'attente ClinixOS Pro" data-title="File d'attente — synchro secrétaire" data-caption="Tickets, priorités, appel en salle : votre secrétaire gère les arrivées sur le réseau local (LAN)." aria-label="Voir : File d'attente" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/file-attente-480.jpg" alt="Vignette file d'attente" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
+      <button type="button" data-full="/img/dashboard-1600.jpg" data-webp="/img/dashboard-800.webp" data-alt="Tableau de bord ClinixOS Pro" data-title="Tableau de bord — vue d'ensemble" data-caption="RDV du jour, chiffre d'affaires en dinars et dernières consultations : toute votre journée en un coup d'œil." aria-label="Voir : Tableau de bord" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
+        <img src="/img/dashboard-480.webp" alt="Vignette tableau de bord" width="480" height="270" loading="lazy" decoding="async"/>
+        <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Tableau de bord</span>
+      </button>
+      <button type="button" data-full="/img/patients-1600.jpg" data-webp="/img/patients-800.webp" data-alt="Dossiers patients ClinixOS Pro" data-title="Patients — recherche en 1 clic" data-caption="Dossiers complets, antécédents, groupes sanguins, allergies : retrouvez n'importe quel patient en une seconde." aria-label="Voir : Patients" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
+        <img src="/img/patients-480.webp" alt="Vignette dossiers patients" width="480" height="270" loading="lazy" decoding="async"/>
+        <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Patients</span>
+      </button>
+      <button type="button" data-full="/img/file-attente-1600.jpg" data-webp="/img/file-attente-800.webp" data-alt="File d'attente synchronisée ClinixOS Pro" data-title="File d'attente — synchro 2 postes LAN" data-caption="Tickets, priorités, appel en salle : votre secrétaire ou infirmier gère les arrivées en réseau local sans Internet." aria-label="Voir : File d'attente" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
+        <img src="/img/file-attente-480.webp" alt="Vignette file d'attente" width="480" height="270" loading="lazy" decoding="async"/>
         <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">File d'attente</span>
       </button>
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/caisse-1600.jpg" data-alt="Caisse journalière ClinixOS Pro" data-title="Caisse — recettes du jour" data-caption="Encaissements, honoraires, reçus et solde en dinars : vos recettes suivies au dinar près." aria-label="Voir : Caisse" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/caisse-480.jpg" alt="Vignette caisse" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
+      <button type="button" data-full="/img/caisse-1600.jpg" data-webp="/img/caisse-800.webp" data-alt="Caisse journalière ClinixOS Pro" data-title="Caisse — recettes du jour" data-caption="Encaissements, honoraires, reçus et solde en dinars : vos recettes suivies au dinar près." aria-label="Voir : Caisse" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
+        <img src="/img/caisse-480.webp" alt="Vignette caisse" width="480" height="270" loading="lazy" decoding="async"/>
         <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Caisse</span>
       </button>
-      <button type="button" data-full="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/statistiques-1600.jpg" data-alt="Statistiques du cabinet ClinixOS Pro" data-title="Statistiques — pilotage" data-caption="Activité mensuelle et répartition des patients : pilotez votre cabinet sur des chiffres réels." aria-label="Voir : Statistiques" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
-        <img src="https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/statistiques-480.jpg" alt="Vignette statistiques" width="480" height="270" loading="lazy" decoding="async" class="w-full h-auto block"/>
+      <button type="button" data-full="/img/statistiques-1600.jpg" data-webp="/img/statistiques-800.webp" data-alt="Statistiques du cabinet ClinixOS Pro" data-title="Statistiques — pilotage" data-caption="Activité mensuelle et répartition des patients : pilotez votre cabinet sur des chiffres réels." aria-label="Voir : Statistiques" class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white transition">
+        <img src="/img/statistiques-480.webp" alt="Vignette statistiques" width="480" height="270" loading="lazy" decoding="async"/>
         <span class="block px-1.5 py-1.5 text-[11px] font-semibold text-slate-900 leading-tight">Statistiques</span>
       </button>
     </div>
-  </div>
-</section>
 
-<!-- 6. PRICING + BARIDIMOB 15-DAY GUARANTEE -->
-<section id="tarifs" class="bg-white">
-  <div class="max-w-4xl mx-auto px-4 md:px-6 compact-sec">
-    <div class="text-center max-w-2xl mx-auto mb-7">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-2">Tarif transparent</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Le logiciel complet. <span class="text-blue-700">Un seul paiement à vie.</span></h2>
-      <p class="text-sm text-slate-600">Zéro abonnement. Zéro frais cachés. Livraison 48h ouvrées incluse dans les 58 wilayas.</p>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 sm:p-8">
-        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Version agence</div>
-          <div class="text-3xl font-bold text-slate-500 line-through mb-1">35&nbsp;000 DA</div>
-          <div class="text-xs text-slate-500 mb-3">Avec déplacement technicien sur site</div>
-          <ul class="space-y-1.5 text-xs text-slate-600">
-            <li>• Déplacement d'un technicien</li>
-            <li>• Installation et configuration sur site</li>
-            <li>• Même logiciel, même licence à vie</li>
-          </ul>
-        </div>
-        <div class="p-5 rounded-xl bg-white border-2 border-blue-700">
-          <div class="text-[11px] font-semibold text-blue-700 uppercase tracking-wider mb-1">Pack Clé USB — auto-installation</div>
-          <div class="text-4xl font-bold text-slate-900 leading-tight mb-1"><span class="whitespace-nowrap">9&nbsp;900</span> <span class="text-lg font-semibold text-slate-500">DA</span></div>
-          <div class="text-xs font-semibold text-emerald-700 mb-3">Une seule fois à vie · 0 DA/mois · Livraison 48h incluse</div>
-          <ul class="space-y-1.5 text-xs text-slate-700">
-            <li>✓ 2 postes inclus (Médecin + Secrétaire en LAN)</li>
-            <li>✓ Base ANPP (+6&nbsp;000 médicaments) · A5 FR/AR en 3 sec</li>
-            <li>✓ 100 % hors-ligne · conforme Loi 18-07</li>
-            <li>✓ Installation USB en 2 clics · support WhatsApp inclus</li>
-            <li>✓ Garantie 15 jours satisfait ou remboursé via BaridiMob</li>
-          </ul>
-        </div>
+    <!-- Concrete proof bar: Demo + YouTube playlist -->
+    <div class="mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <div class="text-sm font-bold text-slate-900">Envie de manipuler le logiciel avant de commander ?</div>
+        <div class="text-xs text-slate-600">Testez la démo interactive ou parcourez les 17 tutoriels vidéo pas-à-pas.</div>
       </div>
-      <div class="px-5 sm:px-8 pb-6">
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-          <svg class="lucide text-emerald-700 shrink-0 mt-0.5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
-          <div>
-            <p class="text-sm font-bold text-slate-900 mb-0.5">Garantie 15 jours satisfait ou remboursé via BaridiMob</p>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Installez ClinixOS Pro et testez-le dans votre cabinet pendant 15 jours. S'il ne vous convient pas, un message WhatsApp suffit : remboursement intégral des 9&nbsp;900&nbsp;DA par BaridiMob.</p>
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+        <a href="https://demo.clinixospro.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+          <svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Tester la démo (demo.clinixospro.com)</span>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLFdPCyDifssU" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.2 3.3-6.2 3.3z"/></svg>
+          <span>17 vidéos démo YouTube</span>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. LOW-FRICTION ORDER FORM (pulled much higher in the funnel) -->
+<!-- INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES -->
+<section id="temoignages" class="bg-slate-50 border-t border-slate-200 hidden">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Retours vérifiés</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Ce que disent les médecins <span class="text-blue-700">équipés en Algérie</span></h2>
+    </div>
+    <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+<script>
+  /* INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES — ajoutez uniquement de VRAIS retours médecins vérifiés.
+     Format : { name, specialty, wilaya, quote, verified: true } */
+  window.CX_TESTIMONIALS = [];
+</script>
+
+<!-- 4. "POURQUOI 9 900 DA UNE SEULE FOIS ?" VALUE ANCHOR -->
+<section id="tarif" class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-5xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Transparence tarifaire</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Pourquoi <span class="text-blue-700">9&nbsp;900&nbsp;DA une seule fois</span> ?</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Un tarif aussi bas interroge légitimement les médecins habitués aux abonnements coûteux. L'explication est simple : <strong class="text-slate-900">ClinixOS Pro est un logiciel desktop 100&nbsp;% local</strong>. Nous n'avons aucun serveur cloud mensuel à financer pour stocker vos dossiers — vous ne payez donc aucun loyer mensuel, jamais.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="cx-vs-bad flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Logiciels par abonnement</div>
+          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">60&nbsp;000 à 120&nbsp;000&nbsp;DA<span class="text-sm font-medium text-slate-500"> / an</span></div>
+          <p class="text-xs text-slate-500 mb-4">Facturation récurrente chaque année · Internet obligatoire</p>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Coût des serveurs cloud répercuté sur votre cabinet tous les mois</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Logiciel bloqué ou lent dès qu'une coupure 4G / ADSL survient</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Données patients hébergées à l'extérieur du cabinet</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Perte d'accès si l'abonnement n'est pas renouvelé</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cx-vs-good flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">ClinixOS Pro — Licence à vie</div>
+          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">9&nbsp;900&nbsp;DA <span class="text-sm font-semibold text-emerald-700">une seule fois · 0 DA/mois</span></div>
+          <p class="text-xs text-slate-600 mb-4">Logiciel 100&nbsp;% local · 2 postes inclus · Livraison 58 wilayas</p>
+          <ul class="space-y-2.5 text-sm text-slate-800 mb-5">
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">Zéro coût serveur :</strong> vos dossiers restent sur votre PC (Loi 18-07)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">100&nbsp;% hors-ligne :</strong> fonctionne sans connexion Internet</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">2 postes inclus en LAN</strong> (Médecin + Secrétaire/Infirmier, extension possible)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">Mises à jour gratuites intégrées</strong> + sauvegarde automatique SQLite</span></li>
+          </ul>
+        </div>
+        <a href="#checkout" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm transition-colors">
+          <span>Commander ma clé USB — 9&nbsp;900&nbsp;DA</span>
+          <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. RISK-REVERSAL SHIELD (3 STEPS) -->
+<section id="garantie" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">Zéro risque pour votre cabinet</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Comment se passe <span class="text-blue-700">votre commande en 3 étapes</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="cx-step-badge">1</span>
+          <h3 class="text-base font-bold text-slate-900">Commande sans paiement</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">Remplissez le formulaire ci-dessous en 30 secondes sans carte bancaire ni avance. Notre équipe vous contacte pour confirmer l'adresse de livraison.</p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="cx-step-badge">2</span>
+          <h3 class="text-base font-bold text-slate-900">Clé USB 58 wilayas &amp; paiement à la livraison</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>. Vous ouvrez le colis, vérifiez la clé USB, puis payez 9&nbsp;900&nbsp;DA en espèces.</p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="cx-step-badge">3</span>
+          <h3 class="text-base font-bold text-slate-900">Installation assistée + Garantie 15j BaridiMob</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">Installez sur Windows ou Mac grâce aux <strong class="text-slate-900">vidéos pas-à-pas et à l'assistance WhatsApp incluse</strong>. Testez 15 jours : remboursement intégral par BaridiMob si ça ne vous convient pas.</p>
+      </div>
+    </div>
+
+    <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3.5 max-w-4xl mx-auto">
+      <svg class="lucide text-emerald-700 shrink-0 mt-0.5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+      <div>
+        <p class="text-sm font-bold text-slate-900 mb-0.5">Garantie satisfait ou remboursé 15 jours par BaridiMob</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Installez ClinixOS Pro et utilisez-le en consultations réelles pendant 15 jours. S'il ne répond pas à vos attentes, un simple message WhatsApp avec votre RIP BaridiMob suffit pour recevoir le remboursement intégral des 9&nbsp;900&nbsp;DA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ULTRA-CLEAN COD ORDER FORM -->
 <section id="commander" class="bg-slate-50 border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 compact-sec">
-    <div class="text-center max-w-2xl mx-auto mb-6">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-2">Commande en 45 secondes · +140 cabinets · 41 wilayas</span>
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-7">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-2">Commande rapide · Paiement à la livraison</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Commandez votre clé USB. <span class="text-blue-700">Payez à la livraison.</span></h2>
-      <p class="text-sm text-slate-600">Aucun paiement en ligne. Livraison express en 48h ouvrées dans les 58 wilayas : vous ouvrez le colis, vérifiez la clé USB, puis payez 9&nbsp;900&nbsp;DA.</p>
+      <p class="text-sm text-slate-600">Aucun paiement en ligne. Livraison rapide dans les 58 wilayas (du samedi au jeudi) : vérifiez le colis, puis payez 9&nbsp;900&nbsp;DA.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -600,7 +570,7 @@ window.cxSendCapi = function(payload){
           <input type="hidden" id="order-price-input" name="price" value="9900"/>
           <input type="hidden" name="original_price" value="35000"/>
           <input type="hidden" name="payment" value="COD"/>
-          <input type="hidden" name="carrier" value="Livraison Express 48h — 58 wilayas"/>
+          <input type="hidden" name="carrier" value="Livraison Rapide 58 wilayas (Sam-Jeu)"/>
           <input type="hidden" id="specialty" name="specialty" value="Médecine Générale"/>
           <input type="hidden" id="phone2" name="phone2" value=""/>
           <input type="hidden" id="promo_code" name="promo_code" value=""/>
@@ -616,213 +586,252 @@ window.cxSendCapi = function(payload){
             <label for="company_website">Ne pas remplir</label>
             <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"/>
           </div>
+
           <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm font-medium"></div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="name" class="block text-xs font-semibold text-slate-900 mb-1.5">Nom et Prénom <span class="text-red-600">*</span></label>
-              <input id="name" name="name" autocomplete="name" type="text" required="" placeholder="Ex : Dr. Benali Mohamed" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
+              <label for="name" class="block text-xs font-semibold text-slate-900 mb-1.5">Nom complet / Dr. <span class="text-red-600">*</span></label>
+              <input id="name" name="name" autocomplete="name" type="text" required placeholder="Ex : Dr. Benali Mohamed" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
             </div>
             <div>
-              <label for="phone" class="block text-xs font-semibold text-slate-900 mb-1.5">Téléphone mobile <span class="text-red-600">*</span></label>
-              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required="" placeholder="05 / 06 / 07 XX XX XX XX" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
+              <label for="phone" class="block text-xs font-semibold text-slate-900 mb-1.5">Téléphone mobile (10 chiffres) <span class="text-red-600">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05 / 06 / 07 XX XX XX XX" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
+              <span id="phone-hint" class="text-[11px] text-slate-500 block mt-1">Format algérien : 05, 06 ou 07 (10 chiffres).</span>
             </div>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="wilaya" class="block text-xs font-semibold text-slate-900 mb-1.5">Wilaya de livraison <span class="text-red-600">*</span></label>
-              <select id="wilaya" name="wilaya" required="" class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition cursor-pointer">
-                <option disabled="" selected="" value="">Sélectionnez votre wilaya (1 à 58)</option>
+              <label for="wilaya" class="block text-xs font-semibold text-slate-900 mb-1.5">Wilaya (1 à 58) <span class="text-red-600">*</span></label>
+              <select id="wilaya" name="wilaya" required class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition cursor-pointer">
+                <option disabled selected value="">Sélectionnez votre wilaya (1 à 58)</option>
               </select>
             </div>
             <div>
               <label for="city" class="block text-xs font-semibold text-slate-900 mb-1.5">Commune / Ville <span class="text-red-600">*</span></label>
-              <select id="city" name="city" required="" disabled="" class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition cursor-pointer disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-200">
-                <option disabled="" selected="" value="">D'abord la wilaya ↑</option>
+              <select id="city" name="city" required disabled class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition cursor-pointer disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-200">
+                <option disabled selected value="">D'abord la wilaya ↑</option>
               </select>
             </div>
           </div>
+
           <div>
             <label for="address" class="block text-xs font-semibold text-slate-900 mb-1.5">Adresse / Nom du cabinet <span class="text-slate-500 font-normal">(optionnel)</span></label>
             <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Quartier, nom du cabinet ou repère (ou à confirmer par appel)" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:outline-none transition"/>
           </div>
-          <button id="submit-btn" type="submit" class="w-full mt-2 py-4 px-6 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer">
-            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+
+          <div>
+            <span class="block text-xs font-semibold text-slate-900 mb-1.5">Ordinateur du cabinet <span class="text-slate-500 font-normal">(optionnel — Windows &amp; Mac inclus sur la clé)</span></span>
+            <div class="cx-os-group" role="radiogroup" aria-label="Système d'exploitation">
+              <label class="cx-os-opt"><input type="radio" name="os_pref" value="Windows" checked/><span>Windows</span></label>
+              <label class="cx-os-opt"><input type="radio" name="os_pref" value="Mac"/><span>Mac</span></label>
+              <label class="cx-os-opt"><input type="radio" name="os_pref" value="Windows + Mac"/><span>Les deux</span></label>
+            </div>
+          </div>
+
+          <button id="submit-btn" type="submit" class="w-full mt-2 py-4 px-5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
             <span>VALIDER MA COMMANDE — 9&nbsp;900&nbsp;DA À LA LIVRAISON</span>
           </button>
-          <div class="micro-trust" aria-label="Garanties commande">
-            <span><span class="ok">✓</span> Paiement à la livraison</span>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-700 pt-1">
+            <span><span class="text-emerald-700">✓</span> Paiement à la livraison</span>
             <span>·</span>
-            <span><span class="ok">✓</span> Garantie 15j BaridiMob</span>
+            <span><span class="text-emerald-700">✓</span> Garantie 15j BaridiMob</span>
             <span>·</span>
-            <span><span class="ok">✓</span> 2 PCs inclus</span>
+            <span><span class="text-emerald-700">✓</span> 2 postes inclus</span>
           </div>
-          <p class="text-[11px] text-slate-500 leading-relaxed text-center">Appel / WhatsApp de confirmation avant expédition. Vos données restent confidentielles. <a class="underline hover:underline text-slate-700" href="legal.html#confidentialite">Politique de confidentialité</a>.</p>
+
+          <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+            Confirmation par appel ou WhatsApp avant expédition. Vos données restent confidentielles.
+            <a class="underline hover:underline text-slate-700" href="legal.html#confidentialite">Politique de confidentialité</a>.
+          </p>
           <div id="confirmation-message" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-center"></div>
         </form>
-        <div class="mt-4 pt-3 border-t border-slate-100 text-xs">
-          <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro..." target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-emerald-700 hover:text-emerald-800 transition-colors">
+
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener" class="inline-flex items-center gap-2 cx-btn-tap text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors">
             <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
             <span>Une question avant de commander ? WhatsApp : 0558 495 780</span>
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-5">
+      <!-- Order Summary -->
+      <div class="lg:col-span-5 space-y-3">
         <div class="bg-white p-6 rounded-xl border border-slate-200">
           <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Récapitulatif</div>
           <h3 class="text-lg font-bold text-slate-900 mb-3">Pack ClinixOS Pro — Clé USB</h3>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex items-start justify-between gap-3 text-slate-700"><span>Licence à vie (2 postes inclus)</span><span class="font-semibold text-slate-900 whitespace-nowrap">9&nbsp;900 DA</span></div>
-            <div class="flex items-start justify-between gap-3 text-slate-700"><span>Livraison 48h ouvrées (58 wilayas)</span><span class="font-semibold text-emerald-700">INCLUSE</span></div>
-            <div class="flex items-start justify-between gap-3 text-slate-700"><span>Règlement</span><span class="font-semibold text-slate-900 text-right">Espèces à la réception</span></div>
+          <div class="space-y-2.5 text-sm border-y border-slate-200 py-3.5">
+            <div class="flex items-center justify-between gap-3 text-slate-700">
+              <span>Licence à vie (2 postes inclus)</span>
+              <span class="font-semibold text-slate-900 whitespace-nowrap">9&nbsp;900&nbsp;DA</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 text-slate-700">
+              <span>Livraison 58 wilayas (sam–jeu)</span>
+              <span class="font-semibold text-emerald-700 uppercase text-xs">Incluse</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 text-slate-700">
+              <span>Règlement</span>
+              <span class="font-semibold text-slate-900 text-right">Paiement à la livraison</span>
+            </div>
           </div>
-          <div class="border-t border-slate-200 mt-4 pt-4 flex items-end justify-between gap-3">
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total à régler</div>
-            <div class="text-3xl font-bold text-slate-900 leading-none"><span id="recap-total">9&nbsp;900</span> <span class="text-sm font-semibold text-slate-500">DA</span></div>
+          <div class="mt-4 flex items-end justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase">Total à régler</div>
+              <div class="text-[11px] text-slate-500">9&nbsp;900&nbsp;DA — Paiement à la livraison</div>
+            </div>
+            <div class="text-3xl font-bold text-slate-900 leading-none whitespace-nowrap">
+              <span id="recap-total">9&nbsp;900</span> <span class="text-sm font-semibold text-slate-500">DA</span>
+            </div>
           </div>
-          <ul class="space-y-2 text-xs text-slate-600 mt-4">
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Ouvrez et vérifiez la clé USB avant de payer</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Base ANPP (+6&nbsp;000 méd.) + Ordonnances A5 FR/AR en 3 sec</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>100 % hors-ligne (Loi 18-07) · 0 DA/mois</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Installation en 2 clics + assistance WhatsApp</span></li>
+          <ul class="space-y-2 text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Base ANPP (+6&nbsp;000 méd.) · Ordonnances A5/A4 FR, Arabe RTL &amp; Hybride</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>2 postes en réseau local (Médecin + Secrétaire/Infirmier)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>100&nbsp;% hors-ligne (Loi 18-07) · Sauvegarde automatique SQLite</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Compatible Windows &amp; Mac (Intel + Apple Silicon)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>Assistance installation WhatsApp + vidéos pas-à-pas incluses</span></li>
           </ul>
         </div>
-        <div class="mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-          <svg class="lucide text-emerald-700 shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+          <svg class="lucide text-emerald-700 shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
           <div>
             <p class="text-sm font-bold text-slate-900">Garantie 15 jours BaridiMob</p>
-            <p class="text-xs text-slate-600 leading-relaxed">Testez ClinixOS Pro dans votre cabinet pendant 15 jours. Remboursement intégral par BaridiMob si ça ne vous convient pas.</p>
+            <p class="text-xs text-slate-700 leading-relaxed">Testez ClinixOS Pro dans votre cabinet pendant 15 jours. Remboursement intégral par BaridiMob sur simple message WhatsApp si ça ne vous convient pas.</p>
           </div>
         </div>
-        <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">Vous avez déjà un logiciel (EasyDoc, Daoini, Excel…) ? Migration de vos anciens dossiers possible sur devis via <a class="underline hover:underline text-slate-700" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20la%20migration%20de%20mes%20anciens%20dossiers%20vers%20ClinixOS%20Pro." target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <p class="text-[11px] text-slate-500 leading-relaxed">Vous avez déjà EasyDoc, Daoini ou Excel ? Migration de vos anciens dossiers possible sur devis séparé via <a class="underline hover:underline text-slate-700" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20la%20migration%20de%20mes%20anciens%20dossiers%20vers%20ClinixOS%20Pro." target="_blank" rel="noopener">WhatsApp</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8. FAQ (handles remaining technical & trust objections) -->
+<!-- 7. REAL-OBJECTIONS FAQ ACCORDION -->
 <section id="faq" class="bg-white">
-  <div class="max-w-3xl mx-auto px-4 md:px-6 compact-sec">
+  <div class="max-w-3xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-xl mx-auto mb-7">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-2">Questions fréquentes</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Tout savoir <span class="text-blue-700">en 1 minute</span></h2>
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Questions fréquentes</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Réponses claires <span class="text-blue-700">aux questions des médecins</span></h2>
     </div>
+
     <div class="space-y-2.5" id="faq-list">
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>1. Ai-je besoin d'Internet ? Est-ce conforme à la Loi 18-07 ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>1. Comment marche la synchro 2 postes (Médecin + Secrétaire / Infirmier) sans Internet ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Non, 100 % hors-ligne.</strong> Vos dossiers patients restent strictement sur votre PC dans votre cabinet, sans aucun serveur externe — en conformité avec la <strong class="text-slate-900">Loi 18-07</strong>. Une coupure ADSL ou 4G n'interrompt jamais vos consultations.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Les <strong class="text-slate-900">2 postes inclus</strong> communiquent en temps réel via le réseau local de votre cabinet (<strong class="text-slate-900">Wi-Fi ou câble Ethernet</strong>), sans connexion Internet. Votre secrétaire ou infirmier enregistre les arrivées, gère la file d'attente et la caisse pendant que vous consultez. Une <strong class="text-slate-900">extension à plus de 2 postes reste possible</strong>.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>2. La licence 9&nbsp;900&nbsp;DA est-elle vraiment à vie ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>2. Comment mettre à jour les nouveaux médicaments ANPP et le logiciel ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> Un seul paiement de 9&nbsp;900&nbsp;DA à la livraison. <strong class="text-slate-900">0 DA/mois</strong>, aucun renouvellement annuel et 2 postes inclus (Médecin + Secrétaire).</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">La <strong class="text-slate-900">base algérienne ANPP (+6&nbsp;000 médicaments)</strong> est préinstallée hors-ligne (recherche instantanée en 2 lettres, ordonnances A5/A4 en Français, Arabe RTL et Hybride). Vous pouvez ajouter un nouveau médicament à tout moment, et le logiciel intègre des <strong class="text-slate-900">mises à jour gratuites avec sauvegarde automatique SQLite</strong> avant chaque mise à jour.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>3. Comment fonctionnent la Base ANPP et l'ordonnance A5 FR/AR en 3 sec ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>3. Compatible Windows et Mac (Intel + Apple Silicon) ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">La <strong class="text-slate-900">Base ANPP (+6&nbsp;000 médicaments algériens)</strong> est intégrée en local. Tapez 2 lettres, cliquez la posologie et imprimez en <strong class="text-slate-900">Français, Arabe RTL ou Hybride</strong> sur format A5 en 3 secondes.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> ClinixOS Pro fonctionne sur Windows (7, 8, 10, 11) et sur <strong class="text-slate-900">macOS (Intel et Apple Silicon M1/M2/M3/M4)</strong>, y compris en réseau local mixte (ex. Mac en salle de consultation + PC Windows à l'accueil). La sauvegarde et restauration en 1 clic sur clé USB sont incluses si vous changez de PC.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>4. Comment marchent les 2 postes (Médecin + Secrétaire) ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>4. Sécurité des données patients et conformité Loi 18-07 ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Les 2 PC inclus communiquent directement sur le <strong class="text-slate-900">réseau local (LAN)</strong> du cabinet sans Internet. La secrétaire enregistre les arrivées et vous voyez la file d'attente et les dossiers en temps réel.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">100&nbsp;% hors-ligne.</strong> Vos dossiers patients restent strictement stockés sur les ordinateurs de votre cabinet, sans aucun serveur externe ni cloud — en conformité avec la <strong class="text-slate-900">Loi 18-07</strong> et le secret médical. Aucune coupure ADSL ou 4G ne bloque vos consultations.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>5. Livraison 48h ouvrées et paiement à la livraison ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>5. Comment fonctionne le remboursement 15 jours par BaridiMob ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Votre clé USB ClinixOS Pro est livrée en <strong class="text-slate-900">48h ouvrées dans les 58 wilayas</strong>, à votre cabinet ou à domicile. Vous ouvrez le colis, vérifiez la clé USB, puis réglez 9&nbsp;900&nbsp;DA en espèces au livreur.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous disposez de <strong class="text-slate-900">15 jours calendaires</strong> après réception pour tester ClinixOS Pro au cabinet. Si le logiciel ne vous convient pas, envoyez un simple message sur WhatsApp (<strong class="text-slate-900">0558 495 780</strong>) avec votre nom et votre RIP BaridiMob : nous vous remboursons les <strong class="text-slate-900">9&nbsp;900&nbsp;DA intégralement par BaridiMob</strong>.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>6. Et si le logiciel ne me convient pas ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>6. Livraison sur clé USB dans les 58 wilayas et assistance à l'installation ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous êtes couvert par notre <strong class="text-slate-900">garantie 15 jours satisfait ou remboursé via BaridiMob</strong>. Testez ClinixOS Pro pendant 15 jours dans votre cabinet : s'il ne vous convient pas, un message WhatsApp suffit pour recevoir le remboursement intégral par BaridiMob.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>, au cabinet ou à domicile. Vous ouvrez et vérifiez le colis avant de régler 9&nbsp;900&nbsp;DA en espèces. L'installation est guidée par nos <strong class="text-slate-900">vidéos pas-à-pas et notre assistance WhatsApp incluse</strong>.</p></div>
       </div>
+
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
-        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 focus:outline-none">
-          <span>7. Compatible Windows 7 / 10 / 11, Mac et changement de PC ?</span>
-          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>7. Puis-je migrer mes anciens dossiers (EasyDoc, Daoini, Excel…) ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> Compatible Windows 7, 8, 10, 11 et macOS (y compris réseau local mixte). La sauvegarde et restauration en 1 clic sur clé USB est incluse si vous changez de PC.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> La migration de vos anciens dossiers est proposée en service optionnel sur devis via WhatsApp après votre commande. Le pack logiciel ClinixOS Pro reste à <strong class="text-slate-900">9&nbsp;900&nbsp;DA une seule fois à vie</strong>.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. FINAL CTA -->
+<!-- 8. FINAL CTA -->
 <section class="bg-slate-900">
   <div class="max-w-4xl mx-auto px-4 md:px-6 py-12 md:py-16 text-center">
-    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Équipez votre cabinet aujourd'hui — <span class="text-blue-300">9&nbsp;900&nbsp;DA une seule fois à vie.</span></h2>
-    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">0 DA/mois · 2 postes inclus · Base ANPP · Ordonnances A5 FR/AR en 3 sec · 100 % hors-ligne (Loi 18-07).</p>
-    <a href="#checkout" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base transition-colors">
-      Commander ma clé USB — 9&nbsp;900&nbsp;DA à la livraison
-      <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Équipez votre cabinet aujourd'hui — <span class="text-blue-300">9&nbsp;900&nbsp;DA à vie.</span></h2>
+    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">0 DA/mois · 2 postes inclus · Base ANPP (+6&nbsp;000 méd.) · 100&nbsp;% hors-ligne (Loi 18-07) · Windows &amp; Mac.</p>
+    <a href="#checkout" class="inline-flex items-center justify-center gap-2 px-6 py-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base transition-colors">
+      <span>Commander ma clé USB — 9&nbsp;900&nbsp;DA à la livraison</span>
+      <svg class="lucide" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-300">
       <span>✓ Paiement à la livraison</span>
-      <span>✓ Livraison 48h (58 wilayas)</span>
+      <span>✓ 58 wilayas (samedi au jeudi)</span>
       <span>✓ Garantie 15 jours BaridiMob</span>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="bg-white border-t border-slate-200 pb-20 sm:pb-8">
+<!-- FOOTER -->
+<footer class="bg-white border-t border-slate-200 cx-footer-pad">
   <div class="max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-slate-200">
       <div>
         <img src="/img/logo-v2.webp" alt="ClinixOS Pro" width="400" height="100" loading="lazy" decoding="async" class="h-8 w-auto object-contain mb-2" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none'}"/>
-        <p class="text-xs text-slate-600 leading-relaxed">Logiciel de gestion de cabinet médical 100 % hors-ligne (Loi 18-07) pour les médecins en Algérie. Zéro abonnement.</p>
+        <p class="text-xs text-slate-600 leading-relaxed">Logiciel de gestion de cabinet médical 100&nbsp;% hors-ligne (Loi 18-07) pour les médecins en Algérie. Zéro abonnement, 2 postes inclus.</p>
       </div>
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-2">Produit</h3>
         <ul class="space-y-1.5 text-xs text-slate-600">
-          <li><a class="hover:text-blue-700" href="#preuves">Avantages</a></li>
-          <li><a class="hover:text-blue-700" href="#captures">Démo du logiciel</a></li>
-          <li><a class="hover:text-blue-700" href="#tarifs">Tarif — 9&nbsp;900 DA</a></li>
-          <li><a class="hover:text-blue-700" href="#checkout">Commander</a></li>
-          <li><a class="hover:text-blue-700" href="#faq">FAQ</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#workflow">Avantages</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#captures">Captures &amp; Démo</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#tarif">Pourquoi 9&nbsp;900&nbsp;DA ?</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#checkout">Commander</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#faq">FAQ</a></li>
         </ul>
       </div>
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-2">Support praticiens</h3>
         <ul class="space-y-1.5 text-xs text-slate-600">
-          <li><a class="hover:text-emerald-700 font-medium" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro..." target="_blank" rel="noopener">WhatsApp 7j/7 : 0558 495 780</a></li>
-          <li>Livraison express 48h ouvrées — 58 wilayas</li>
-          <li><a class="hover:text-blue-700" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20partager%20mon%20t%C3%A9moignage%20sur%20ClinixOS%20Pro" target="_blank" rel="noopener">Partager votre témoignage</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-emerald-700 font-medium" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener">WhatsApp : 0558 495 780</a></li>
+          <li>Livraison rapide 58 wilayas (samedi au jeudi)</li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="https://demo.clinixospro.com" target="_blank" rel="noopener">Démo interactive</a></li>
         </ul>
       </div>
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-2">Informations</h3>
         <ul class="space-y-1.5 text-xs text-slate-600">
-          <li><a class="hover:text-blue-700" href="legal.html#mentions">Mentions légales</a></li>
-          <li><a class="hover:text-blue-700" href="legal.html#confidentialite">Politique de confidentialité</a></li>
-          <li><a class="hover:text-blue-700" href="legal.html#cgv">Conditions générales de vente</a></li>
-          <li><a class="hover:text-blue-700" href="legal.html#remboursement">Garantie 15 jours BaridiMob</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="legal.html#mentions">Mentions légales</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="legal.html#confidentialite">Politique de confidentialité</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="legal.html#cgv">Conditions générales de vente</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="legal.html#remboursement">Garantie 15 jours BaridiMob</a></li>
         </ul>
       </div>
     </div>
     <div class="pt-5 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>© 2026 ClinixOS Pro Algérie. Tous droits réservés.</div>
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <span>Paiement à la livraison</span>
-        <span>·</span>
-        <span>Livraison 48h (58 wilayas)</span>
-        <span>·</span>
-        <span>Garantie 15 jours BaridiMob</span>
-      </div>
+      <div>Paiement à la livraison · 58 wilayas (sam–jeu) · Garantie 15 jours BaridiMob.</div>
     </div>
   </div>
 </footer>
@@ -830,13 +839,13 @@ window.cxSendCapi = function(payload){
 <!-- Lightbox -->
 <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-slate-900/95 flex-col" role="dialog" aria-modal="true" aria-label="Capture agrandie — appuyez sur Échap pour fermer">
   <div class="flex items-center justify-between gap-3 px-4 py-3">
-    <span id="lb-title" class="text-sm font-medium text-slate-200 truncate">Tableau de bord</span>
-    <button id="lb-close" type="button" aria-label="Fermer" class="w-10 h-10 shrink-0 rounded-lg bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors">
-      <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span id="lb-title" class="text-sm font-medium text-slate-200 truncate">Ordonnance A5</span>
+    <button id="lb-close" type="button" aria-label="Fermer" class="w-11 h-11 shrink-0 rounded-lg bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors">
+      <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <div id="lb-stage" class="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center px-4 pb-1">
-    <img id="lb-img" src="" alt="" style="touch-action:none" class="max-w-full max-h-full w-auto h-auto rounded-lg border border-white/20 object-contain transition-transform duration-150 select-none"/>
+    <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Aperçu agrandi" style="touch-action:none" class="max-w-full max-h-full w-auto h-auto rounded-lg border border-white/20 object-contain transition-transform duration-150 select-none"/>
     <button id="lb-prev" type="button" aria-label="Photo précédente" class="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-24 rounded-xl bg-black/50 hover:bg-black/70 text-white inline-flex items-center justify-center transition-colors">
       <svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
@@ -854,14 +863,14 @@ window.cxSendCapi = function(payload){
 
 <!-- Sticky order bar -->
 <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5">
-  <a href="#checkout" class="max-w-xl mx-auto flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-xs sm:text-sm transition-colors">
-    <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-    <span>COMMANDER — 9&nbsp;900&nbsp;DA · PAIEMENT À LA LIVRAISON</span>
+  <a href="#checkout" class="max-w-xl mx-auto flex items-center justify-center gap-2 px-3.5 py-3 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors">
+    <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+    <span><span class="cta-short">COMMANDER · 9&nbsp;900&nbsp;DA À LA LIVRAISON</span><span class="cta-long">COMMANDER — 9&nbsp;900&nbsp;DA · PAIEMENT À LA LIVRAISON</span></span>
   </a>
 </div>
 
-<!-- Compact floating WhatsApp trigger (visible on mobile & desktop, never overlaps sticky CTA) -->
-<a id="wa-float" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro..." target="_blank" rel="noopener" aria-label="Poser une question sur WhatsApp avant de commander">
+<!-- Non-overlapping floating WhatsApp helper -->
+<a id="wa-float" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Pro" target="_blank" rel="noopener" aria-label="Poser une question sur WhatsApp avant de commander">
   <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
   <span>Question ?</span>
 </a>
@@ -869,6 +878,29 @@ window.cxSendCapi = function(payload){
 <script>
 (function(){
   'use strict';
+
+  /* Verified testimonials renderer (stays hidden until CX_TESTIMONIALS is populated) */
+  (function(){
+    var data = window.CX_TESTIMONIALS || [];
+    var sec = document.getElementById('temoignages');
+    var grid = document.getElementById('testimonial-grid');
+    if (!sec || !grid || !data.length) return;
+    data.slice(0, 6).forEach(function(t){
+      var card = document.createElement('div');
+      card.className = 'bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between';
+      var q = document.createElement('p');
+      q.className = 'text-sm text-slate-700 leading-relaxed mb-4';
+      q.textContent = '« ' + (t.quote || '') + ' »';
+      card.appendChild(q);
+      var meta = document.createElement('div');
+      meta.className = 'text-xs font-bold text-slate-900 pt-3 border-t border-slate-100';
+      meta.textContent = [t.name, t.specialty || t.role, t.wilaya || t.city].filter(Boolean).join(' · ');
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+    sec.classList.remove('hidden');
+  })();
+
   var CX_BASE = 9900;
   function cxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   window.cxBtnLabel = function(){
@@ -897,7 +929,7 @@ window.cxSendCapi = function(payload){
 (function(){
   'use strict';
 
-  /* Hero poster tap-to-play: keeps poster 100% bright with no black bar until clicked */
+  /* Hero poster tap-to-play */
   var hvWrap = document.getElementById('hero-video-wrap');
   var hv = document.getElementById('hero-video');
   if (hvWrap && hv) {
@@ -922,7 +954,7 @@ window.cxSendCapi = function(payload){
   var galCaption = document.getElementById('gal-caption');
   var galCount = document.getElementById('gal-count');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gal-thumb'));
-  var lbSel = {src:'https://pub-00a581c21b8040a7b6746ef936cb9b01.r2.dev/dashboard-1600.jpg', alt:'Tableau de bord ClinixOS Pro', title:'Tableau de bord'};
+  var lbSel = {src:'/img/ordonnance-1600.jpg', alt:'Éditeur d\'ordonnance A5 ClinixOS Pro', title:'Ordonnance A5/A4 — Base ANPP (FR / AR)'};
   var lbIndex = 0;
   function galItems(){
     return thumbs.map(function(btn){
@@ -932,13 +964,15 @@ window.cxSendCapi = function(payload){
   if (galView && thumbs.length) {
     thumbs.forEach(function(btn, i){
       btn.addEventListener('click', function(){
-        lbSel = {src: btn.getAttribute('data-full'), alt: btn.getAttribute('data-alt'), title: btn.getAttribute('data-title')};
+        var full = btn.getAttribute('data-full');
+        var webp = btn.getAttribute('data-webp') || full;
+        lbSel = {src: full, alt: btn.getAttribute('data-alt'), title: btn.getAttribute('data-title')};
         lbIndex = i;
         galView.style.opacity = '0';
         setTimeout(function(){
-          galView.src = lbSel.src;
+          galView.src = webp;
           galView.alt = lbSel.alt;
-          galView.srcset = lbSel.src.replace('-1600.jpg','-480.jpg') + ' 480w, ' + lbSel.src.replace('-1600.jpg','-800.jpg') + ' 800w, ' + lbSel.src + ' 1600w';
+          galView.srcset = webp.replace('-800.webp','-480.webp') + ' 480w, ' + webp + ' 800w, ' + full + ' 1600w';
           if (galTitle) galTitle.textContent = lbSel.title;
           if (galCaption) galCaption.textContent = btn.getAttribute('data-caption');
           if (galCount) galCount.textContent = (i + 1) + ' / ' + thumbs.length;
@@ -1036,17 +1070,23 @@ window.cxSendCapi = function(payload){
     });
   }
 
-  /* Sticky CTA + non-overlapping mobile WhatsApp lift */
+  /* Zero-collision sticky CTA + WhatsApp float lift */
   var sticky = document.getElementById('sticky-cta');
   var order = document.getElementById('commander');
   var waFloat = document.getElementById('wa-float');
   var orderIn = false;
   function cxScrollState(){
-    var showSticky = window.scrollY > 420 && !orderIn;
+    var rectIn = false;
+    if (order) {
+      var r = order.getBoundingClientRect();
+      rectIn = r.top < window.innerHeight - 40 && r.bottom > 80;
+    }
+    var inForm = orderIn || rectIn;
+    var showSticky = window.scrollY > 420 && !inForm;
     if (sticky) sticky.classList.toggle('show', showSticky);
     if (waFloat) {
       waFloat.classList.toggle('wa-lifted', showSticky);
-      waFloat.classList.toggle('wa-hidden', orderIn);
+      waFloat.classList.toggle('wa-hidden', inForm);
     }
   }
   if ('IntersectionObserver' in window && order) {
@@ -1085,7 +1125,7 @@ window.cxSendCapi = function(payload){
     });
   });
 
-  /* Reliable smooth anchor scrolling */
+  /* Smooth anchor scroll */
   document.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener('click', function(e){
       var hash = link.getAttribute('href');
@@ -1099,18 +1139,8 @@ window.cxSendCapi = function(payload){
       if (history.pushState) history.pushState(null, '', hash);
     });
   });
-  if (location.hash === '#commander') {
-    setTimeout(function(){
-      var legacy = document.getElementById('checkout');
-      if (!legacy) return;
-      var header = document.querySelector('header');
-      var offset = (header ? header.offsetHeight : 64) + 14;
-      window.scrollTo({top: legacy.getBoundingClientRect().top + window.scrollY - offset, behavior: 'auto'});
-      if (history.replaceState) history.replaceState(null, '', '#checkout');
-    }, 250);
-  }
 
-  /* Lazy locations.js loader (on form near-view, interaction, or idle) */
+  /* Lazy locations.js loader */
   function loadLocations(){
     if (typeof LOCATIONS_DATA !== 'undefined' || loadLocations.done) return;
     loadLocations.done = true;
@@ -1131,11 +1161,11 @@ window.cxSendCapi = function(payload){
     ['pointerdown','focusin'].forEach(function(ev){
       f.addEventListener(ev, loadLocations, {once:true, capture:true, passive:true});
     });
-    if ('requestIdleCallback' in window) window.requestIdleCallback(loadLocations, {timeout: 3500});
-    setTimeout(loadLocations, 3000);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadLocations, {timeout: 3000});
+    setTimeout(loadLocations, 2500);
   })();
 
-  /* Referral links (?ref=CODE): -10% banner, promo prefill, dynamic 8910 DA price */
+  /* Referral links (?ref=CODE) */
   (function(){
     function cleanRef(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9\-_]/g,'').slice(0,32); }
     var fresh = '', code = '';
@@ -1156,7 +1186,7 @@ window.cxSendCapi = function(payload){
     if (form && !document.getElementById('ref-banner')) {
       var b = document.createElement('div');
       b.id = 'ref-banner';
-      b.setAttribute('style', 'background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px');
+      b.setAttribute('style', 'background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:14px');
       b.innerHTML = 'Code parrain <b>' + code.replace(/</g,'&lt;') + '</b> appliqu&eacute; : vous b&eacute;n&eacute;ficiez de <b>-10&nbsp;%</b> (8&nbsp;910&nbsp;DA au lieu de 9&nbsp;900&nbsp;DA).';
       form.insertBefore(b, form.firstChild);
     }
@@ -1171,7 +1201,7 @@ window.cxSendCapi = function(payload){
     var citySelect = document.getElementById('city');
     if (wilayaSelect && citySelect && typeof LOCATIONS_DATA !== 'undefined' && !wilayaSelect.dataset.populated) {
       wilayaSelect.dataset.populated = '1';
-      var wOpts = '<option disabled="" selected="" value="">Sélectionnez votre wilaya (1 à 58)</option>';
+      var wOpts = '<option disabled selected value="">Sélectionnez votre wilaya (1 à 58)</option>';
       LOCATIONS_DATA.forEach(function(loc, i){
         var code = String(i + 1).padStart(2, '0');
         wOpts += '<option value="' + code + ' - ' + loc.w + '" data-idx="' + i + '">' + code + ' - ' + loc.w + '</option>';
@@ -1179,7 +1209,7 @@ window.cxSendCapi = function(payload){
       wilayaSelect.innerHTML = wOpts;
       wilayaSelect.addEventListener('change', function(){
         var idx = wilayaSelect.options[wilayaSelect.selectedIndex].getAttribute('data-idx');
-        citySelect.innerHTML = '<option disabled="" selected="" value="">Choisir votre commune…</option>';
+        citySelect.innerHTML = '<option disabled selected value="">Choisir votre commune…</option>';
         citySelect.disabled = true;
         if (idx !== null && LOCATIONS_DATA[idx]) {
           LOCATIONS_DATA[idx].c.forEach(function(c){
@@ -1206,6 +1236,29 @@ window.cxSendCapi = function(payload){
     el.setAttribute('aria-invalid', bad ? 'true' : 'false');
     if (bad) el.setAttribute('aria-describedby', 'form-error'); else el.removeAttribute('aria-describedby');
     el.classList.toggle('field-invalid', !!bad);
+  }
+
+  /* Instant phone validation feedback */
+  var phoneInput = document.getElementById('phone');
+  var phoneHint = document.getElementById('phone-hint');
+  if (phoneInput && phoneHint) {
+    phoneInput.addEventListener('input', function(){
+      var val = phoneInput.value.trim();
+      if (!val) {
+        phoneInput.classList.remove('field-valid', 'field-invalid');
+        phoneHint.textContent = 'Format algérien : 05, 06 ou 07 (10 chiffres).';
+        phoneHint.className = 'text-[11px] text-slate-500 block mt-1';
+      } else if (validDzPhone(val)) {
+        phoneInput.classList.add('field-valid');
+        phoneInput.classList.remove('field-invalid');
+        phoneHint.textContent = '✓ Numéro algérien valide.';
+        phoneHint.className = 'text-[11px] font-semibold text-emerald-700 block mt-1';
+      } else {
+        phoneInput.classList.remove('field-valid');
+        phoneHint.textContent = 'Saisissez 10 chiffres commençant par 05, 06 ou 07.';
+        phoneHint.className = 'text-[11px] text-slate-500 block mt-1';
+      }
+    });
   }
 
   /* Preserved checkout reliability: idempotent submission_id + localStorage anti-loss outbox + confirmed-success redirect */
@@ -1299,7 +1352,6 @@ window.cxSendCapi = function(payload){
       var p2Ok = !phone2.value.trim() || validDzPhone(phone2.value); mark(phone2, !p2Ok); if (!p2Ok) errors.push('2ᵉ numéro valide');
       mark(wilaya, !wilaya.value); if (!wilaya.value) errors.push('votre wilaya');
       mark(city, !city.value || city.disabled); if (!city.value || city.disabled) errors.push('votre commune');
-      /* Address is intentionally OPTIONAL to reduce mobile checkout friction */
       mark(address, false);
 
       var promo = document.getElementById('promo_code');
@@ -1333,7 +1385,6 @@ window.cxSendCapi = function(payload){
           sessionStorage.setItem('cx_submission_id', sid);
           sessionStorage.setItem('cx_order_summary', JSON.stringify({total: total}));
         } catch(e){}
-        /* Non-blocking server-side CAPI Purchase deduplicated via event_id = submission_id */
         if (window.cxSendCapi) {
           window.cxSendCapi({
             event_name: 'Purchase',

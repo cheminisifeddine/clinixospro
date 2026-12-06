@@ -125,13 +125,16 @@ export async function onRequestPost(context) {
     return jsonRes({ ok: false, error: 'missing_event_id' }, 400);
   }
 
-  const token = env && env.META_CAPI_TOKEN;
+  const isDental = body.site === 'dental';
+  const token = isDental ? (env && env.META_DENTAL_CAPI_TOKEN) : (env && env.META_CAPI_TOKEN);
   if (!token) {
-    console.warn('[CAPI] META_CAPI_TOKEN not configured; skipping', eventName, eventId);
+    console.warn('[CAPI] token not configured; skipping', eventName, eventId);
     return jsonRes({ ok: true, skipped: 'missing_token', event_id: eventId }, 200);
   }
 
-  const pixelId = (env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID;
+  const pixelId = isDental
+    ? ((env && env.META_DENTAL_PIXEL_ID) || '1676469174046374')
+    : ((env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID);
   const cookies = parseCookies(request.headers.get('Cookie') || '');
   const clientIp = request.headers.get('CF-Connecting-IP') || '';
   const clientUa = request.headers.get('User-Agent') || '';
@@ -167,10 +170,11 @@ export async function onRequestPost(context) {
   const value = Number.isFinite(rawVal) && rawVal > 0 && rawVal <= 1000000 ? Math.round(rawVal) : 9900;
   const eventSourceUrl = String(body.event_source_url || 'https://clinixospro.com/').slice(0, 512);
 
+  const brandName = isDental ? 'ClinixOS Dental' : 'ClinixOS Pro';
   const customData = {
     currency: 'DZD',
     value,
-    content_name: eventName === 'ViewContent' ? 'ClinixOS Pro' : 'ClinixOS Pro - Cle USB',
+    content_name: eventName === 'ViewContent' ? brandName : `${brandName} - Cle USB`,
   };
   if (eventName === 'Purchase') {
     customData.content_type = 'product';
