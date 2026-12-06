@@ -147,7 +147,7 @@ export async function onRequestPost(context) {
     return json({ error: 'Le nom complet est obligatoire (2 à 80 caractères, lettres uniquement).' }, 400);
   }
   if (!phoneE164) {
-    return json({ error: 'Numéro de téléphone invalide. Exemple : 0770 49 49 50.' }, 400);
+    return json({ error: 'Numéro de téléphone invalide. Exemple : 0550 00 00 00.' }, 400);
   }
   if (!validEmail(email)) {
     return json({ error: 'Adresse e-mail invalide.' }, 400);

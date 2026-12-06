@@ -7,7 +7,6 @@
 <meta name="description" content="Votre commande ClinixOS Pro est enregistrée. Confirmez-la sur WhatsApp pour une expédition prioritaire."/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#1D4ED8"/>
-<meta http-equiv="Cache-Control" content="no-store"/>
 <link rel="icon" type="image/png" href="img/favicon.png"/>
 <link rel="stylesheet" href="styles.css"/>
 <style>
@@ -65,15 +64,22 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 try {
   fbq('init','3184145215124032');
   fbq('track','PageView');
-  /* Purchase fires ONLY here, ONLY after a verified order, and ONLY once:
-     index.html sets sessionStorage.cx_order_ok='1' right before redirecting.
-     A direct visit or a page refresh can never fire it twice. */
+  /* Dynamic sanitized price from ?price= (fallback 9900) so referral discounts
+     pass exact Purchase value. Deduplicated with server-side CAPI via eventID = submission_id. */
+  var params = new URLSearchParams(location.search);
+  var rawPrice = params.get('price');
+  var CX_PRICE = (rawPrice && /^\d{3,6}$/.test(rawPrice)) ? parseInt(rawPrice, 10) : 9900;
+  window.CX_PRICE = CX_PRICE;
+  var CX_EID = (params.get('eid') || (window.sessionStorage && sessionStorage.getItem('cx_submission_id')) || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   if (window.sessionStorage &&
       sessionStorage.getItem('cx_order_ok') === '1' &&
       sessionStorage.getItem('cx_purchase_fired') !== '1') {
-    /* Fixed price: 9 900 DA — must match index.html CX_BASE. */
-    var CX_PRICE = 9900;
-    fbq('track','Purchase',{currency:'DZD', value:CX_PRICE, content_name:'ClinixOS Pro - Cle USB', content_type:'product'});
+    var purPayload = {currency:'DZD', value:CX_PRICE, content_name:'ClinixOS Pro - Cle USB', content_type:'product'};
+    if (CX_EID) {
+      fbq('track','Purchase', purPayload, {eventID: CX_EID});
+    } else {
+      fbq('track','Purchase', purPayload);
+    }
     sessionStorage.setItem('cx_purchase_fired','1');
   }
 } catch(e){}
@@ -193,14 +199,14 @@ try {
           </li>
           <li class="flex items-center gap-2">
             <svg class="text-slate-500" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-            <span>Livraison Yalidine / Maystro — 58 wilayas</span>
+            <span>Livraison express 48h ouvrées — 58 wilayas</span>
           </li>
         </ul>
       </div>
     </div>
     <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <div>© 2026 ClinixOS Pro Algérie. Tous droits réservés. Conçu pour le corps médical algérien.</div>
-      <div>Paiement à la livraison · Garantie 7 jours · Livraison 58 wilayas.</div>
+      <div>Paiement à la livraison · Garantie 15 jours BaridiMob · Livraison 48h (58 wilayas).</div>
     </div>
   </div>
 </footer>
@@ -211,9 +217,12 @@ try {
    redirect); ?price= is the fallback for the total when storage is
    unavailable. */
 (function(){
-  /* Fixed price: 9 900 DA — must match index.html CX_BASE. */
-  var CX_PRICE = 9900;
-  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DA'; }
+  var params = new URLSearchParams(location.search);
+  var rawPrice = params.get('price');
+  var CX_PRICE = (typeof window.CX_PRICE === 'number' && window.CX_PRICE > 0)
+    ? window.CX_PRICE
+    : ((rawPrice && /^\d{3,6}$/.test(rawPrice)) ? parseInt(rawPrice, 10) : 9900);
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0DA'; }
   var el;
   el = document.getElementById('sum-base');  if (el) el.textContent = fmt(CX_PRICE);
   el = document.getElementById('sum-total'); if (el) el.textContent = fmt(CX_PRICE);
