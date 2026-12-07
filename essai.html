@@ -1,487 +1,586 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-DZ">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Essai gratuit ClinixOS 7 jours — Logiciel de cabinet médical</title>
-<meta name="description" content="Téléchargez ClinixOS gratuitement pendant 7 jours. Logiciel de gestion de cabinet médical, 100 % hors-ligne, compatible Windows 10/11 et Windows 7/8.1."/>
+<title>Télécharger ClinixOS Pro — Essai gratuit 7 jours (Windows &amp; Mac)</title>
+<meta name="description" content="Téléchargez votre essai gratuit 7 jours de ClinixOS Pro ou ClinixOS Dental (v3.5.3). 100 % hors ligne pour Windows 10/11 et macOS. Installation offerte en 3 min via AnyDesk."/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
-<meta name="theme-color" content="#1D4ED8"/>
+<meta name="theme-color" content="#0f172a"/>
 <link rel="canonical" href="https://clinixospro.com/essai"/>
 <meta property="og:site_name" content="ClinixOS"/>
 <meta property="og:type" content="website"/>
+<meta property="og:locale" content="fr_DZ"/>
 <meta property="og:url" content="https://clinixospro.com/essai"/>
-<meta property="og:title" content="Essai gratuit ClinixOS 7 jours"/>
-<meta property="og:description" content="7 jours d'accès complet, sans carte bancaire. Logiciel de gestion de cabinet médical 100 % hors-ligne, pour Windows 10/11 et Windows 7/8.1."/>
+<meta property="og:title" content="Téléchargez votre essai gratuit de ClinixOS (7 jours)"/>
+<meta property="og:description" content="Accès complet pendant 7 jours, 100 % hors ligne sur Windows et Mac. Tous vos dossiers patients sont conservés lors de l’activation."/>
 <meta property="og:image" content="https://clinixospro.com/img/og-1200x630.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Essai gratuit ClinixOS 7 jours"/>
-<meta name="twitter:description" content="7 jours d'accès complet, sans carte bancaire. Logiciel de cabinet médical 100 % hors-ligne, Windows 10/11 et 7/8.1."/>
+<meta name="twitter:title" content="Téléchargez votre essai gratuit de ClinixOS (7 jours)"/>
+<meta name="twitter:description" content="Essai gratuit 7 jours • Version 3.5.3 • 100 % Hors ligne — Windows 10/11 et macOS."/>
 <meta name="twitter:image" content="https://clinixospro.com/img/og-1200x630.jpg"/>
 <link rel="icon" type="image/png" href="/img/favicon.png"/>
-<style>
-  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#0f172a;background:#f8fafc;-webkit-text-size-adjust:100%;line-height:1.55}
-  a{color:#1d4ed8;text-decoration:none}
-  a:hover{text-decoration:underline}
-  img{max-width:100%}
-  .container{max-width:1120px;margin:0 auto;padding:0 20px}
-  .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
-  .header-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
-  .logo img{height:34px;width:auto;object-fit:contain}
-  .nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:#475569}
-  .nav a{color:inherit}
-  .nav a:hover{color:#1d4ed8;text-decoration:none}
-  .header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:#1d4ed8;border:1px solid #1e40af;color:#fff!important;font-size:14px;font-weight:700;white-space:nowrap}
-  .header-cta:hover{background:#1e40af;text-decoration:none}
-  .hero{padding:34px 0 26px;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
-  .badge .dot{width:6px;height:6px;border-radius:50%;background:#1d4ed8}
-  h1{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.035em;margin:18px 0 14px;font-weight:800;color:#0f172a}
-  h1 span{color:#1d4ed8}
-  .lead{font-size:18px;line-height:1.65;color:#475569;margin:0 0 22px;max-width:560px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:11px;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:background .15s ease,box-shadow .15s ease}
-  .btn-primary{background:#1d4ed8;border-color:#1e40af;color:#fff!important;box-shadow:0 8px 24px rgba(29,78,216,.22)}
-  .btn-primary:hover{background:#1e40af;text-decoration:none}
-  .btn-secondary{background:#fff;border-color:#cbd5e1;color:#0f172a!important}
-  .btn-secondary:hover{border-color:#1d4ed8;color:#1d4ed8!important;text-decoration:none}
-  .btn:disabled{opacity:.65;cursor:wait}
-  .reassure{font-size:12px;color:#64748b;margin:8px 0 20px}
-  .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-width:560px}
-  .check{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:8px 10px}
-  .check svg{flex:0 0 auto;margin-top:1px;color:#15803d}
-  .form-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 16px 50px rgba(15,23,42,.08);padding:24px;scroll-margin-top:88px}
-  .form-card h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}
-  .form-sub{font-size:13px;color:#64748b;margin:0 0 18px;line-height:1.55}
-  .field{margin-bottom:13px}
-  .field label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px}
-  .field .opt{font-weight:500;color:#475569}
-  .field input{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:9px;padding:0 13px;font:inherit;font-size:15px;color:#0f172a;background:#fff;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
-  .field input::placeholder{color:#94a3b8}
-  .field input:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
-  .hint{display:block;font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.4}
-  .field input[aria-invalid="true"]{border-color:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.12)}
-  .form-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.5;margin-bottom:12px}
-  .form-error.show{display:block}
-  .form-btn{width:100%;min-height:52px;background:#1d4ed8;color:#fff;border:1px solid #1e40af;border-radius:10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-  .form-btn:hover{background:#1e40af}
-  .form-btn:disabled{opacity:.7;cursor:wait}
-  .micro{font-size:11px;color:#64748b;text-align:center;margin:9px 0 0;line-height:1.5}
-  .success{display:none}
-  .success.show{display:block}
-  .success-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .success-head .icon{width:38px;height:38px;border-radius:50%;background:#ecfdf5;border:1px solid #a7f3d0;display:flex;align-items:center;justify-content:center;color:#047857;flex:0 0 auto}
-  .success h2{font-size:21px;margin:0}
-  .success p{font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px}
-  .success .btn{width:100%;min-height:50px;margin:4px 0}
-  .success .fallback{font-size:11px;color:#64748b;text-align:center;margin-top:8px}
-  .success .fallback a{text-decoration:underline}
-  .file-meta{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:10.5px;line-height:1.6;color:#475569;margin:12px 0;word-break:break-word}
-  .file-meta b{color:#0f172a}
-  .support{font-size:12px;color:#475569;text-align:center;margin-top:12px;line-height:1.5}
-  .support a{font-weight:700;color:#047857}
-  .steps{padding:26px 0;background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
-  .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .step{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
-  .step .num{width:27px;height:27px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .step b{display:block;font-size:13px;color:#0f172a;margin-bottom:2px}
-  .step span{display:block;font-size:11.5px;color:#64748b;line-height:1.45}
-  section.block{padding:48px 0}
-  .section-head{max-width:680px;margin:0 auto 26px;text-align:center}
-  .section-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8;margin-bottom:8px}
-  .section-head h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:#0f172a}
-  .section-head p{font-size:14px;color:#64748b;margin:0}
-  .compat{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
-  .compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-  .compat h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
-  .compat p{font-size:14px;color:#64748b;margin:0 0 16px}
-  .compat-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .compat-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#334155}
-  .compat-list svg{flex:0 0 auto;color:#15803d;margin-top:2px}
-  .compat-visual{background:#0f172a;border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(15,23,42,.16)}
-  .compat-visual img{display:block;width:100%;height:auto;border-radius:9px}
-  .included{background:#f8fafc}
-  .included-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .included-item{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 13px;font-size:12.5px;color:#334155}
-  .included-item svg{flex:0 0 auto;color:#15803d;margin-top:1px}
-  .faq{background:#fff;border-top:1px solid #e2e8f0}
-  .faq-list{max-width:760px;margin:0 auto;display:grid;gap:9px}
-  details{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:0 16px}
-  summary{cursor:pointer;list-style:none;padding:15px 0;font-size:13.5px;font-weight:700;color:#0f172a;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';font-size:20px;font-weight:400;color:#64748b;line-height:1}
-  details[open] summary::after{content:'−'}
-  details p{font-size:12.5px;color:#475569;line-height:1.65;margin:0 0 15px}
-  .footer{background:#0f172a;color:#cbd5e1;padding:32px 0 24px;margin-top:0}
-  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr;gap:24px;align-items:start}
-  .footer .logo img{height:30px;filter:brightness(0) invert(1)}
-  .footer p{font-size:11px;line-height:1.65;color:#94a3b8;margin:8px 0 0}
-  .footer h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#e2e8f0;margin:0 0 8px}
-  .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:11.5px}
-  .footer a{color:#cbd5e1}
-  .footer a:hover{color:#fff;text-decoration:none}
-  .qr{background:#fff;border-radius:9px;padding:5px;width:88px;height:88px;display:block}
-  .footer-bottom{border-top:1px solid #1e293b;margin-top:24px;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:10.5px;color:#94a3b8}
-  .hidden{display:none!important}
-  @media(max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:26px}
-    .hero{padding-top:24px}
-    .nav{display:none}
-    .form-card{max-width:560px;margin:0 auto;width:100%}
-    .compat-grid{grid-template-columns:1fr;gap:18px}
-    .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:20px}
-    .footer-grid .qr-wrap{display:none}
-    .included-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @media(max-width:640px){
-    .container{padding:0 16px}
-    .header-inner{height:62px}
-    .logo img{height:29px}
-    .header-cta{min-height:48px;padding:0 13px;font-size:12px}
-    .hero{padding:20px 0 18px}
-    h1{font-size:30px;line-height:1.1;margin:14px 0 10px}
-    .lead{font-size:15px;line-height:1.55;margin-bottom:16px}
-    .btn{min-height:48px;font-size:14px}
-    .checks{grid-template-columns:1fr 1fr;gap:6px}
-    .check{font-size:10.5px;padding:7px 8px}
-    .form-card{padding:18px;border-radius:14px}
-    .form-card h2{font-size:20px}
-    .steps-grid{grid-template-columns:1fr;gap:8px}
-    .step{padding:11px 13px}
-    section.block{padding:34px 0}
-    .included-grid{grid-template-columns:1fr 1fr;gap:7px}
-    .included-item{font-size:11px;padding:10px}
-    .footer-grid{grid-template-columns:1fr 1fr;gap:18px}
-    .footer-grid > div:first-child{grid-column:1 / -1}
-    .footer .logo img{height:26px}
-    .form-btn{min-height:52px}
-    .hero-actions .btn{width:100%}
-    .hero-actions{display:block}
-    .hero-actions .btn{margin-bottom:8px}
-    .hero-actions .btn-secondary{display:none}
-    .checks{display:none}
-    .reassure{display:none}
-    .hero{padding-top:14px}
-  }
-  @media(max-width:360px){
-    .checks{grid-template-columns:1fr}
-    .included-grid{grid-template-columns:1fr}
-    .header-cta{font-size:11px;padding:0 10px}
-  }
-</style>
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png"/>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <script>
-/* Meta Pixel — light deferred load; events are queued immediately. */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+t.src=v;var done=!1;var inject=function(){if(done)return;done=!0;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
+f.addEventListener('load',inject);f.setTimeout(inject,1500)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','3184145215124032');fbq('track','PageView');
+fbq('init','3184145215124032');
+fbq('track','PageView');
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS","url":"https://clinixospro.com/essai","applicationCategory":"MedicalApplication","operatingSystem":"Windows 10, Windows 11, Windows 7, Windows 8.1","softwareVersion":"3.5.2","inLanguage":"fr-DZ","description":"Logiciel de gestion de cabinet médical 100 % hors-ligne : dossiers patients, consultations, ordonnances, planning, caisse et statistiques. Essai gratuit 7 jours.","offers":{"@type":"Offer","price":"0","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/essai"},"publisher":{"@type":"Organization","name":"ClinixOS","url":"https://clinixospro.com/"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"L'essai est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. 7 jours d'accès complet, sans carte bancaire."}},{"@type":"Question","name":"Que se passe-t-il après 7 jours ?","acceptedAnswer":{"@type":"Answer","text":"L'écran d'activation apparaît. Vous saisissez votre code d'activation pour continuer. Vos données restent intactes."}},{"@type":"Question","name":"Puis-je installer sur le PC du médecin et celui de la secrétaire ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le même installateur fonctionne sur les deux postes. Pour la synchronisation, le PC du médecin doit être le poste principal."}},{"@type":"Question","name":"Est-ce que cela fonctionne sans Internet ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ClinixOS fonctionne entièrement en local. Internet n'est pas nécessaire pour utiliser le logiciel."}},{"@type":"Question","name":"Comment obtenir un code d'activation ?","acceptedAnswer":{"@type":"Answer","text":"Appelez ou écrivez sur WhatsApp au 0770 49 49 50."}}]}
-</script>
+<style>
+  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  :root{
+    --navy:#0f172a;
+    --navy-2:#1e293b;
+    --slate:#475569;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --surface:#ffffff;
+    --bg:#f8fafc;
+    --blue:#1d4ed8;
+    --blue-dark:#1e40af;
+    --blue-soft:#eff6ff;
+    --blue-border:#bfdbfe;
+    --teal:#0f766e;
+    --teal-dark:#115e59;
+    --teal-soft:#f0fdfa;
+    --teal-border:#99f6e4;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--navy);background:var(--bg);line-height:1.55;font-feature-settings:'cv02','cv03','cv04','cv11'}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .brand:hover{text-decoration:none}
+  .brand img{height:30px;width:auto;display:block}
+  .header-links{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:600;color:var(--slate)}
+  .header-links a{color:inherit}
+  .header-links a:hover{color:var(--blue);text-decoration:none}
+  .header-phone{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:9px;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-dark)!important;font-size:13px;font-weight:700;white-space:nowrap}
+  .header-phone:hover{background:#ccfbf1;text-decoration:none}
+
+  /* Hero & Trust Bar */
+  .hero{padding:36px 0 24px;background:linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .hero-center{text-align:center;max-width:740px;margin:0 auto}
+  .trust-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-dark);font-size:12.5px;font-weight:700;letter-spacing:.01em}
+  .trust-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+  h1{margin:16px 0 12px;font-size:clamp(1.75rem,3.6vw,2.65rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;color:var(--navy)}
+  .subhead{margin:0 auto 24px;font-size:16px;line-height:1.6;color:var(--slate);max-width:640px}
+
+  /* Product Switcher Tabs */
+  .tab-bar{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:12px;background:#e2e8f0;border:1px solid var(--line-strong);width:100%;max-width:500px}
+  .tab-btn{border:0;background:transparent;color:var(--slate);padding:11px 16px;border-radius:9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+  .tab-btn strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .tab-btn span{font-size:11.5px;font-weight:500;opacity:.85}
+  .tab-btn[aria-selected="true"]{background:var(--surface);color:var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+  .tab-btn[aria-selected="true"] strong{color:var(--blue)}
+  .tab-btn[data-product="dental"][aria-selected="true"] strong{color:var(--teal-dark)}
+
+  /* Main Portal Area */
+  .main-wrap{padding:26px 0 44px}
+
+  /* Mobile Banner (shown on smartphones) */
+  .mobile-banner{display:none;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#f8fafc;border-radius:16px;padding:22px 20px;margin-bottom:24px;box-shadow:0 14px 36px rgba(15,23,42,.18);border:1px solid #334155}
+  body[data-os="mobile"] .mobile-banner{display:block}
+  .mobile-banner-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .mobile-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#99f6e4}
+  .mobile-banner h2{margin:0 0 4px;font-size:16px;font-weight:800;line-height:1.3;color:#ffffff}
+  .mobile-banner p{margin:0;font-size:13.5px;line-height:1.55;color:#cbd5e1}
+  .short-link-box{background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.35);border-radius:12px;padding:12px 14px;margin:14px 0 12px}
+  .short-link-label{font-size:11.5px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:block}
+  .short-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .short-link-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;font-weight:800;color:#ffffff;letter-spacing:-.01em;word-break:break-all}
+  .copy-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid #99f6e4;background:#0f766e;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease}
+  .copy-btn:hover{background:#115e59}
+  .copy-btn.copied{background:#15803d;border-color:#86efac}
+  .short-link-alt{margin-top:8px;font-size:12px;color:#cbd5e1}
+  .short-link-alt code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(255,255,255,.12);padding:2px 6px;border-radius:5px;color:#f8fafc;font-weight:700}
+  .mobile-wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:12px 16px;border-radius:10px;background:#ffffff;color:var(--navy)!important;font-size:14px;font-weight:800;border:1px solid #e2e8f0;text-align:center}
+  .mobile-wa-btn:hover{background:#f1f5f9;text-decoration:none}
+
+  /* Download Deck */
+  .download-deck{display:flex;flex-direction:column;gap:18px}
+  .os-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(15,23,42,.04);transition:border-color .15s ease,box-shadow .15s ease}
+  .os-panel-primary{border:2px solid var(--blue);box-shadow:0 12px 32px rgba(29,78,216,.10)}
+  body[data-product="dental"] .os-panel-primary{border-color:var(--teal);box-shadow:0 12px 32px rgba(15,118,110,.10)}
+
+  /* OS Ordering */
+  body[data-os="mac"] #panel-mac{order:-1}
+  body[data-os="mac"] #panel-windows{order:1}
+  body[data-os="mac"] #panel-mac.os-panel{border:2px solid var(--blue);box-shadow:0 12px 32px rgba(29,78,216,.10)}
+  body[data-os="mac"][data-product="dental"] #panel-mac.os-panel{border-color:var(--teal);box-shadow:0 12px 32px rgba(15,118,110,.10)}
+  body[data-os="mac"] #panel-windows.os-panel{border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.04)}
+  body[data-os="mac"] #win-rec-pill{display:none}
+  body[data-os="mac"] #mac-rec-pill{display:inline-flex}
+  body[data-os="mobile"] #panel-windows.os-panel{border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.04)}
+
+  .panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .os-title-row{display:flex;align-items:center;gap:12px}
+  .os-icon-box{width:42px;height:42px;border-radius:11px;background:var(--blue-soft);border:1px solid var(--blue-border);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  body[data-product="dental"] .os-icon-box{background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal-dark)}
+  .os-panel h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .os-sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .rec-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-border);color:var(--blue-dark);font-size:11.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  body[data-product="dental"] .rec-pill{background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal-dark)}
+  #mac-rec-pill{display:none}
+
+  /* Primary Windows CTA */
+  .win-action-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:12px 26px;border-radius:11px;background:var(--blue);color:#ffffff!important;font-size:15.5px;font-weight:800;border:1px solid var(--blue-dark);box-shadow:0 8px 22px rgba(29,78,216,.24);transition:background .15s ease,transform .12s ease}
+  .cta-primary:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px)}
+  body[data-product="dental"] .cta-primary{background:var(--teal);border-color:var(--teal-dark);box-shadow:0 8px 22px rgba(15,118,110,.24)}
+  body[data-product="dental"] .cta-primary:hover{background:var(--teal-dark)}
+  body[data-os="mac"] #panel-windows .cta-primary{background:var(--surface);color:var(--navy)!important;border:1px solid var(--line-strong);box-shadow:none}
+  body[data-os="mac"] #panel-windows .cta-primary:hover{border-color:var(--blue);color:var(--blue)!important;background:var(--bg)}
+  .cta-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+  .cta-meta strong{color:var(--navy);font-weight:700}
+  .short-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;border:1px solid var(--line);padding:2px 7px;border-radius:6px;color:var(--navy);font-weight:700;font-size:12px}
+
+  /* Mac Grid */
+  .mac-helper{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:13px;color:var(--slate);display:flex;align-items:center;gap:9px}
+  .mac-helper svg{flex:0 0 auto;color:var(--muted)}
+  .mac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mac-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fbfdff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .mac-card h3{margin:0 0 4px;font-size:15.5px;font-weight:800;color:var(--navy)}
+  .mac-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .mac-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line-strong);color:var(--navy)!important;font-size:14px;font-weight:700;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .mac-btn:hover{border-color:var(--blue);color:var(--blue)!important;background:var(--blue-soft);text-decoration:none}
+  body[data-os="mac"] .mac-btn{background:var(--blue);border-color:var(--blue-dark);color:#ffffff!important;box-shadow:0 6px 18px rgba(29,78,216,.20)}
+  body[data-os="mac"] .mac-btn:hover{background:var(--blue-dark);color:#ffffff!important}
+  body[data-os="mac"][data-product="dental"] .mac-btn{background:var(--teal);border-color:var(--teal-dark);box-shadow:0 6px 18px rgba(15,118,110,.20)}
+  body[data-os="mac"][data-product="dental"] .mac-btn:hover{background:var(--teal-dark)}
+  .mac-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* 3-Step Guide */
+  .guide-section{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+  .guide-head{margin-bottom:18px}
+  .guide-kicker{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal-dark);margin-bottom:4px;display:block}
+  .guide-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .step-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .step-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .step-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#ffffff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .step-card h3{margin:0;font-size:14.5px;font-weight:800;color:var(--navy)}
+  .step-card p{margin:0;font-size:13px;line-height:1.55;color:var(--slate)}
+
+  /* Concierge Footer Block */
+  .concierge{margin-top:24px;background:var(--navy);color:#f8fafc;border-radius:16px;padding:28px 26px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .concierge-copy{max-width:520px}
+  .concierge-kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5eead4;margin-bottom:6px}
+  .concierge h2{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.25;color:#ffffff}
+  .concierge p{margin:0;font-size:14px;line-height:1.6;color:#cbd5e1}
+  .concierge-actions{display:flex;flex-direction:column;gap:10px;min-width:250px}
+  .wa-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 20px;border-radius:10px;background:#0f766e;border:1px solid #14b8a6;color:#ffffff!important;font-size:14px;font-weight:800;transition:background .15s ease}
+  .wa-cta:hover{background:#115e59;text-decoration:none}
+  .phone-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#ffffff!important;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .phone-cta:hover{background:rgba(255,255,255,.15);text-decoration:none}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:12.5px;color:var(--muted)}
+  .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .footer-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .footer-nav a{color:var(--slate);font-weight:500}
+  .footer-nav a:hover{color:var(--blue)}
+
+  @media (max-width: 768px){
+    .header-links .hide-sm{display:none}
+    .hero{padding:26px 0 20px}
+    .mac-grid,.steps-grid{grid-template-columns:1fr}
+    .win-action-row{flex-direction:column;align-items:stretch}
+    .cta-primary{width:100%}
+    .concierge{padding:22px 18px}
+    .concierge-actions{width:100%;min-width:0}
+  }
+</style>
 </head>
-<body>
+<body data-product="pro" data-os="other">
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var plt = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var isMobile = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+  var os = 'other';
+  if (isMobile) os = 'mobile';
+  else if (/Win/i.test(plt) || /Windows/i.test(ua)) os = 'windows';
+  else if (/Mac/i.test(plt) || /Macintosh|Mac OS X/i.test(ua)) os = 'mac';
+  document.body.setAttribute('data-os', os);
+})();
+</script>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="ClinixOS — Accueil">
-      <img src="/img/logo-v2.webp" alt="ClinixOS" width="400" height="100" fetchpriority="high" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/img/logo-v2.png'}else{this.style.display='none'}"/>
+    <a class="brand" href="/">
+      <picture>
+        <source srcset="/img/logo-v2.webp" type="image/webp"/>
+        <img src="/img/logo-v2.png" alt="ClinixOS" width="128" height="30"/>
+      </picture>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="/#solution">Fonctionnalités</a>
-      <a href="/#tarifs">Tarifs</a>
-      <a href="#faq">Support</a>
+    <nav class="header-links" aria-label="Navigation principale">
+      <a class="hide-sm" href="/">ClinixOS Pro</a>
+      <a class="hide-sm" href="/dental/">ClinixOS Dental</a>
+      <a class="header-phone" href="tel:+213770494950">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0770 49 49 50
+      </a>
     </nav>
-    <a class="header-cta" href="#essai-form">Télécharger l'essai</a>
   </div>
 </header>
 
-<main>
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="badge"><span class="dot"></span> Essai gratuit · 7 jours</span>
-      <h1>Essayez ClinixOS <span>gratuitement pendant 7 jours</span></h1>
-      <p class="lead">Logiciel de gestion de cabinet médical, 100&nbsp;% hors-ligne.<br/>Toutes les fonctions. Aucune carte bancaire. Installation en quelques minutes.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#essai-form">Télécharger l'essai gratuit</a>
-        <a class="btn btn-secondary" href="#compatibilite">Voir la compatibilité</a>
-      </div>
-      <p class="reassure">Windows 10 / 11 et Windows 7 / 8.1 — 32 et 64 bits — installateur unique.</p>
-      <div class="checks">
-        <div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Aucune carte bancaire</span></div>
-        <div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100 % hors-ligne</span></div>
-        <div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Toutes les fonctions</span></div>
-        <div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Données locales au cabinet</span></div>
-      </div>
+  <div class="container hero-center">
+    <div class="trust-badge">
+      <span class="trust-dot" aria-hidden="true"></span>
+      <span>Essai gratuit 7 jours &bull; Version <span data-release-version>3.5.3</span> &bull; 100 % Hors ligne</span>
     </div>
+    <h1>Téléchargez votre essai gratuit de ClinixOS</h1>
+    <p class="subhead">Accès complet pendant 7 jours, sans engagement. Tous vos dossiers patients restent conservés lors de l’activation de votre licence.</p>
 
-    <div class="form-card" id="essai-form">
-      <div id="form-wrap">
-        <h2>Recevez votre essai gratuit</h2>
-        <p class="form-sub">Remplissez ce formulaire. Le téléchargement démarre immédiatement.</p>
-        <div class="form-error" id="form-error" role="alert"></div>
-        <form id="trial-form" novalidate>
-          <div class="field">
-            <label for="fullName">Nom complet *</label>
-            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required placeholder="Ex : Dr Ahmed Benali"/>
-          </div>
-          <div class="field">
-            <label for="phone">Téléphone / WhatsApp *</label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="0770 49 49 50"/>
-            <span class="hint">Utilisez de préférence un numéro WhatsApp.</span>
-          </div>
-          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
-            <label for="website">Ne pas remplir</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"/>
-          </div>
-          <button class="form-btn" id="submit-btn" type="submit">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-            <span id="submit-label">Télécharger maintenant</span>
-          </button>
-          <p class="micro">Téléchargement immédiat · Aucune carte bancaire · Aucun compte à créer</p>
-        </form>
-      </div>
-      <div class="success" id="success" role="status" aria-live="polite">
-        <div class="success-head">
-          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
-          <h2>Votre téléchargement commence…</h2>
-        </div>
-        <p>Si le téléchargement ne démarre pas, cliquez sur le bouton ci-dessous.</p>
-        <a class="btn btn-primary" id="download-link" href="#" rel="noopener">Télécharger ClinixOS — Essai 7 jours</a>
-        <div class="file-meta">
-          <b>Version :</b> 3.5.2<br/>
-          <b>Taille :</b> 319 Mo<br/>
-          <b>SHA-256 :</b> d3d7ff8fe33fbf54659d65308a26551c7b6a6c11530007e6ec254e4296208548
-        </div>
-        <p style="margin-bottom:8px">Votre essai de 7 jours commence au premier lancement de ClinixOS. Aucune carte bancaire n'est demandée.</p>
-        <p class="fallback">Le lien direct ne fonctionne pas ? <a id="fallback-link" href="#" target="_blank" rel="noopener">Télécharger depuis le lien de secours</a>.</p>
-        <div class="support">Besoin d'aide ? <a href="https://wa.me/213770494950" target="_blank" rel="noopener">WhatsApp : 0770 49 49 50</a></div>
-      </div>
+    <div class="tab-bar" role="tablist" aria-label="Choisissez votre édition ClinixOS">
+      <button type="button" class="tab-btn" role="tab" id="tab-pro" data-product="pro" aria-selected="true" aria-controls="download-deck">
+        <strong>ClinixOS Pro</strong>
+        <span>Médecine</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-dental" data-product="dental" aria-selected="false" aria-controls="download-deck">
+        <strong>ClinixOS Dental</strong>
+        <span>Chirurgie Dentaire</span>
+      </button>
     </div>
   </div>
 </section>
 
-<section class="steps">
-  <div class="container steps-grid">
-    <div class="step"><div class="num">1</div><div><b>Remplissez le formulaire</b><span>Nom et téléphone suffisent.</span></div></div>
-    <div class="step"><div class="num">2</div><div><b>Téléchargez l'installateur</b><span>Le téléchargement démarre après validation.</span></div></div>
-    <div class="step"><div class="num">3</div><div><b>Utilisez ClinixOS gratuitement</b><span>7 jours d'accès complet, sans carte bancaire.</span></div></div>
-  </div>
-</section>
-
-<section class="block compat" id="compatibilite">
-  <div class="container compat-grid">
-    <div>
-      <span class="section-kicker">Compatibilité</span>
-      <h2>Compatible avec tous les Windows du cabinet</h2>
-      <p>Un seul installateur, quel que soit le poste — médecin ou secrétariat.</p>
-      <ul class="compat-list">
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Windows 10 et 11 — 64 bits et 32 bits</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Windows 7, 8 et 8.1 — 64 bits et 32 bits</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Un seul installateur pour toutes les versions</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Données 100 % locales</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Synchronisation réseau local entre médecin et secrétaire</span></li>
-      </ul>
-    </div>
-    <div class="compat-visual">
-      <img src="/img/dashboard-1600.jpg" alt="Tableau de bord ClinixOS — patients, rendez-vous du jour et chiffre d'affaires" width="1600" height="900" loading="lazy" decoding="async"/>
-    </div>
-  </div>
-</section>
-
-<section class="block included" id="inclus">
+<main class="main-wrap">
   <div class="container">
-    <div class="section-head">
-      <span class="section-kicker">7 jours d'accès complet</span>
-      <h2>Tout ClinixOS, sans limitation</h2>
-      <p>L'essai inclut les mêmes fonctions que la version complète.</p>
-    </div>
-    <div class="included-grid">
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Patients et dossiers médicaux</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Consultations</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Ordonnances avec QR de vérification</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Documents médicaux</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Planning et file d'attente</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Caisse et paiements</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Statistiques</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Sauvegardes</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Multi-médecin</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Synchronisation LAN</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>7 jours d'accès complet</span></div>
-      <div class="included-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Assistance WhatsApp</span></div>
-    </div>
-  </div>
-</section>
 
-<section class="faq" id="faq">
-  <div class="block container">
-    <div class="section-head">
-      <span class="section-kicker">Questions fréquentes</span>
-      <h2>Tout savoir avant de télécharger</h2>
+    <!-- Smart Smartphone Banner (shown automatically on Android/iOS) -->
+    <aside class="mobile-banner" id="mobile-banner" aria-label="Information téléphone">
+      <div class="mobile-banner-head">
+        <div class="mobile-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <h2>Vous consultez cette page depuis votre téléphone.</h2>
+          <p>ClinixOS s’installe sur votre ordinateur du cabinet (Windows ou Mac). Tapez simplement ce lien court sur votre PC :</p>
+        </div>
+      </div>
+
+      <div class="short-link-box">
+        <span class="short-link-label">Lien court à saisir sur votre PC du cabinet</span>
+        <div class="short-link-row">
+          <span class="short-link-url" id="mobile-short-url">clinixospro.com/essai</span>
+          <button type="button" class="copy-btn" id="copy-link-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-link-label">Copier le lien</span>
+          </button>
+        </div>
+        <div class="short-link-alt">
+          Téléchargement direct Windows : <code id="mobile-direct-win">clinixospro.com/win</code>
+        </div>
+      </div>
+
+      <a class="mobile-wa-btn" id="mobile-wa-link" href="https://wa.me/213770494950?text=Bonjour%2C%20je%20souhaite%20une%20installation%20gratuite%20via%20AnyDesk%20pour%20tester%20ClinixOS." target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Installer à distance gratuitement (3 min via AnyDesk)
+      </a>
+    </aside>
+
+    <!-- Download Panels -->
+    <div class="download-deck" id="download-deck" role="tabpanel" aria-labelledby="tab-pro">
+
+      <!-- Windows Panel -->
+      <section class="os-panel os-panel-primary" id="panel-windows" aria-label="Téléchargement Windows">
+        <div class="panel-top">
+          <div class="os-title-row">
+            <div class="os-icon-box" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
+            </div>
+            <div>
+              <h2><span id="win-product-title">ClinixOS Pro</span> pour Windows</h2>
+              <p class="os-sub">Windows 10 / 11 — 64-bit &bull; Installateur officiel 100 % hors ligne</p>
+            </div>
+          </div>
+          <span class="rec-pill" id="win-rec-pill">Recommandé</span>
+        </div>
+
+        <div class="win-action-row">
+          <a class="cta-primary" id="dl-win-btn" href="/win">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="dl-win-label">Télécharger pour Windows (Recommandé)</span>
+          </a>
+          <div class="cta-meta">
+            <span>Taille : <strong id="win-size">95,7 Mo</strong></span>
+            <span>Version : <strong data-release-version>3.5.3</strong></span>
+            <span>Lien direct : <span class="short-code" id="win-short-code">clinixospro.com/win</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- macOS Panel -->
+      <section class="os-panel" id="panel-mac" aria-label="Téléchargement macOS">
+        <div class="panel-top">
+          <div class="os-title-row">
+            <div class="os-icon-box" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            </div>
+            <div>
+              <h2><span id="mac-product-title">ClinixOS Pro</span> pour macOS</h2>
+              <p class="os-sub">Archive officielle prête à glisser dans Applications</p>
+            </div>
+          </div>
+          <span class="rec-pill" id="mac-rec-pill">Détecté : macOS</span>
+        </div>
+
+        <p class="mac-helper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Pour vérifier votre puce : <strong>menu Pomme &rarr; À propos de ce Mac</strong>.</span>
+        </p>
+
+        <div class="mac-grid">
+          <div class="mac-card">
+            <div>
+              <h3>Mac Apple Silicon (M1–M4)</h3>
+              <p>Pour tous les Mac récents équipés d’une puce Apple M1, M2, M3 ou M4.</p>
+            </div>
+            <div>
+              <a class="mac-btn" id="dl-mac-arm-btn" href="/mac-m">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Télécharger Apple Silicon</span>
+              </a>
+              <div class="mac-foot">
+                <span>Taille : <strong id="mac-arm-size">308 Mo</strong></span>
+                <span class="short-code" id="mac-arm-short-code">clinixospro.com/mac-m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mac-card">
+            <div>
+              <h3>Mac Intel (x86_64)</h3>
+              <p>Pour les MacBook et iMac équipés d’un processeur Intel Core.</p>
+            </div>
+            <div>
+              <a class="mac-btn" id="dl-mac-intel-btn" href="/mac">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Télécharger Mac Intel</span>
+              </a>
+              <div class="mac-foot">
+                <span>Taille : <strong id="mac-intel-size">321 Mo</strong></span>
+                <span class="short-code" id="mac-intel-short-code">clinixospro.com/mac</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
-    <div class="faq-list">
-      <details open><summary>L'essai est-il vraiment gratuit ?</summary><p>Oui. 7 jours d'accès complet, sans carte bancaire.</p></details>
-      <details><summary>Que se passe-t-il après 7 jours ?</summary><p>L'écran d'activation apparaît. Vous saisissez votre code d'activation pour continuer. Vos données restent intactes.</p></details>
-      <details><summary>Puis-je installer sur le PC du médecin et celui de la secrétaire ?</summary><p>Oui. Le même installateur fonctionne sur les deux postes. Pour la synchronisation, le PC du médecin doit être le poste principal.</p></details>
-      <details><summary>Est-ce que cela fonctionne sans Internet ?</summary><p>Oui, ClinixOS fonctionne entièrement en local. Internet n'est pas nécessaire pour utiliser le logiciel.</p></details>
-      <details><summary>Comment obtenir un code d'activation ?</summary><p>Appelez ou écrivez sur WhatsApp au <a href="https://wa.me/213770494950" target="_blank" rel="noopener">0770 49 49 50</a>.</p></details>
-    </div>
+
+    <!-- 3-Step Frictionless Installation Guide -->
+    <section class="guide-section" aria-label="Guide d'installation rapide">
+      <div class="guide-head">
+        <span class="guide-kicker">Installation en 3 étapes</span>
+        <h2>Démarrez votre essai en moins de 2 minutes</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">1</span>
+            <h3>Windows</h3>
+          </div>
+          <p>Si Windows affiche un écran de protection au lancement, cliquez sur <strong>« Informations complémentaires »</strong> puis <strong>« Exécuter quand même »</strong>.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">2</span>
+            <h3>Mac</h3>
+          </div>
+          <p>Glissez <strong>ClinixOS</strong> dans <strong>Applications</strong>. Au premier lancement, faites un clic droit &rarr; <strong>« Ouvrir »</strong>.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">3</span>
+            <h3>Démarrage</h3>
+          </div>
+          <p>Cliquez sur <strong>« Démarrer mon essai gratuit (7 jours) »</strong> — vos données restent strictement privées et hors ligne sur votre PC.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AnyDesk Concierge Block -->
+    <section class="concierge" aria-label="Assistance installation AnyDesk">
+      <div class="concierge-copy">
+        <span class="concierge-kicker">Accompagnement cabinet &bull; Offert</span>
+        <h2>Installation offerte en 3 minutes à distance via AnyDesk</h2>
+        <p>Besoin d’aide pour installer ou configurer votre en-tête et votre imprimante ? Notre équipe installe et paramètre ClinixOS gratuitement sur votre ordinateur du cabinet.</p>
+      </div>
+      <div class="concierge-actions">
+        <a class="wa-cta" id="footer-wa-link" href="https://wa.me/213770494950?text=Bonjour%2C%20je%20souhaite%20une%20installation%20gratuite%20via%20AnyDesk%20pour%20tester%20ClinixOS." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Demander l’installation sur WhatsApp
+        </a>
+        <a class="phone-cta" href="tel:+213770494950">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0770 49 49 50
+        </a>
+      </div>
+    </section>
+
   </div>
-</section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="/"><img src="/img/logo-v2.webp" alt="ClinixOS" onerror="this.style.display='none'"/></a>
-        <p>ClinixOS — logiciel de gestion de cabinet médical.<br/>100 % hors-ligne, données locales au cabinet.</p>
-      </div>
-      <div>
-        <h3>Produit</h3>
-        <ul>
-          <li><a href="/#solution">Fonctionnalités</a></li>
-          <li><a href="/#tarifs">Tarifs</a></li>
-          <li><a href="/essai">Essai gratuit</a></li>
-          <li><a href="/#faq">Support</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a href="https://wa.me/213770494950" target="_blank" rel="noopener">WhatsApp : 0770 49 49 50</a></li>
-          <li><a href="https://wa.me/213770494950" target="_blank" rel="noopener">Support technique</a></li>
-          <li><a href="/essai/legal#confidentialite">Confidentialité</a></li>
-          <li><a href="/essai/legal#conditions">Conditions</a></li>
-        </ul>
-      </div>
-      <div class="qr-wrap" style="text-align:center">
-        <h3>Partager</h3>
-        <img class="qr" src="/img/essai-qr.png" alt="QR code — essai gratuit ClinixOS" width="88" height="88" loading="lazy"/>
-        <p style="font-size:10px;margin-top:4px">Scanner pour ouvrir</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 ClinixOS. Tous droits réservés.</span>
-      <span>clinixospro.com/essai</span>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 ClinixOS &bull; Logiciel de gestion de cabinet 100 % hors ligne (Loi 18-07)</span>
+    <div class="footer-nav">
+      <a href="/">ClinixOS Pro</a>
+      <a href="/dental/">ClinixOS Dental</a>
+      <a href="/essai/legal">Confidentialité &amp; conditions</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  'use strict';
-  var form = document.getElementById('trial-form');
-  var formWrap = document.getElementById('form-wrap');
-  var success = document.getElementById('success');
-  var errorBox = document.getElementById('form-error');
-  var submit = document.getElementById('submit-btn');
-  var submitLabel = document.getElementById('submit-label');
-  var started = false;
+  // BEGIN TRIAL_RELEASE_DATA
+  var RELEASES = {
+    version: '3.5.3',
+    pro: {
+      name: 'ClinixOS Pro',
+      portalShort: 'clinixospro.com/essai',
+      winUrl: '/win',
+      winShort: 'clinixospro.com/win',
+      winSize: '95,7 Mo',
+      macArmUrl: '/mac-m',
+      macArmShort: 'clinixospro.com/mac-m',
+      macArmSize: '308 Mo',
+      macIntelUrl: '/mac',
+      macIntelShort: 'clinixospro.com/mac',
+      macIntelSize: '321 Mo'
+    },
+    dental: {
+      name: 'ClinixOS Dental',
+      portalShort: 'clinixospro.com/essai-dental',
+      winUrl: '/dental-win',
+      winShort: 'clinixospro.com/dental-win',
+      winSize: '94,7 Mo',
+      macArmUrl: '/dental-mac-m',
+      macArmShort: 'clinixospro.com/dental-mac-m',
+      macArmSize: '306 Mo',
+      macIntelUrl: '/dental-mac',
+      macIntelShort: 'clinixospro.com/dental-mac',
+      macIntelSize: '320 Mo'
+    }
+  };
+  // END TRIAL_RELEASE_DATA
 
-  function track(name, params){
-    try { if (typeof fbq === 'function') fbq('trackCustom', name, params || {}); } catch(e){}
-    try { (window.dataLayer = window.dataLayer || []).push(Object.assign({event:name}, params||{})); } catch(e){}
-  }
-  track('trial_page_view', {page:'/essai'});
+  var currentProduct = 'pro';
+  var tabs = document.querySelectorAll('.tab-btn');
+  var deck = document.getElementById('download-deck');
 
-  function normalizePhone(v){
-    var d = String(v||'').replace(/\D/g,'');
-    if (d.indexOf('00213') === 0) d = d.slice(5);
-    else if (d.indexOf('213') === 0) d = d.slice(3);
-    if (d.charAt(0) === '0') d = d.slice(1);
-    return /^[5-7]\d{8}$/.test(d) ? '+213' + d : '';
-  }
-  function validName(v){
-    var s = String(v||'').trim();
-    return s.length >= 2 && s.length <= 80 && /^[\p{L}\p{M}][\p{L}\p{M}\s'’.\-]{1,79}$/u.test(s);
-  }
-  function showError(msg){
-    errorBox.textContent = msg;
-    errorBox.classList.add('show');
-    errorBox.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-  function setInvalid(id, bad){
-    var el = document.getElementById(id);
-    if (!el) return;
-    if (bad) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
-  }
-  form.addEventListener('focusin', function(){
-    if (started) return;
-    started = true;
-    track('trial_form_start');
-  });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    errorBox.classList.remove('show');
-    errorBox.textContent = '';
-    var name = document.getElementById('fullName');
-    var phone = document.getElementById('phone');
-    var website = document.getElementById('website');
-    var nameOk = validName(name.value);
-    var phoneE164 = normalizePhone(phone.value);
-    setInvalid('fullName', !nameOk);
-    setInvalid('phone', !phoneE164);
-    if (!nameOk) { name.focus(); showError('Le nom complet est obligatoire (2 à 80 caractères, lettres uniquement).'); return; }
-    if (!phoneE164) { phone.focus(); showError('Numéro de téléphone invalide. Exemple : 0770 49 49 50.'); return; }
+  function applyProduct(key) {
+    var rel = RELEASES[key] || RELEASES.pro;
+    currentProduct = key;
+    document.body.setAttribute('data-product', key);
 
-    submit.disabled = true;
-    submitLabel.textContent = 'Préparation du téléchargement…';
-    track('trial_form_submit');
-    var q = new URLSearchParams(location.search);
-    var payload = {
-      fullName: name.value.trim(),
-      phone: phone.value.trim(),
-      website: website.value,
-      source: 'clinixospro.com/essai',
-      utm_source: q.get('utm_source') || '',
-      utm_medium: q.get('utm_medium') || '',
-      utm_campaign: q.get('utm_campaign') || '',
-      page_url: location.href
-    };
-    fetch('/api/trial-lead', {
-      method:'POST',
-      credentials:'same-origin',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    }).then(function(res){
-      return res.json().then(function(data){ return {ok:res.ok, data:data}; });
-    }).then(function(r){
-      if (!r.ok || !r.data || !r.data.ok) {
-        throw new Error((r.data && r.data.error) || 'Impossible de préparer le téléchargement.');
-      }
-      var data = r.data;
-      var link = document.getElementById('download-link');
-      link.href = data.downloadUrl;
-      var fallback = document.getElementById('fallback-link');
-      if (data.fallbackUrl) fallback.href = data.fallbackUrl;
-      formWrap.classList.add('hidden');
-      success.classList.add('show');
-      success.scrollIntoView({behavior:'smooth', block:'center'});
-      track('trial_download_start', {lead_id:data.leadId || null});
-      setTimeout(function(){ window.location.href = data.downloadUrl; }, 500);
-      setTimeout(function(){ track('trial_download_complete', {lead_id:data.leadId || null}); }, 2500);
-    }).catch(function(err){
-      submit.disabled = false;
-      submitLabel.textContent = 'Télécharger maintenant';
-      showError(err.message || 'Une erreur est survenue. Réessayez.');
+    tabs.forEach(function(btn){
+      var active = btn.getAttribute('data-product') === key;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (deck) deck.setAttribute('aria-labelledby', key === 'dental' ? 'tab-dental' : 'tab-pro');
+
+    document.getElementById('win-product-title').textContent = rel.name;
+    document.getElementById('mac-product-title').textContent = rel.name;
+    document.getElementById('dl-win-btn').setAttribute('href', rel.winUrl);
+    document.getElementById('win-size').textContent = rel.winSize;
+    document.getElementById('win-short-code').textContent = rel.winShort;
+
+    document.getElementById('dl-mac-arm-btn').setAttribute('href', rel.macArmUrl);
+    document.getElementById('mac-arm-size').textContent = rel.macArmSize;
+    document.getElementById('mac-arm-short-code').textContent = rel.macArmShort;
+
+    document.getElementById('dl-mac-intel-btn').setAttribute('href', rel.macIntelUrl);
+    document.getElementById('mac-intel-size').textContent = rel.macIntelSize;
+    document.getElementById('mac-intel-short-code').textContent = rel.macIntelShort;
+
+    document.getElementById('mobile-short-url').textContent = rel.portalShort;
+    document.getElementById('mobile-direct-win').textContent = rel.winShort;
+  }
+
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyProduct(btn.getAttribute('data-product'));
     });
   });
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
-    a.addEventListener('click', function(){ track('whatsapp_click', {page:'/essai'}); });
+
+  // One-tap copy button for mobile banner
+  var copyBtn = document.getElementById('copy-link-btn');
+  var copyLabel = document.getElementById('copy-link-label');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var text = 'https://' + (RELEASES[currentProduct] ? RELEASES[currentProduct].portalShort : 'clinixospro.com/essai');
+      var done = function(){
+        copyBtn.classList.add('copied');
+        copyLabel.textContent = 'Lien copié';
+        setTimeout(function(){
+          copyBtn.classList.remove('copied');
+          copyLabel.textContent = 'Copier le lien';
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text); done();
+        });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  }
+
+  function fallbackCopy(str){
+    var ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // Non-blocking Meta Pixel download & concierge event tracking
+  function track(ev, data){
+    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', ev, data || {}); } catch(e){}
+  }
+  ['dl-win-btn','dl-mac-arm-btn','dl-mac-intel-btn'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){
+      track('trial_download_click', { product: currentProduct, target: el.getAttribute('href'), version: RELEASES.version });
+    });
   });
+  ['mobile-wa-link','footer-wa-link'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){
+      track('whatsapp_anydesk_click', { product: currentProduct, page: location.pathname });
+    });
+  });
+
+  applyProduct(currentProduct);
 })();
 </script>
 </body>

@@ -1,11 +1,42 @@
 /**
- * Pass-through middleware for Cloudflare Pages.
+ * Cloudflare Pages Middleware for clinixospro.com
  *
- * Static marketing pages (/, /index.html, /legal.html, /merci.html) now rely
- * on `_headers` short edge caching (`max-age=300, s-maxage=3600, SWR`) so
- * Cloudflare's edge serves cached HTML (`cf-cache-status: HIT`) for sub-0.2s
- * mobile TTFB in Algeria. API, admin, and trial routes remain strictly no-store.
+ * 1. Handles ultra-short, case-insensitive 302 Found trial installer redirects
+ *    (backed by Cloudflare R2 at dl.clinixospro.com). Always uses 302 (never 301)
+ *    so clinic browsers do not permanently cache versioned installer filenames.
+ * 2. Passes all other routes untouched to static marketing pages / API functions.
  */
+
+// BEGIN TRIAL_REDIRECTS
+const TRIAL_VERSION = '3.5.3';
+const TRIAL_REDIRECTS = {
+  '/win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Windows.exe',
+  '/mac': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Mac-Intel.zip',
+  '/mac-m': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Mac-AppleSilicon.zip',
+  '/dental-win': 'https://dl.clinixospro.com/dental/ClinixOS-Dental-3.5.3-Windows.exe',
+  '/dental-mac': 'https://dl.clinixospro.com/dental/ClinixOS-Dental-3.5.3-Mac-Intel.zip',
+  '/dental-mac-m': 'https://dl.clinixospro.com/dental/ClinixOS-Dental-3.5.3-Mac-AppleSilicon.zip',
+};
+// END TRIAL_REDIRECTS
+
 export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  const normalizedPath = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+
+  const target = TRIAL_REDIRECTS[normalizedPath];
+  if (target) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: target,
+        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        'CDN-Cache-Control': 'no-store',
+        'Surrogate-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'X-ClinixOS-Release': TRIAL_VERSION,
+      },
+    });
+  }
+
   return context.next();
 }
