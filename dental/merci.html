@@ -6,7 +6,7 @@
 <title>Commande enregistrée ! | ClinixOS Dental</title>
 <meta name="description" content="Votre commande ClinixOS Dental est enregistrée. Confirmez-la sur WhatsApp pour une expédition prioritaire."/>
 <meta name="robots" content="noindex, nofollow"/>
-<meta name="theme-color" content="#1D4ED8"/>
+<meta name="theme-color" content="#082F49"/>
 <link rel="canonical" href="https://clinixospro.com/dental/merci.html"/>
 <link rel="icon" type="image/png" href="/img/favicon.png"/>
 <link rel="stylesheet" href="/styles.css"/>
@@ -23,9 +23,9 @@
   .wa-btn{background:#16A34A}
   .wa-btn:hover{background:#15803D}
   .bg-amber-50{background-color:#fffbeb}
-  .bg-blue-50{background-color:#eff6ff}
+  .bg-blue-50{background-color:#f0f9ff}
   .border-amber-200{border-color:#fde68a}
-  .border-blue-200{border-color:#bfdbfe}
+  .border-blue-200{border-color:#a5f3fc}
   .flex-none{flex:none}
   .font-extrabold{font-weight:800}
   .gap-1{gap:.25rem}
@@ -41,7 +41,8 @@
   .space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}
   .merci-main{padding-top:2.5rem;padding-bottom:2.5rem}
   .merci-h1{font-size:1.5rem;line-height:2rem}
-  .backbtn:hover{border-color:#1d4ed8;color:#1d4ed8}
+  .backbtn:hover{border-color:#0891b2;color:#0891b2}
+  .bg-blue-700{background-color:#0891b2!important}.text-blue-700{color:#0891b2!important}.hover\:text-blue-700:hover{color:#0891b2!important}
   .ytcard:hover{border-color:#fca5a5}
   .ytbtn{background:#dc2626}
   .ytbtn:hover{background:#b91c1c}
@@ -166,7 +167,7 @@ try {
           <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison &amp; garantie 15 jours BaridiMob.</strong> Vous payez <span id="pay-amount">14&nbsp;900&nbsp;DA</span> à la réception, après avoir vérifié le colis.</p>
         </li>
       </ol>
-      <a id="wa-confirm-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Dental.%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
+      <a id="wa-confirm-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Dental%20(14%20900%20DA%20%C3%A0%20la%20livraison).%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
         <span>Confirmer maintenant sur WhatsApp</span>
         <span class="text-sm font-medium opacity-95">Le moyen le plus rapide — votre colis part en priorité</span>
       </a>
@@ -236,7 +237,7 @@ try {
     var summary = JSON.parse(sessionStorage.getItem('cx_order_summary') || 'null');
     var waBtn = document.getElementById('wa-confirm-btn');
     if (summary && waBtn) {
-      var parts = ['Bonjour, je viens de commander ClinixOS Dental. Je confirme ma commande.'];
+      var parts = ['Bonjour, je viens de commander ClinixOS Dental (14 900 DA à la livraison). Je confirme ma commande.'];
       if (summary.name) parts.push('Nom : ' + summary.name);
       if (summary.wilaya) parts.push('Wilaya : ' + summary.wilaya + (summary.city ? ' (' + summary.city + ')' : ''));
       waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(parts.join(' — '));
