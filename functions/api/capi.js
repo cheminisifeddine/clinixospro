@@ -16,7 +16,7 @@
 
 const DEFAULT_PIXEL_ID = '3184145215124032';
 const GRAPH_API_VERSION = 'v21.0';
-const ALLOWED_EVENTS = new Set(['ViewContent', 'InitiateCheckout', 'Purchase']);
+const ALLOWED_EVENTS = new Set(['ViewContent', 'InitiateCheckout', 'Purchase', 'Lead']);
 
 const NO_STORE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -72,8 +72,24 @@ function splitName(raw) {
 function normWilaya(raw) {
   return String(raw || '')
     .replace(/^\s*\d+\s*[-–—]\s*/, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .trim()
     .toLowerCase();
+}
+
+function normCity(raw) {
+  return String(raw || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function normExternalId(raw) {
+  return String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
 }
 
 async function sendToMeta(pixelId, token, payload) {
@@ -151,12 +167,16 @@ export async function onRequestPost(context) {
   const phNorm = normDzPhone(body.phone);
   const { fn, ln } = splitName(body.name);
   const stNorm = normWilaya(body.wilaya);
+  const ctNorm = normCity(body.city);
+  const extNorm = normExternalId(body.external_id);
 
-  const [phHash, fnHash, lnHash, stHash, countryHash] = await Promise.all([
+  const [phHash, fnHash, lnHash, stHash, ctHash, extHash, countryHash] = await Promise.all([
     phNorm ? sha256Hex(phNorm) : Promise.resolve(null),
     fn ? sha256Hex(fn) : Promise.resolve(null),
     ln ? sha256Hex(ln) : Promise.resolve(null),
     stNorm ? sha256Hex(stNorm) : Promise.resolve(null),
+    ctNorm ? sha256Hex(ctNorm) : Promise.resolve(null),
+    extNorm ? sha256Hex(extNorm) : Promise.resolve(null),
     sha256Hex('dz'),
   ]);
 
@@ -164,21 +184,26 @@ export async function onRequestPost(context) {
   if (fnHash) userData.fn = [fnHash];
   if (lnHash) userData.ln = [lnHash];
   if (stHash) userData.st = [stHash];
+  if (ctHash) userData.ct = [ctHash];
+  if (extHash) userData.external_id = [extHash];
   if (countryHash) userData.country = [countryHash];
 
   const rawVal = Number(body.value);
-  const value = Number.isFinite(rawVal) && rawVal > 0 && rawVal <= 1000000 ? Math.round(rawVal) : 9900;
+  const defaultValue = isDental ? 14900 : 9900;
+  const value = Number.isFinite(rawVal) && rawVal > 0 && rawVal <= 1000000 ? Math.round(rawVal) : defaultValue;
   const eventSourceUrl = String(body.event_source_url || 'https://clinixospro.com/').slice(0, 512);
 
   const brandName = isDental ? 'ClinixOS Dental' : 'ClinixOS Pro';
+  const contentId = isDental ? 'clinixos-dental-usb' : 'clinixos-pro-usb';
   const customData = {
     currency: 'DZD',
     value,
     content_name: eventName === 'ViewContent' ? brandName : `${brandName} - Cle USB`,
+    content_ids: [contentId],
+    content_type: 'product',
+    content_category: isDental ? 'Dental Practice Software' : 'Medical Practice Software',
+    num_items: 1,
   };
-  if (eventName === 'Purchase') {
-    customData.content_type = 'product';
-  }
 
   const capiPayload = {
     data: [

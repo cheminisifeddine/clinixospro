@@ -4,13 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>ClinixOS Dental — Logiciel dentaire hors-ligne Algérie</title>
-<meta name="description" content="Logiciel dentaire 100% hors-ligne (Loi 18-07) : odontogramme, devis, caisse, ANPP. 9 900 DA à vie, 2 postes, livraison 58 wilayas, garantie 15j BaridiMob."/>
+<meta name="description" content="Logiciel dentaire 100% hors-ligne (Loi 18-07) : odontogramme, devis, caisse, ANPP. 14 900 DA à vie, 2 postes, livraison 58 wilayas, garantie 15j BaridiMob."/>
 <meta name="author" content="ClinixOS Dental"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <meta name="theme-color" content="#1D4ED8"/>
 <meta property="og:site_name" content="ClinixOS Dental"/>
 <meta property="og:title" content="ClinixOS Dental — Logiciel dentaire hors-ligne en Algérie"/>
-<meta property="og:description" content="Odontogramme adulte/pédiatrique, plans de traitement, devis, caisse, base ANPP et registres DSP. 100 % hors-ligne (Loi 18-07), 2 postes inclus, 9 900 DA à vie, garantie 15j BaridiMob."/>
+<meta property="og:description" content="Odontogramme adulte/pédiatrique, plans de traitement, devis, caisse, base ANPP et registres DSP. 100 % hors-ligne (Loi 18-07), 2 postes inclus, 14 900 DA à vie, garantie 15j BaridiMob."/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="fr_DZ"/>
 <meta property="og:url" content="https://clinixospro.com/dental/"/>
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ClinixOS Dental — logiciel de gestion pour cabinet dentaire en Algérie"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="ClinixOS Dental — Logiciel dentaire hors-ligne Algérie"/>
-<meta name="twitter:description" content="Odontogramme, plans de traitement, devis, caisse, labo, DSP et ordonnances ANPP — 100 % hors-ligne. 9 900 DA une seule fois, 2 postes, garantie 15j BaridiMob."/>
+<meta name="twitter:description" content="Odontogramme, plans de traitement, devis, caisse, labo, DSP et ordonnances ANPP — 100 % hors-ligne. 14 900 DA une seule fois, 2 postes, garantie 15j BaridiMob."/>
 <meta name="twitter:image" content="https://clinixospro.com/img/dental/og-1200x630.jpg"/>
 <meta name="twitter:image:alt" content="ClinixOS Dental — logiciel de gestion pour cabinet dentaire en Algérie"/>
 <link rel="canonical" href="https://clinixospro.com/dental/"/>
@@ -33,7 +33,7 @@
 <link rel="preload" href="/img/dental/odontogramme-800.webp" as="image" type="image/webp" fetchpriority="high"/>
 <link rel="stylesheet" href="/styles.css"/>
 <script>
-/* Meta Pixel + non-blocking server-side CAPI helper (deduplicated via eventID) */
+/* Meta Pixel + non-blocking server-side CAPI (Post-Andromeda High-EMQ, deduplicated via eventID) */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -43,7 +43,7 @@ var onInteract=function(){inject();
 ['scroll','click','touchstart','keydown'].forEach(function(ev){f.removeEventListener(ev,onInteract)})};
 ['scroll','click','touchstart','keydown'].forEach(function(ev){f.addEventListener(ev,onInteract,{passive:!0})});
 f.addEventListener('load',inject);
-f.setTimeout(inject,1200)}(window,
+f.setTimeout(inject,900)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1676469174046374');
 fbq('track','PageView');
@@ -60,18 +60,35 @@ window.cxCookie = function(name){
     return m ? decodeURIComponent(m[1]) : '';
   } catch(e){ return ''; }
 };
-window.cxSendCapi = function(payload){
+window.cxExtId = function(){
+  try {
+    var k = 'cx_ext_id';
+    var v = localStorage.getItem(k);
+    if (!v) { v = window.cxMakeEid('cx'); localStorage.setItem(k, v); }
+    return v;
+  } catch(e){ return ''; }
+};
+window.cxGetFbc = function(){
   try {
     var fbc = window.cxCookie('_fbc');
-    if (!fbc) {
-      var fbclid = new URLSearchParams(location.search).get('fbclid');
-      if (fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+    if (fbc) { try { sessionStorage.setItem('cx_fbc', fbc); } catch(e){} return fbc; }
+    var fbclid = new URLSearchParams(location.search).get('fbclid');
+    if (fbclid) {
+      fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      try { sessionStorage.setItem('cx_fbc', fbc); } catch(e){}
+      return fbc;
     }
+    return sessionStorage.getItem('cx_fbc') || '';
+  } catch(e){ return ''; }
+};
+window.cxSendCapi = function(payload){
+  try {
     var body = Object.assign({
       site: 'dental',
       event_source_url: location.href,
       fbp: window.cxCookie('_fbp'),
-      fbc: fbc
+      fbc: window.cxGetFbc(),
+      external_id: window.cxExtId()
     }, payload || {});
     var raw = JSON.stringify(body);
     if (navigator.sendBeacon) {
@@ -87,12 +104,34 @@ window.cxSendCapi = function(payload){
   } catch(e){}
 };
 
+/* Fire deduplicated ViewContent once _fbp is available (or after 450ms max so cold clicks still get high EMQ) */
 (function(){
+  var vcSent = false;
   var vcEid = window.cxMakeEid('dvc');
-  try {
-    fbq('track', 'ViewContent', {currency:'DZD', value:9900, content_name:'ClinixOS Dental'}, {eventID: vcEid});
-  } catch(e){}
-  window.cxSendCapi({event_name:'ViewContent', event_id: vcEid, value: 9900});
+  function fireVC(){
+    if (vcSent) return;
+    vcSent = true;
+    try {
+      fbq('track', 'ViewContent', {
+        currency: 'DZD',
+        value: 14900,
+        content_name: 'ClinixOS Dental',
+        content_ids: ['clinixos-dental-usb'],
+        content_type: 'product',
+        content_category: 'Dental Practice Software',
+        num_items: 1
+      }, {eventID: vcEid});
+    } catch(e){}
+    window.cxSendCapi({event_name:'ViewContent', event_id: vcEid, value: 14900});
+  }
+  if (window.cxCookie('_fbp')) { fireVC(); }
+  else {
+    var tries = 0;
+    var poll = setInterval(function(){
+      tries++;
+      if (window.cxCookie('_fbp') || tries >= 5) { clearInterval(poll); fireVC(); }
+    }, 90);
+  }
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1676469174046374&ev=PageView&noscript=1"/></noscript>
@@ -165,11 +204,26 @@ window.cxSendCapi = function(payload){
   .cx-step-badge{width:32px;height:32px;border-radius:9999px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
   .cx-vs-bad{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px}
   .cx-vs-good{background:#f0f7ff;border:2px solid #1d4ed8;border-radius:12px;padding:20px}
-  .cx-os-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .cx-os-opt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-  .cx-os-opt:has(input:checked){border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
-  .cx-os-opt input{position:absolute;opacity:0;pointer-events:none}
-  .verified-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:600}
+  .verified-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:700}
+  .fb-pill{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .review-shot-btn{display:block;width:100%;padding:0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;cursor:zoom-in;position:relative;transition:border-color .15s,box-shadow .15s}
+  .review-shot-btn:hover{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.12)}
+  .review-shot-btn img{width:100%;height:190px;object-fit:cover;object-position:top center;display:block}
+  .review-shot-contain{background:#fff;padding:8px}
+  .review-shot-contain img{height:174px;object-fit:contain;object-position:center}
+  .review-shot-dark{background:#0b141a;padding:14px}
+  .review-shot-dark img{height:162px;object-fit:contain;object-position:center}
+  .review-zoom-tag{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:9999px;background:rgba(15,23,42,.82);color:#fff;font-size:10px;font-weight:600;letter-spacing:.01em}
+  .cx-trust-quote{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .hero-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;background:#f8fafc;border-top:1px solid #e2e8f0}
+  .hero-tab{min-height:38px;padding:6px 4px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:11px;font-weight:700;color:#334155;cursor:pointer;transition:all .15s ease;text-align:center;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-tab:hover{border-color:#1d4ed8;color:#1d4ed8}
+  .hero-tab.is-active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  .hero-shot-wrap{position:relative;cursor:zoom-in;background:#f8fafc}
+  .hero-shot-wrap img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:opacity .15s ease}
+  .cx-mod-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .cx-mod-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9999px;background:#fff;border:1px solid #cbd5e1;font-size:12px;font-weight:600;color:#0f172a}
+  .cx-mod-chip span{color:#047857;font-weight:800}
   .cx-footer-pad{padding-bottom:6.5rem}
   @media(min-width:640px){.cx-footer-pad{padding-bottom:2.5rem}}
   /* Exact Tailwind utilities absent from precompiled styles.css */
@@ -216,13 +270,13 @@ window.cxSendCapi = function(payload){
   "inLanguage": "fr-DZ",
   "applicationCategory": "MedicalApplication",
   "operatingSystem": "Windows 10 (64-bit), Windows 11 (64-bit), macOS (Intel & Apple Silicon)",
-  "softwareVersion": "4.2",
+  "softwareVersion": "3.5.3",
   "publisher": {
     "@id": "https://clinixospro.com/#organization"
   },
   "offers": {
     "@type": "Offer",
-    "price": "9900",
+    "price": "14900",
     "priceCurrency": "DZD",
     "availability": "https://schema.org/InStock",
     "url": "https://clinixospro.com/dental/#checkout",
@@ -237,10 +291,10 @@ window.cxSendCapi = function(payload){
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Comment fonctionnent les 2 postes (Chirurgien-dentiste + Secrétaire / Assistant) sans Internet ?",
+      "name": "Comment fonctionnent les 2 postes (Chirurgien-dentiste + Assistante dentaire / Secrétaire) sans Internet ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Les 2 postes inclus communiquent en temps réel sur votre réseau local (Wi-Fi ou câble Ethernet), sans aucun accès Internet requis. Le secrétariat gère l'accueil, les rendez-vous et les encaissements pendant que vous travaillez au fauteuil. Une extension à plus de 2 postes reste possible."
+        "text": "Les 2 postes inclus communiquent en temps réel sur votre réseau local (Wi-Fi ou câble Ethernet), sans aucun accès Internet requis. Votre assistante ou secrétaire gère l'accueil, les rendez-vous et les encaissements pendant que vous travaillez au fauteuil. Une extension à plus de 2 postes reste possible."
       }
     },
     {
@@ -272,7 +326,7 @@ window.cxSendCapi = function(payload){
       "name": "Comment fonctionne la garantie satisfait ou remboursé 15 jours par BaridiMob ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Installez et utilisez ClinixOS Dental dans votre cabinet pendant 15 jours calendaires. Si le logiciel ne vous convient pas, un simple message WhatsApp avec votre RIP BaridiMob suffit pour recevoir le remboursement intégral des 9 900 DA par virement BaridiMob."
+        "text": "Installez et utilisez ClinixOS Dental dans votre cabinet pendant 15 jours calendaires. Si le logiciel ne vous convient pas, un simple message WhatsApp avec votre RIP BaridiMob suffit pour recevoir le remboursement intégral des 14 900 DA par virement BaridiMob."
       }
     },
     {
@@ -280,7 +334,7 @@ window.cxSendCapi = function(payload){
       "name": "Comment se passent la livraison dans les 58 wilayas et l'installation ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nous expédions la clé USB dans les 58 wilayas (livraison rapide du samedi au jeudi). Vous ne payez rien en ligne : vous ouvrez et vérifiez le colis avant de régler 9 900 DA en espèces à la livraison. L'assistance à l'installation sur WhatsApp et des vidéos pas-à-pas sont incluses."
+        "text": "Nous expédions la clé USB dans les 58 wilayas (48h Express, du samedi au jeudi). Vous ne payez rien en ligne : vous ouvrez et vérifiez le colis avant de régler 14 900 DA en espèces à la livraison. L'assistance à l'installation sur WhatsApp et des vidéos pas-à-pas sont incluses."
       }
     }
   ]
@@ -295,11 +349,12 @@ window.cxSendCapi = function(payload){
       <img src="/img/logo-v2.webp" alt="ClinixOS Dental" width="400" height="100" fetchpriority="high" decoding="async" class="h-8 md:h-9 w-auto object-contain" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none';document.getElementById('brand-fb').style.display='block'}"/>
       <span id="brand-fb" style="display:none" class="text-lg font-bold tracking-tight">ClinixOS Dental</span>
     </a>
-    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
-      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#workflow">Modules dentaires</a>
-      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#captures">Captures &amp; Démo</a>
-      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#tarif">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
-      <a class="inline-flex items-center cx-btn-tap hover:text-blue-700 transition-colors" href="#faq">FAQ</a>
+    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+      <a class="inline-flex items-center cx-btn-tap whitespace-nowrap hover:text-blue-700 transition-colors" href="#temoignages">Avis</a>
+      <a class="inline-flex items-center cx-btn-tap whitespace-nowrap hover:text-blue-700 transition-colors" href="#workflow">Modules</a>
+      <a class="inline-flex items-center cx-btn-tap whitespace-nowrap hover:text-blue-700 transition-colors" href="#captures">Captures</a>
+      <a class="inline-flex items-center cx-btn-tap whitespace-nowrap hover:text-blue-700 transition-colors" href="#tarif">Tarif</a>
+      <a class="inline-flex items-center cx-btn-tap whitespace-nowrap hover:text-blue-700 transition-colors" href="#faq">FAQ</a>
     </nav>
     <div class="flex items-center gap-2 shrink-0">
       <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Dental" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 px-3 cx-btn-tap rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:border-emerald-300 hover:text-emerald-700 transition-colors">
@@ -308,7 +363,7 @@ window.cxSendCapi = function(payload){
       </a>
       <a href="#checkout" class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-semibold text-xs sm:text-sm transition-colors">
         <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-        <span><span class="cta-short">Commander</span><span class="cta-long">Commander — 9&nbsp;900&nbsp;DA</span></span>
+        <span><span class="cta-short">Commander</span><span class="cta-long">Commander — 14&nbsp;900&nbsp;DA</span></span>
       </a>
       <button id="burger" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-lg border border-slate-200 bg-white inline-flex items-center justify-center text-slate-700">
         <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -316,9 +371,10 @@ window.cxSendCapi = function(payload){
     </div>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-2">
+    <a href="#temoignages" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Avis praticiens vérifiés</a>
     <a href="#workflow" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Modules dentaires</a>
-    <a href="#captures" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Captures &amp; Démo</a>
-    <a href="#tarif" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Pourquoi 9&nbsp;900&nbsp;DA ?</a>
+    <a href="#captures" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Captures &amp; Essai gratuit 7j</a>
+    <a href="#tarif" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">Pourquoi 14&nbsp;900&nbsp;DA ?</a>
     <a href="#checkout" class="flex items-center cx-btn-tap text-sm font-semibold text-blue-700 border-b border-slate-100">Commander — Paiement à la livraison</a>
     <a href="#faq" class="flex items-center cx-btn-tap text-sm font-medium text-slate-700 border-b border-slate-100">FAQ</a>
     <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20avant%20de%20commander%20ClinixOS%20Dental" target="_blank" rel="noopener" class="flex items-center cx-btn-tap text-sm font-semibold text-emerald-700">WhatsApp : 0558 495 780</a>
@@ -334,21 +390,21 @@ window.cxSendCapi = function(payload){
         <div class="mb-2.5">
           <span class="inline-flex items-center gap-1.5 border border-slate-200 bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full">
             <span class="cx-dot"></span>
-            Chirurgiens-dentistes en Algérie · Conforme Loi 18-07
+            <span id="hero-eyebrow">Chirurgiens-dentistes en Algérie · Conforme Loi 18-07</span>
           </span>
         </div>
-        <h1 class="cx-h1 font-bold text-slate-900 mb-2.5">
-          Votre cabinet dentaire, <span class="text-blue-700">organisé sans abonnement.</span>
+        <h1 id="hero-h1" class="cx-h1 font-bold text-slate-900 mb-2.5">
+          Odontogramme, Devis PDF &amp; Suivi Labo — <span class="text-blue-700">sans abonnement.</span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-3 max-w-xl">
-          <strong class="text-slate-900 font-semibold">Odontogramme adulte &amp; pédiatrique</strong>, plans de traitement, devis PDF, suivi des versements/caisse, prothèses labo, registres DSP et <strong class="text-slate-900 font-semibold">ordonnances A5 ANPP (+6&nbsp;000 médicaments)</strong>. Windows &amp; Mac.
+          <strong class="text-slate-900 font-semibold">Conçu 100&nbsp;% pour les cabinets dentaires en Algérie :</strong> schéma FDI adulte/pédiatrique, prothèses labo, versements &amp; impayés, CNAS AS-02, stérilisation DSP et <strong class="text-slate-900 font-semibold">base ANPP (+6&nbsp;000 méd.)</strong>. Windows 10/11 &amp; macOS.
         </p>
 
         <!-- 3-pill proof strip -->
         <div class="cx-proof-strip" aria-label="Points clés ClinixOS Dental">
           <span class="cx-pill cx-pill-em">100&nbsp;% Hors-Ligne</span>
           <span class="cx-pill">2 Postes Inclus</span>
-          <span class="cx-pill">9&nbsp;900&nbsp;DA à Vie</span>
+          <span class="cx-pill">14&nbsp;900&nbsp;DA à Vie</span>
         </div>
 
         <!-- Offer & Primary CTA Card -->
@@ -356,8 +412,8 @@ window.cxSendCapi = function(payload){
           <div class="flex items-end justify-between gap-3">
             <div>
               <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Licence à vie · 0 DA/mois</div>
-              <div class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none mt-1 whitespace-nowrap">9&nbsp;900 <span class="text-base font-semibold text-slate-500">DA</span></div>
-              <div class="text-[11px] sm:text-xs text-slate-600 mt-1">Une seule fois · Clé USB · 58 wilayas (sam–jeu)</div>
+              <div class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none mt-1 whitespace-nowrap">14&nbsp;900 <span class="text-base font-semibold text-slate-500">DA</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-600 mt-1">Une seule fois · Clé USB · 58 wilayas (48h Express, sam–jeu)</div>
             </div>
             <div class="text-right text-[11px] leading-snug text-slate-700">
               <div class="font-bold text-emerald-700">Paiement à la livraison</div>
@@ -371,9 +427,9 @@ window.cxSendCapi = function(payload){
           </a>
 
           <div class="cx-micro-row">
-            <a href="https://demo.clinixospro.com" target="_blank" rel="noopener" class="cx-micro-btn cx-micro-demo">
-              <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Voir la démo</span>
+            <a href="#captures" class="cx-micro-btn cx-micro-demo">
+              <svg class="lucide text-blue-700" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span>Voir les 7 écrans</span>
             </a>
             <a href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20ClinixOS%20Dental" target="_blank" rel="noopener" class="cx-micro-btn cx-micro-wa">
               <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
@@ -384,13 +440,13 @@ window.cxSendCapi = function(payload){
         </div>
       </div>
 
-      <!-- Real Product Visual Right at Fold -->
+      <!-- Interactive 3-Tab Real Product Visual Right at Fold -->
       <div class="lg:col-span-5">
         <div class="win11">
           <div class="win11-bar">
             <div class="win11-title">
               <img src="/img/favicon.png" alt="" width="16" height="16"/>
-              <span>ClinixOS Dental — Odontogramme FDI</span>
+              <span id="hero-win-title">ClinixOS Dental — Odontogramme FDI</span>
             </div>
             <div class="win11-right">
               <span class="win11-pill inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
@@ -398,22 +454,85 @@ window.cxSendCapi = function(payload){
               </span>
             </div>
           </div>
-          <picture>
-            <source type="image/webp" srcset="/img/dental/odontogramme-480.webp 480w, /img/dental/odontogramme-800.webp 800w" sizes="(max-width:1023px) 100vw, 480px"/>
-            <img src="/img/dental/odontogramme-800.webp" alt="ClinixOS Dental — odontogramme interactif adulte et pédiatrique FDI" width="800" height="450" fetchpriority="high" decoding="async" class="w-full h-auto block"/>
-          </picture>
+          <div id="hero-shot-wrap" class="hero-shot-wrap" role="button" tabindex="0" aria-label="Agrandir la capture de ClinixOS Dental">
+            <img id="hero-shot-img" src="/img/dental/odontogramme-800.webp" srcset="/img/dental/odontogramme-480.webp 480w, /img/dental/odontogramme-800.webp 800w" sizes="(max-width:1023px) 100vw, 480px" alt="ClinixOS Dental — odontogramme interactif adulte et pédiatrique FDI" width="800" height="450" fetchpriority="high" decoding="async"/>
+            <span class="review-zoom-tag">Agrandir l'écran</span>
+          </div>
+          <div class="hero-tabs" role="tablist" aria-label="Aperçus clés ClinixOS Dental">
+            <button type="button" class="hero-tab is-active" data-hero-webp="/img/dental/odontogramme-800.webp" data-hero-full="/img/dental/odontogramme-1600.jpg" data-hero-title="ClinixOS Dental — Odontogramme FDI" data-hero-alt="Odontogramme dentaire FDI adulte et pédiatrique ClinixOS Dental">Odontogramme</button>
+            <button type="button" class="hero-tab" data-hero-webp="/img/dental/laboratoire-800.webp" data-hero-full="/img/dental/laboratoire-1600.jpg" data-hero-title="ClinixOS Dental — Suivi Prothèses Labo" data-hero-alt="Suivi des prothèses au laboratoire ClinixOS Dental">Labo Prothèses</button>
+            <button type="button" class="hero-tab" data-hero-webp="/img/dental/devis-800.webp" data-hero-full="/img/dental/devis-1600.jpg" data-hero-title="ClinixOS Dental — Devis PDF &amp; Plans" data-hero-alt="Devis PDF et plans de traitement dentaires ClinixOS Dental">Devis &amp; Plans</button>
+          </div>
         </div>
         <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-          <span class="font-medium text-slate-700">Windows &amp; Mac (Intel + Apple Silicon)</span>
-          <a href="#captures" class="font-semibold text-blue-700 hover:underline whitespace-nowrap">7 écrans →</a>
+          <span class="font-medium text-slate-700">Windows 10/11 (64-bit) &amp; macOS (Intel + M1–M4)</span>
+          <a href="/essai-dental" class="font-semibold text-blue-700 hover:underline whitespace-nowrap">Essai 7j gratuit →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. PAIN -> WORKFLOW SPEED BLOCK -->
-<section id="workflow" class="bg-slate-50 border-y border-slate-200">
+<!-- 2. VERIFIED CLINIXOS ECOSYSTEM PROOF (DIRECTLY AFTER HERO) -->
+<section id="temoignages" class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">Preuves réelles · Équipe ClinixOS en Algérie</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">La même fiabilité déjà validée par <span class="text-blue-700">des praticiens en Algérie</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">ClinixOS Dental repose sur le même moteur hors-ligne, la même équipe support WhatsApp et la même garantie 15j BaridiMob que ClinixOS Pro. Cliquez sur une capture pour l'agrandir.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill fb-pill">✓ Avis vérifié Facebook</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Je vous remercie pour votre professionnalisme. Le logiciel est impeccable… Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. »</p>
+          <div class="text-xs font-bold text-slate-900">Dr. Blaha Abderrahmane</div>
+          <div class="text-[11px] text-slate-500">Chirurgien général · Écosystème ClinixOS</div>
+        </div>
+        <button type="button" class="review-shot-btn" data-zoom-src="/img/reviews/review-blaha-full.webp" data-zoom-title="Avis vérifié Facebook — Dr. Blaha Abderrahmane (Écosystème ClinixOS)" aria-label="Agrandir la capture de l'avis Facebook du Dr. Blaha Abderrahmane">
+          <img src="/img/reviews/review-blaha-full.webp" alt="Capture authentique Facebook du Dr. Blaha Abderrahmane sur la fiabilité de ClinixOS" width="1056" height="1834" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir l'échange</span>
+        </button>
+      </article>
+
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill fb-pill">✓ Avis vérifié Facebook</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Votre logiciel est très facile à prendre en main, très intuitif. L'équipe est professionnelle, et ils ont récupéré ma base de données de mon ancien logiciel pour l'injecter dans ClinixOS. »</p>
+          <div class="text-xs font-bold text-slate-900">Ayoub Khelil</div>
+          <div class="text-[11px] text-slate-500">Praticien utilisateur · Prise en main &amp; support</div>
+        </div>
+        <button type="button" class="review-shot-btn review-shot-contain" data-zoom-src="/img/reviews/review-ayoub.webp" data-zoom-title="Avis vérifié Facebook — Ayoub Khelil (Praticien utilisateur ClinixOS)" aria-label="Agrandir la capture de l'avis Facebook d'Ayoub Khelil">
+          <img src="/img/reviews/review-ayoub.webp" alt="Capture authentique Facebook d'Ayoub Khelil sur ClinixOS et son support technique" width="1056" height="576" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir l'avis</span>
+        </button>
+      </article>
+
+      <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="verified-pill">✓ Retour client WhatsApp</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-3">« Merci à ClinixOS qui nous permet de consacrer plus de temps à nos patients et moins à la paperasse. Une interface claire, fiable et devenue indispensable à notre organisation. »</p>
+          <div class="text-xs font-bold text-slate-900">Cabinet praticien équipé</div>
+          <div class="text-[11px] text-slate-500">Utilisateur ClinixOS · Organisation quotidienne</div>
+        </div>
+        <button type="button" class="review-shot-btn review-shot-dark" data-zoom-src="/img/reviews/review-whatsapp.webp" data-zoom-title="Retour client WhatsApp — Praticien utilisateur ClinixOS" aria-label="Agrandir la capture du retour client WhatsApp">
+          <img src="/img/reviews/review-whatsapp.webp" alt="Capture authentique anonymisée d'un retour client WhatsApp sur ClinixOS" width="842" height="290" decoding="async"/>
+          <span class="review-zoom-tag">Agrandir</span>
+        </button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PAIN -> WORKFLOW SPEED BLOCK -->
+<section id="workflow" class="bg-white">
   <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-2xl mx-auto mb-8">
       <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Conçu pour le fauteuil en Algérie</span>
@@ -462,9 +581,21 @@ window.cxSendCapi = function(payload){
           </div>
           <h3 class="text-base font-bold text-slate-900">2 postes LAN synchronisés, Labo prothèses &amp; Registres DSP</h3>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed mb-3">Fauteuil + secrétariat/assistant synchronisés en temps réel en Wi-Fi ou câble <strong class="text-slate-900">sans Internet</strong> (extension possible). Suivi prothèses labo (teinte VITA, marge), stérilisation classe B et 4 registres DSP en PDF.</p>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">Fauteuil + assistante dentaire / secrétariat synchronisés en temps réel en Wi-Fi ou câble <strong class="text-slate-900">sans Internet</strong> (extension possible). Suivi prothèses labo (Empreinte → Envoyé → Essayage → Pose, teinte VITA &amp; marge), stérilisation classe B et 4 registres DSP en PDF.</p>
         <div class="text-xs font-semibold text-emerald-700">✓ Conforme Loi 18-07 · Données 100&nbsp;% locales au cabinet</div>
       </div>
+    </div>
+
+    <div class="cx-mod-grid" aria-label="Modules dentaires inclus sans surcoût">
+      <span class="cx-mod-chip"><span>✓</span> Odontogramme FDI/ADA</span>
+      <span class="cx-mod-chip"><span>✓</span> Plans &amp; Devis PDF</span>
+      <span class="cx-mod-chip"><span>✓</span> Labo Prothèses &amp; VITA</span>
+      <span class="cx-mod-chip"><span>✓</span> Versements &amp; Impayés</span>
+      <span class="cx-mod-chip"><span>✓</span> Feuille CNAS AS-02</span>
+      <span class="cx-mod-chip"><span>✓</span> Endodontie &amp; Implants</span>
+      <span class="cx-mod-chip"><span>✓</span> Stérilisation &amp; 4 Registres DSP</span>
+      <span class="cx-mod-chip"><span>✓</span> Rétrocessions collaborateurs</span>
+      <span class="cx-mod-chip"><span>✓</span> Ordonnances ANPP (FR/AR)</span>
     </div>
   </div>
 </section>
@@ -527,16 +658,16 @@ window.cxSendCapi = function(payload){
       </button>
     </div>
 
-    <!-- Concrete proof bar: Demo + YouTube playlist -->
+    <!-- Concrete proof bar: 7-day Trial + YouTube playlist + Demo -->
     <div class="mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="text-center sm:text-left">
-        <div class="text-sm font-bold text-slate-900">Envie de manipuler le logiciel avant de commander ?</div>
-        <div class="text-xs text-slate-600">Accès libre immédiat à la démo interactive et aux vidéos pas-à-pas.</div>
+        <div class="text-sm font-bold text-slate-900">Envie de tester ClinixOS Dental sur votre PC avant de commander ?</div>
+        <div class="text-xs text-slate-600">Téléchargez l'essai gratuit 7 jours hors-ligne (Windows / Mac) ou regardez les tutoriels vidéo.</div>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-        <a href="https://demo.clinixospro.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
-          <svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <span>Tester la démo (demo.clinixospro.com)</span>
+        <a href="/essai-dental" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+          <svg class="lucide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Essai gratuit 7 jours (PC / Mac)</span>
         </a>
         <a href="https://www.youtube.com/playlist?list=PLHjF8zjJDdfk" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold transition-colors">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.2 3.3-6.2 3.3z"/></svg>
@@ -547,42 +678,27 @@ window.cxSendCapi = function(payload){
   </div>
 </section>
 
-<!-- INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES -->
-<section id="temoignages" class="bg-slate-50 border-t border-slate-200 hidden">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 cx-sec">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Retours vérifiés</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Retours de <span class="text-blue-700">chirurgiens-dentistes équipés</span></h2>
-    </div>
-    <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-  </div>
-</section>
-<script>
-  /* INSERT VERIFIED DOCTOR SCREENSHOTS/QUOTES — ajoutez uniquement des retours réels vérifiés.
-     Format : { name, specialty, wilaya, quote, verified: true } */
-  window.CX_TESTIMONIALS = [];
-</script>
-
-<!-- 4. "POURQUOI 9 900 DA UNE SEULE FOIS ?" VALUE ANCHOR -->
+<!-- 4. "POURQUOI 14 900 DA UNE SEULE FOIS ?" & 5 PIÈGES ÉVITÉS -->
 <section id="tarif" class="bg-slate-50 border-y border-slate-200">
   <div class="max-w-5xl mx-auto px-4 md:px-6 cx-sec">
     <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Transparence tarifaire</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Pourquoi <span class="text-blue-700">9&nbsp;900&nbsp;DA une seule fois</span> ?</h2>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Beaucoup de praticiens nous demandent comment un logiciel dentaire complet peut coûter 9&nbsp;900&nbsp;DA sans abonnement. La réponse est purement technique : <strong class="text-slate-900">ClinixOS Dental est un logiciel 100&nbsp;% local installé sur vos ordinateurs</strong>. Nous ne payons aucun serveur cloud mensuel pour héberger vos dossiers — nous ne vous facturons donc aucun loyer mensuel.</p>
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2">Transparence tarifaire · Les 5 pièges évités</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Pourquoi <span class="text-blue-700">14&nbsp;900&nbsp;DA une seule fois</span> ?</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Beaucoup de chirurgiens-dentistes nous demandent comment un logiciel dentaire complet peut coûter 14&nbsp;900&nbsp;DA sans abonnement. La réponse est purement technique : <strong class="text-slate-900">ClinixOS Dental est un logiciel 100&nbsp;% local installé sur vos ordinateurs</strong>. Zéro serveur cloud mensuel à financer — donc zéro loyer mensuel pour votre cabinet.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="cx-vs-bad flex flex-col justify-between">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Logiciels par abonnement</div>
-          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">60&nbsp;000 à 120&nbsp;000&nbsp;DA<span class="text-sm font-medium text-slate-500"> / an</span></div>
-          <p class="text-xs text-slate-500 mb-4">Renouvellement obligatoire chaque année · Internet indispensable</p>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Les 5 pièges des autres logiciels</div>
+          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">60&nbsp;000 à 120&nbsp;000&nbsp;DA<span class="text-sm font-medium text-slate-500"> / 5 ans ou prix caché</span></div>
+          <p class="text-xs text-slate-500 mb-4">Abonnements lourds, « prix en MP » ou logiciel générique inadapté</p>
           <ul class="space-y-2.5 text-sm text-slate-600">
-            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Serveurs cloud répercutés sur votre facture tous les mois</span></li>
-            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Cabinet ralenti ou bloqué dès que l'ADSL / 4G coupe</span></li>
-            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Dossiers patients stockés hors de votre cabinet</span></li>
-            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Surcoût fréquent par poste supplémentaire ou module</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Abonnement récurrent qui dépasse 100&nbsp;000&nbsp;DA sur 5 ans</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Cabinet bloqué dès que l'ADSL ou la 4G coupe (cloud obligatoire)</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Dossiers patients hébergés hors du cabinet (risque Loi 18-07)</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Prix caché (« Envoyez un MP ») et modules facturés en supplément</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">✕</span><span>Logiciel médical générique sans vrai odontogramme ni suivi labo</span></li>
           </ul>
         </div>
       </div>
@@ -590,17 +706,18 @@ window.cxSendCapi = function(payload){
       <div class="cx-vs-good flex flex-col justify-between">
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">ClinixOS Dental — Licence à vie</div>
-          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">9&nbsp;900&nbsp;DA <span class="text-sm font-semibold text-emerald-700">une seule fois · 0 DA/mois</span></div>
-          <p class="text-xs text-slate-600 mb-4">Logiciel 100&nbsp;% local · 2 postes inclus · Livraison 58 wilayas</p>
+          <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">14&nbsp;900&nbsp;DA <span class="text-sm font-semibold text-emerald-700">une seule fois · 0 DA/mois</span></div>
+          <p class="text-xs text-slate-600 mb-4">Prix transparent · 100&nbsp;% dentaire · 2 postes inclus · 58 wilayas</p>
           <ul class="space-y-2.5 text-sm text-slate-800 mb-5">
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">Zéro coût cloud :</strong> vos données restent sur votre PC (Loi 18-07)</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">100&nbsp;% hors-ligne :</strong> fonctionne même sans connexion Internet</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">2 postes inclus en LAN</strong> (fauteuil + secrétariat, extension possible)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">0 DA/mois à vie :</strong> aucun abonnement, aucun renouvellement</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">100&nbsp;% hors-ligne :</strong> zéro coupure Internet, données au cabinet (Loi 18-07)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">Spécial dentaire complet :</strong> odontogramme FDI, labo, devis, CNAS AS-02, DSP</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">2 postes inclus en LAN</strong> (fauteuil + assistante/secrétariat, extension possible)</span></li>
             <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span><strong class="text-slate-900">Mises à jour gratuites intégrées</strong> + sauvegarde automatique SQLite</span></li>
           </ul>
         </div>
         <a href="#checkout" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm transition-colors">
-          <span>Commander ma clé USB — 9&nbsp;900&nbsp;DA</span>
+          <span>Commander ma clé USB — 14&nbsp;900&nbsp;DA</span>
           <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -630,7 +747,7 @@ window.cxSendCapi = function(payload){
           <span class="cx-step-badge">2</span>
           <h3 class="text-base font-bold text-slate-900">Clé USB 58 wilayas &amp; paiement à la livraison</h3>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>. Vous ouvrez et vérifiez votre colis avant de régler 9&nbsp;900&nbsp;DA en espèces au livreur.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">Livraison rapide sur clé USB dans les <strong class="text-slate-900">58 wilayas (48h Express, du samedi au jeudi)</strong>. Vous ouvrez et vérifiez votre colis avant de régler 14&nbsp;900&nbsp;DA en espèces au livreur.</p>
       </div>
 
       <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -646,7 +763,7 @@ window.cxSendCapi = function(payload){
       <svg class="lucide text-emerald-700 shrink-0 mt-0.5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
       <div>
         <p class="text-sm font-bold text-slate-900 mb-0.5">Garantie satisfait ou remboursé 15 jours par BaridiMob</p>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Essayez ClinixOS Dental en conditions réelles dans votre cabinet pendant 15 jours. S'il ne répond pas à vos attentes, envoyez un simple message WhatsApp avec votre RIP BaridiMob : nous vous remboursons les 9&nbsp;900&nbsp;DA intégralement.</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Essayez ClinixOS Dental en conditions réelles dans votre cabinet pendant 15 jours. S'il ne répond pas à vos attentes, envoyez un simple message WhatsApp avec votre RIP BaridiMob : nous vous remboursons les 14&nbsp;900&nbsp;DA intégralement.</p>
       </div>
     </div>
   </div>
@@ -658,17 +775,26 @@ window.cxSendCapi = function(payload){
     <div class="text-center max-w-2xl mx-auto mb-7">
       <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-2">Commande rapide · Paiement à la livraison</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Recevez votre clé USB <span class="text-blue-700">ClinixOS Dental</span></h2>
-      <p class="text-sm text-slate-600">Livraison rapide dans les 58 wilayas (du samedi au jeudi). Vous ne réglez 9&nbsp;900&nbsp;DA qu'à la réception.</p>
+      <p class="text-sm text-slate-600">Aucun paiement en ligne. Livraison rapide 58 wilayas (48h Express, du samedi au jeudi) : vérifiez le colis, puis payez 14&nbsp;900&nbsp;DA.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div id="checkout" class="lg:col-span-7 bg-white p-5 sm:p-7 rounded-xl border border-slate-200">
+        <!-- Compact 1-quote verified trust strip right above COD form -->
+        <div class="cx-trust-quote">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">✓ Avis vérifié Facebook · Équipe ClinixOS</span>
+            <a href="#temoignages" class="text-[11px] font-semibold text-blue-700 hover:underline">Voir les 3 captures →</a>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-snug">« Votre logiciel est très facile à prendre en main, très intuitif. L'équipe est professionnelle… » <strong class="text-slate-900">— Ayoub Khelil, Praticien utilisateur ClinixOS</strong></p>
+        </div>
+
         <form id="order-form" action="https://script.google.com/macros/s/AKfycbwJ-9_rTfl8i7iP6SbdApUYyHLMMbSqB_-kjZ1j6G33_iWRfy4cG19c33y0c-ujo-Kd8w/exec" method="POST" novalidate class="space-y-4">
           <input type="hidden" name="product" id="f-product" value="ClinixOS Dental - Licence à vie"/>
-          <input type="hidden" name="price" id="f-price" value="9900"/>
+          <input type="hidden" name="price" id="f-price" value="14900"/>
           <input type="hidden" name="payment" value="COD"/>
           <input type="hidden" name="carrier" value="Livraison Rapide 58 wilayas (Sam-Jeu)"/>
-          <input type="hidden" name="original_price" value="9900"/>
+          <input type="hidden" name="original_price" value="14900"/>
           <input type="hidden" name="tier" value="solo"/>
           <input type="hidden" id="specialty" name="specialty" value="Chirurgien-dentiste"/>
           <input type="hidden" id="phone2" name="phone2" value=""/>
@@ -722,7 +848,7 @@ window.cxSendCapi = function(payload){
 
           <button id="submit-btn" type="submit" class="w-full mt-2 py-4 px-5 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer">
             <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
-            <span id="submit-label">VALIDER MA COMMANDE — 9&nbsp;900&nbsp;DA À LA LIVRAISON</span>
+            <span id="submit-label">VALIDER MA COMMANDE — 14&nbsp;900&nbsp;DA À LA LIVRAISON</span>
           </button>
 
           <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-700 pt-1">
@@ -760,10 +886,10 @@ window.cxSendCapi = function(payload){
           <div class="space-y-2.5 text-sm border-y border-slate-200 py-3.5">
             <div class="flex items-center justify-between gap-3 text-slate-700">
               <span>Licence à vie (2 postes inclus)</span>
-              <span class="font-semibold text-slate-900 whitespace-nowrap" id="recap-price">9&nbsp;900&nbsp;DA</span>
+              <span class="font-semibold text-slate-900 whitespace-nowrap" id="recap-price">14&nbsp;900&nbsp;DA</span>
             </div>
             <div class="flex items-center justify-between gap-3 text-slate-700">
-              <span>Livraison 58 wilayas (sam–jeu)</span>
+              <span>Livraison 58 wilayas (48h Express, sam–jeu)</span>
               <span class="font-semibold text-emerald-700 uppercase text-xs">Incluse</span>
             </div>
             <div class="flex items-center justify-between gap-3 text-slate-700">
@@ -774,10 +900,10 @@ window.cxSendCapi = function(payload){
           <div class="mt-4 flex items-end justify-between gap-3">
             <div>
               <div class="text-xs font-semibold text-slate-500 uppercase">Total à régler</div>
-              <div class="text-[11px] text-slate-500">9&nbsp;900&nbsp;DA — Paiement à la livraison</div>
+              <div class="text-[11px] text-slate-500">14&nbsp;900&nbsp;DA — Paiement à la livraison</div>
             </div>
             <div class="text-3xl font-bold text-slate-900 leading-none whitespace-nowrap">
-              <span id="recap-total">9&nbsp;900</span> <span class="text-sm font-semibold text-slate-500">DA</span>
+              <span id="recap-total">14&nbsp;900</span> <span class="text-sm font-semibold text-slate-500">DA</span>
             </div>
           </div>
           <ul class="space-y-2 text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
@@ -811,10 +937,10 @@ window.cxSendCapi = function(payload){
     <div class="space-y-2.5" id="faq-list">
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
         <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
-          <span>1. Comment marche la synchro 2 postes (Praticien + Secrétaire / Infirmier) sans Internet ?</span>
+          <span>1. Comment marche la synchro 2 postes (Praticien + Assistante / Secrétaire) sans Internet ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Les <strong class="text-slate-900">2 postes inclus</strong> se connectent entre eux via le réseau local de votre cabinet (<strong class="text-slate-900">Wi-Fi ou câble Ethernet</strong>), sans besoin d'Internet. Votre secrétaire ou infirmier gère l'accueil, la file d'attente, les rendez-vous et les encaissements en temps réel pendant que vous travaillez au fauteuil. Si votre cabinet grandit, une <strong class="text-slate-900">extension à plus de 2 postes est possible</strong>.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Les <strong class="text-slate-900">2 postes inclus</strong> se connectent entre eux via le réseau local de votre cabinet (<strong class="text-slate-900">Wi-Fi ou câble Ethernet</strong>), sans besoin d'Internet. Votre assistante dentaire ou secrétaire gère l'accueil, la file d'attente, les rendez-vous et les encaissements en temps réel pendant que vous travaillez au fauteuil. Si votre cabinet compte plusieurs fauteuils, une <strong class="text-slate-900">extension à plus de 2 postes est possible</strong>.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
@@ -846,7 +972,7 @@ window.cxSendCapi = function(payload){
           <span>5. Comment fonctionne le remboursement 15 jours par BaridiMob ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous avez <strong class="text-slate-900">15 jours calendaires</strong> après réception pour tester ClinixOS Dental dans votre cabinet. Si le logiciel ne vous convient pas, envoyez-nous un message sur WhatsApp (<strong class="text-slate-900">0558 495 780</strong>) avec votre nom et votre RIP BaridiMob : nous vous remboursons les <strong class="text-slate-900">9&nbsp;900&nbsp;DA intégralement par BaridiMob</strong>.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous avez <strong class="text-slate-900">15 jours calendaires</strong> après réception pour tester ClinixOS Dental dans votre cabinet. Si le logiciel ne vous convient pas, envoyez-nous un message sur WhatsApp (<strong class="text-slate-900">0558 495 780</strong>) avec votre nom et votre RIP BaridiMob : nous vous remboursons les <strong class="text-slate-900">14&nbsp;900&nbsp;DA intégralement par BaridiMob</strong>.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
@@ -854,15 +980,31 @@ window.cxSendCapi = function(payload){
           <span>6. Livraison sur clé USB dans les 58 wilayas et assistance à l'installation ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Nous livrons la clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>, au cabinet ou à domicile. Vous ouvrez et vérifiez le colis avant de payer 9&nbsp;900&nbsp;DA en espèces. L'installation prend moins de 10 minutes avec nos <strong class="text-slate-900">vidéos pas-à-pas et notre assistance WhatsApp incluse</strong>.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Nous livrons la clé USB dans les <strong class="text-slate-900">58 wilayas du samedi au jeudi</strong>, au cabinet ou à domicile. Vous ouvrez et vérifiez le colis avant de payer 14&nbsp;900&nbsp;DA en espèces. L'installation prend moins de 10 minutes avec nos <strong class="text-slate-900">vidéos pas-à-pas et notre assistance WhatsApp incluse</strong>.</p></div>
       </div>
 
       <div class="faq-item bg-white border border-slate-200 rounded-xl">
         <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
-          <span>7. Quels modules dentaires spécifiques sont inclus pour 9&nbsp;900&nbsp;DA ?</span>
+          <span>7. Quels modules dentaires spécifiques sont inclus pour 14&nbsp;900&nbsp;DA ?</span>
           <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Tout est inclus sans surcoût :</strong> odontogramme interactif adulte &amp; pédiatrique, presets dentaires, plans de traitement, devis PDF, suivi des versements/caisse, laboratoire &amp; prothèses (teinte VITA), endodontie, implants, parodontologie, stérilisation tracée, 4 registres DSP, feuille de soins CNAS AS-02, rétrocessions collaborateurs et ordonnances ANPP.</p></div>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Tout est inclus sans surcoût :</strong> odontogramme interactif adulte &amp; pédiatrique, presets dentaires, plans de traitement, devis PDF, suivi des versements/caisse, laboratoire &amp; prothèses (teinte VITA), endodontie, implants, parodontologie, stérilisation tracée, 4 registres DSP, feuille de soins CNAS AS-02, rétrocessions collaborateurs et ordonnances ANPP (en-tête, logo &amp; cachet personnalisables FR/AR).</p></div>
+      </div>
+
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>8. La clé USB doit-elle rester branchée en permanence sur l'ordinateur ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Non.</strong> La clé USB sert uniquement à installer ClinixOS Dental et à conserver vos sauvegardes. Une fois installé, vous retirez la clé et le logiciel fonctionne localement en toute autonomie sur vos 2 postes.</p></div>
+      </div>
+
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-3.5 cx-btn-tap focus:outline-none">
+          <span>9. Puis-je tester ClinixOS Dental sur mon ordinateur avant de commander ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> Vous pouvez télécharger gratuitement la version d'essai 7 jours sur <a class="underline text-blue-700 font-semibold" href="/essai-dental">clinixospro.com/essai-dental</a> (Windows 10/11 &amp; macOS), ou commander directement votre clé USB couverte par la <strong class="text-slate-900">garantie 15 jours satisfait ou remboursé par BaridiMob</strong>.</p></div>
       </div>
     </div>
   </div>
@@ -871,10 +1013,10 @@ window.cxSendCapi = function(payload){
 <!-- 8. FINAL CTA -->
 <section class="bg-slate-900">
   <div class="max-w-4xl mx-auto px-4 md:px-6 py-12 md:py-16 text-center">
-    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Équipez votre cabinet dentaire aujourd'hui — <span class="text-blue-300">9&nbsp;900&nbsp;DA à vie.</span></h2>
+    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Équipez votre cabinet dentaire aujourd'hui — <span class="text-blue-300">14&nbsp;900&nbsp;DA à vie.</span></h2>
     <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">0 DA/mois · 100&nbsp;% hors-ligne (Loi 18-07) · 2 postes inclus · Windows &amp; Mac · Garantie 15 jours BaridiMob.</p>
     <a href="#checkout" class="inline-flex items-center justify-center gap-2 px-6 py-4 cx-btn-tap rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base transition-colors">
-      <span>Commander ma clé USB — 9&nbsp;900&nbsp;DA à la livraison</span>
+      <span>Commander ma clé USB — 14&nbsp;900&nbsp;DA à la livraison</span>
       <svg class="lucide" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-300">
@@ -899,7 +1041,7 @@ window.cxSendCapi = function(payload){
         <ul class="space-y-1.5 text-xs text-slate-600">
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#workflow">Modules dentaires</a></li>
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#captures">Captures &amp; Démo</a></li>
-          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#tarif">Pourquoi 9&nbsp;900&nbsp;DA ?</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#tarif">Pourquoi 14&nbsp;900&nbsp;DA ?</a></li>
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#checkout">Commander</a></li>
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="#faq">FAQ</a></li>
         </ul>
@@ -909,6 +1051,7 @@ window.cxSendCapi = function(payload){
         <ul class="space-y-1.5 text-xs text-slate-600">
           <li><a class="inline-flex items-center min-h-[36px] hover:text-emerald-700 font-medium" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20ClinixOS%20Dental" target="_blank" rel="noopener">WhatsApp : 0558 495 780</a></li>
           <li>Livraison rapide 58 wilayas (samedi au jeudi)</li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="/essai-dental">Essai gratuit 7 jours (PC / Mac)</a></li>
           <li><a class="inline-flex items-center min-h-[36px] hover:text-blue-700" href="https://demo.clinixospro.com" target="_blank" rel="noopener">Démo interactive</a></li>
         </ul>
       </div>
@@ -958,7 +1101,7 @@ window.cxSendCapi = function(payload){
 <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5">
   <a href="#checkout" class="max-w-xl mx-auto flex items-center justify-center gap-2 px-3.5 py-3 cx-btn-tap rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors">
     <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-    <span><span class="cta-short">COMMANDER · 9&nbsp;900&nbsp;DA À LA LIVRAISON</span><span class="cta-long">COMMANDER — 9&nbsp;900&nbsp;DA · PAIEMENT À LA LIVRAISON</span></span>
+    <span><span class="cta-short">COMMANDER · 14&nbsp;900&nbsp;DA À LA LIVRAISON</span><span class="cta-long">COMMANDER — 14&nbsp;900&nbsp;DA · PAIEMENT À LA LIVRAISON</span></span>
   </a>
 </div>
 
@@ -972,30 +1115,28 @@ window.cxSendCapi = function(payload){
 (function(){
   'use strict';
 
-  /* Verified testimonials renderer (stays hidden until CX_TESTIMONIALS is populated) */
+  /* Andromeda Creative-to-LP Message Match (zero-CLS utm_content scent continuity) */
   (function(){
-    var data = window.CX_TESTIMONIALS || [];
-    var sec = document.getElementById('temoignages');
-    var grid = document.getElementById('testimonial-grid');
-    if (!sec || !grid || !data.length) return;
-    data.slice(0, 6).forEach(function(t){
-      var card = document.createElement('div');
-      card.className = 'bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between';
-      var q = document.createElement('p');
-      q.className = 'text-sm text-slate-700 leading-relaxed mb-4';
-      q.textContent = '« ' + (t.quote || '') + ' »';
-      card.appendChild(q);
-      var meta = document.createElement('div');
-      meta.className = 'text-xs font-bold text-slate-900 pt-3 border-t border-slate-100';
-      meta.textContent = [t.name, t.specialty, t.wilaya].filter(Boolean).join(' · ');
-      card.appendChild(meta);
-      grid.appendChild(card);
-    });
-    sec.classList.remove('hidden');
+    try {
+      var uc = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase();
+      var eb = document.getElementById('hero-eyebrow');
+      var h1 = document.getElementById('hero-h1');
+      if (!uc || !eb || !h1) return;
+      if (uc.indexOf('piege') !== -1) {
+        eb.textContent = 'Les 5 pièges évités · 100 % dentaire & hors-ligne';
+        h1.innerHTML = 'Zéro abonnement, zéro cloud, prix affiché : <span class="text-blue-700">14&nbsp;900&nbsp;DA à vie.</span>';
+      } else if (uc.indexOf('labo') !== -1 || uc.indexOf('odonto') !== -1) {
+        eb.textContent = 'Fini les cahiers raturés, prothèses en retard & impayés';
+        h1.innerHTML = 'Odontogramme, Prothèses Labo &amp; Versements — <span class="text-blue-700">en 1 clic.</span>';
+      } else if (uc.indexOf('video') !== -1 || uc.indexOf('darja') !== -1 || uc.indexOf('reel') !== -1) {
+        eb.textContent = 'Démo vue en vidéo · Prêt en 10 min sur Windows & Mac';
+        h1.innerHTML = 'Odontogramme &amp; Devis imprimés en 5 sec — <span class="text-blue-700">sans abonnement.</span>';
+      }
+    } catch(e){}
   })();
 
-  /* Dynamic price helper (9 900 DA base, 8 910 DA if ?ref= applied) */
-  var DENTAL_BASE = 9900;
+  /* Dynamic price helper (14 900 DA base, 13 410 DA if ?ref= applied) */
+  var DENTAL_BASE = 14900;
   function fmtPrice(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   window.DENTAL_PRICE = DENTAL_BASE;
   window.cxSetDentalPrice = function(val){
@@ -1010,19 +1151,63 @@ window.cxSendCapi = function(payload){
   };
   window.cxSetDentalPrice(DENTAL_BASE);
 
-  /* Gallery viewer + lightbox */
+  /* Interactive 3-Tab Hero Preview + Gallery viewer + Dual-Group Lightbox */
   var galView = document.getElementById('gal-view');
   var galTitle = document.getElementById('gal-title');
   var galCaption = document.getElementById('gal-caption');
   var galCount = document.getElementById('gal-count');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gal-thumb'));
+  var reviewBtns = Array.prototype.slice.call(document.querySelectorAll('.review-shot-btn'));
   var lbSel = {src:'/img/dental/odontogramme-1600.jpg', alt:'Odontogramme dentaire FDI', title:'Odontogramme — schéma dentaire FDI'};
   var lbIndex = 0;
+  var lbActiveGroup = 'screens';
   function galItems(){
     return thumbs.map(function(btn){
       return {src: btn.getAttribute('data-full'), alt: btn.getAttribute('data-alt') || '', title: btn.getAttribute('data-title') || ''};
     });
   }
+  function reviewItems(){
+    return reviewBtns.map(function(btn){
+      return {src: btn.getAttribute('data-zoom-src'), alt: btn.getAttribute('aria-label') || 'Avis vérifié', title: btn.getAttribute('data-zoom-title') || 'Avis vérifié'};
+    });
+  }
+  function currentLbItems(){
+    return lbActiveGroup === 'reviews' ? reviewItems() : galItems();
+  }
+
+  var heroShotImg = document.getElementById('hero-shot-img');
+  var heroShotWrap = document.getElementById('hero-shot-wrap');
+  var heroWinTitle = document.getElementById('hero-win-title');
+  var heroTabs = Array.prototype.slice.call(document.querySelectorAll('.hero-tab'));
+  var heroSel = {src:'/img/dental/odontogramme-1600.jpg', alt:'Odontogramme dentaire FDI', title:'ClinixOS Dental — Odontogramme FDI'};
+  if (heroShotImg && heroTabs.length) {
+    heroTabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var webp = tab.getAttribute('data-hero-webp');
+        var full = tab.getAttribute('data-hero-full');
+        var title = tab.getAttribute('data-hero-title');
+        var alt = tab.getAttribute('data-hero-alt');
+        heroSel = {src: full, alt: alt, title: title};
+        heroShotImg.style.opacity = '0.25';
+        setTimeout(function(){
+          heroShotImg.src = webp;
+          heroShotImg.srcset = webp.replace('-800.webp','-480.webp') + ' 480w, ' + webp + ' 800w';
+          heroShotImg.alt = alt;
+          if (heroWinTitle) heroWinTitle.textContent = title;
+          heroShotImg.style.opacity = '1';
+        }, 90);
+        heroTabs.forEach(function(t){ t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+      });
+    });
+    if (heroShotWrap) {
+      heroShotWrap.addEventListener('click', function(){ openLb(heroSel.src, heroSel.alt, heroSel.title, 'screens'); });
+      heroShotWrap.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(heroSel.src, heroSel.alt, heroSel.title, 'screens'); }
+      });
+    }
+  }
+
   if (galView && thumbs.length) {
     thumbs.forEach(function(btn, i){
       btn.addEventListener('click', function(){
@@ -1044,8 +1229,14 @@ window.cxSendCapi = function(payload){
         btn.classList.remove('border-slate-200'); btn.classList.add('border-blue-700');
       });
     });
-    galView.addEventListener('click', function(){ openLb(lbSel.src, lbSel.alt, lbSel.title); });
+    galView.addEventListener('click', function(){ openLb(lbSel.src, lbSel.alt, lbSel.title, 'screens'); });
   }
+
+  reviewBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openLb(btn.getAttribute('data-zoom-src'), btn.getAttribute('aria-label') || 'Avis vérifié', btn.getAttribute('data-zoom-title') || 'Avis vérifié', 'reviews');
+    });
+  });
 
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lb-img');
@@ -1061,15 +1252,17 @@ window.cxSendCapi = function(payload){
     lbStage.style.cursor = lbScale > 1 ? 'zoom-out' : 'zoom-in';
   }
   function lbShow(i){
-    var items = galItems(), n = items.length;
+    var items = currentLbItems(), n = items.length;
     if (!n) return;
     lbIndex = ((i % n) + n) % n;
     var it = items[lbIndex];
     lbImg.src = it.src; lbImg.alt = it.alt; lbTitle.textContent = it.title;
     lbScale = 1; lbTx = 0; lbTy = 0; lbApply();
   }
-  function openLb(src, alt, title){
-    var items = galItems();
+  function openLb(src, alt, title, group){
+    lbActiveGroup = group === 'reviews' ? 'reviews' : 'screens';
+    var items = currentLbItems();
+    lbIndex = 0;
     for (var k = 0; k < items.length; k++) if (items[k].src === src) { lbIndex = k; break; }
     lbImg.src = src; lbImg.alt = alt || ''; lbTitle.textContent = title || '';
     lbScale = 1; lbTx = 0; lbTy = 0; lbApply();
@@ -1226,12 +1419,12 @@ window.cxSendCapi = function(payload){
     var promo = document.getElementById('promo_code');
     var form = document.getElementById('order-form');
     if (promo && !promo.value) promo.value = code;
-    window.cxSetDentalPrice(8910);
+    window.cxSetDentalPrice(13410);
     if (form && !document.getElementById('ref-banner')) {
       var b = document.createElement('div');
       b.id = 'ref-banner';
       b.setAttribute('style', 'background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:14px');
-      b.innerHTML = 'Code parrain <b>' + code.replace(/</g,'&lt;') + '</b> appliqué : <b>-10&nbsp;%</b> (8&nbsp;910&nbsp;DA au lieu de 9&nbsp;900&nbsp;DA).';
+      b.innerHTML = 'Code parrain <b>' + code.replace(/</g,'&lt;') + '</b> appliqué : <b>-10&nbsp;%</b> (13&nbsp;410&nbsp;DA au lieu de 14&nbsp;900&nbsp;DA).';
       form.insertBefore(b, form.firstChild);
     }
     if (fresh && form && form.action) {
@@ -1366,9 +1559,17 @@ window.cxSendCapi = function(payload){
       if (checkoutFired) return;
       checkoutFired = true;
       var icEid = window.cxMakeEid('dic');
-      var val = window.DENTAL_PRICE || 9900;
+      var val = window.DENTAL_PRICE || 14900;
       try {
-        if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {currency:'DZD', value:val, content_name:'ClinixOS Dental - Cle USB'}, {eventID: icEid});
+        if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {
+          currency: 'DZD',
+          value: val,
+          content_name: 'ClinixOS Dental - Cle USB',
+          content_ids: ['clinixos-dental-usb'],
+          content_type: 'product',
+          content_category: 'Dental Practice Software',
+          num_items: 1
+        }, {eventID: icEid});
       } catch(e){}
       if (window.cxSendCapi) window.cxSendCapi({event_name:'InitiateCheckout', event_id: icEid, value: val});
     });
@@ -1410,28 +1611,36 @@ window.cxSendCapi = function(payload){
         err.textContent = msg;
         err.classList.remove('hidden');
         btn.disabled = false;
-        if (sl) sl.textContent = 'VALIDER MA COMMANDE — ' + fmtPrice(window.DENTAL_PRICE || 9900) + '\u00a0DA À LA LIVRAISON';
+        if (sl) sl.textContent = 'VALIDER MA COMMANDE — ' + fmtPrice(window.DENTAL_PRICE || 14900) + '\u00a0DA À LA LIVRAISON';
         err.scrollIntoView({behavior:'smooth', block:'center'});
       }
 
       function succeed(sid){
-        var total = String(window.DENTAL_PRICE || 9900);
+        var total = String(window.DENTAL_PRICE || 14900);
         if (done) done.classList.remove('hidden');
         if (sticky) sticky.classList.remove('show');
         try {
           sessionStorage.setItem('cx_order_ok', '1');
           sessionStorage.removeItem('cx_purchase_fired');
           sessionStorage.setItem('cx_submission_id', sid);
-          sessionStorage.setItem('cx_order_summary', JSON.stringify({total: total}));
+          sessionStorage.setItem('cx_order_summary', JSON.stringify({
+            total: total,
+            name: name.value.trim(),
+            wilaya: wilaya.value,
+            city: city.value,
+            phone: phone.value.trim(),
+            external_id: window.cxExtId ? window.cxExtId() : sid
+          }));
         } catch(e){}
         if (window.cxSendCapi) {
           window.cxSendCapi({
             event_name: 'Purchase',
             event_id: sid,
-            value: parseInt(total, 10) || 9900,
+            value: parseInt(total, 10) || 14900,
             phone: phone.value.trim(),
             name: name.value.trim(),
-            wilaya: wilaya.value
+            wilaya: wilaya.value,
+            city: city.value
           });
         }
         window.location.href = '/dental/merci.html?price=' + encodeURIComponent(total) + '&eid=' + encodeURIComponent(sid) + '&v=' + Date.now();
