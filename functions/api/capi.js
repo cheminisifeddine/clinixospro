@@ -142,7 +142,9 @@ export async function onRequestPost(context) {
   }
 
   const isDental = body.site === 'dental';
-  const token = isDental ? (env && env.META_DENTAL_CAPI_TOKEN) : (env && env.META_CAPI_TOKEN);
+  const token = isDental
+    ? ((env && (env.META_DENTAL_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
+    : (env && env.META_CAPI_TOKEN);
   if (!token) {
     console.warn('[CAPI] token not configured; skipping', eventName, eventId);
     return jsonRes({ ok: true, skipped: 'missing_token', event_id: eventId }, 200);
