@@ -197,11 +197,12 @@ window.cxSendCapi = function(payload){
   .hdr-acts{display:flex;align-items:center;gap:10px;flex-shrink:0}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:44px;padding:0 18px;border-radius:8px;
-    font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;
+    min-height:44px;padding:8px 16px;border-radius:8px;max-width:100%;
+    font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid transparent;
     transition:background .15s,border-color .15s,color .15s,transform .15s;
     white-space:nowrap;
   }
+  @media(min-width:640px){.btn{padding:0 18px;font-size:14px}}
   .btn-primary{background:var(--primary-container);color:#fff;border-color:var(--primary)}
   .btn-primary:hover{background:var(--primary)}
   .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
@@ -239,18 +240,20 @@ window.cxSendCapi = function(payload){
   /* Hero */
   .hero{background:#fff;border-bottom:1px solid var(--line-soft);padding:34px 0 48px}
   @media(min-width:1024px){.hero{padding:52px 0 68px}}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
   @media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:44px}}
+  .hero-grid > *,.grid-2 > *,.grid-3 > *,.tour-body > *,.order-grid > *,.fld-row > *,.stat-strip > *{min-width:0;max-width:100%}
   .qual-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:6px 12px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;max-width:100%;
+    padding:6px 12px;border-radius:12px;
     background:var(--surface-low);border:1px solid var(--line);
-    font-size:12px;font-weight:600;color:var(--ink-muted);margin-bottom:18px;
+    font-size:11.5px;line-height:1.35;font-weight:600;color:var(--ink-muted);margin-bottom:16px;
   }
+  @media(min-width:640px){.qual-pill{border-radius:999px;font-size:12px}}
   .dot-em{width:7px;height:7px;border-radius:999px;background:var(--secondary);flex-shrink:0}
   .h1{
-    font-size:32px;line-height:1.12;letter-spacing:-.028em;font-weight:700;
-    color:var(--ink);margin:0 0 16px;
+    font-size:28px;line-height:1.14;letter-spacing:-.026em;font-weight:700;
+    color:var(--ink);margin:0 0 14px;overflow-wrap:anywhere;
   }
   @media(min-width:640px){.h1{font-size:44px;line-height:1.08}}
   .h1 .accent{color:var(--primary-container)}
