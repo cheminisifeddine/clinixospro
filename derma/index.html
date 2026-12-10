@@ -338,10 +338,38 @@ window.cxSendCapi = function(payload){
   .eco-main{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);font-weight:700}
   .eco-sub{font-size:12px;color:var(--muted)}
 
-  /* 3. Avant / Après Loss-Aversion Cards */
+  /* 3. Avant / Après Loss-Aversion Cards + Editorial Photography */
   .ba-card{display:flex;flex-direction:column;gap:10px;padding:18px}
+  .ba-photo{
+    border-radius:9px;overflow:hidden;border:1px solid var(--line-soft);
+    background:#f8fafc;position:relative;margin-bottom:2px;
+  }
+  .ba-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .ba-photo-cap{
+    position:absolute;left:9px;bottom:9px;padding:3px 9px;border-radius:999px;
+    background:rgba(15,23,42,.80);backdrop-filter:blur(4px);color:#fff;
+    font-size:10.5px;font-weight:600;
+  }
   .ba-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .ba-head h3{font-size:16px;font-weight:700;margin:0;color:var(--ink);letter-spacing:-.01em}
+
+  .lan-hero-photo{
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f8fafc;
+    position:relative;margin-bottom:14px;
+    box-shadow:0 8px 24px -8px rgba(15,23,42,.08);
+  }
+  .lan-hero-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 55%;display:block}
+  @media(min-width:768px){.lan-hero-photo img{aspect-ratio:24/9;max-height:310px}}
+  .lan-photo-bar{
+    position:absolute;left:10px;right:10px;bottom:10px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+    pointer-events:none;
+  }
+  .lan-chip{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid rgba(203,213,225,.9);
+    color:var(--ink);font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.08);
+  }
   .ba-row{
     padding:10px 12px;border-radius:9px;font-size:13.5px;line-height:1.48;
     display:flex;align-items:flex-start;gap:9px;
@@ -748,6 +776,10 @@ window.cxSendCapi = function(payload){
 
     <div class="grid-2">
       <div class="card ba-card">
+        <div class="ba-photo">
+          <img src="/img/derma/derma-qr-photo-sync.jpg" alt="Dermatologue transférant une photo clinique par QR Wi-Fi local vers son PC de consultation" width="1200" height="675" loading="lazy" decoding="async"/>
+          <span class="ba-photo-cap">Synchronisation QR Wi-Fi local · Zéro galerie smartphone</span>
+        </div>
         <div class="ba-head">
           <h3>1. Photos Avant/Après &amp; Secret Médical</h3>
           <span class="pill">AES-256 Local</span>
@@ -757,6 +789,10 @@ window.cxSendCapi = function(payload){
       </div>
 
       <div class="card ba-card">
+        <div class="ba-photo">
+          <img src="/img/derma/derma-laser-precision.jpg" alt="Cabine laser médical et plateau stérile d'injectables en cabinet dermatologique" width="1200" height="675" loading="lazy" decoding="async"/>
+          <span class="ba-photo-cap">Cabine Laser &amp; Injectables · Fluences + N° de Lot tracés</span>
+        </div>
         <div class="ba-head">
           <h3>2. Séances Laser &amp; Injectables 2D</h3>
           <span class="pill">Candela · Alma · Deka</span>
@@ -838,9 +874,17 @@ window.cxSendCapi = function(payload){
 <!-- 5. MERGED 3-PC LAN + ROI COMPARISON (50 000 DA À VIE VS CLOUD) -->
 <section class="sec-w" id="tarifs">
   <div class="wrap">
-    <div style="max-width:720px;margin-bottom:18px">
+    <div style="max-width:720px;margin-bottom:16px">
       <p class="eyebrow">3 Postes Inclus · Zéro Abonnement</p>
       <h2 class="h2">1 licence = 3 PC synchronisés sans Internet (16&nbsp;666&nbsp;DA / poste à vie)</h2>
+    </div>
+
+    <div class="lan-hero-photo">
+      <img src="/img/derma/derma-clinic-3pc-lan.jpg" alt="Cabinet de dermatologie et cabine laser reliés en réseau local LAN hors-ligne" width="1200" height="675" loading="lazy" decoding="async"/>
+      <div class="lan-photo-bar">
+        <span class="lan-chip"><span class="dot-em"></span> Bureau Médecin ↔ Cabine Laser ↔ Réception</span>
+        <span class="lan-chip">Réseau Local LAN · 100&nbsp;% Hors-Ligne</span>
+      </div>
     </div>
 
     <div class="grid-3">
