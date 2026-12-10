@@ -354,22 +354,12 @@ window.cxSendCapi = function(payload){
   .ba-head h3{font-size:16px;font-weight:700;margin:0;color:var(--ink);letter-spacing:-.01em}
 
   .lan-hero-photo{
-    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f8fafc;
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f172a;
     position:relative;margin-bottom:14px;
-    box-shadow:0 8px 24px -8px rgba(15,23,42,.08);
+    box-shadow:0 12px 28px -8px rgba(15,23,42,.18);
+    cursor:zoom-in;
   }
-  .lan-hero-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 55%;display:block}
-  @media(min-width:768px){.lan-hero-photo img{aspect-ratio:24/9;max-height:310px}}
-  .lan-photo-bar{
-    position:absolute;left:10px;right:10px;bottom:10px;
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
-    pointer-events:none;
-  }
-  .lan-chip{
-    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
-    background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid rgba(203,213,225,.9);
-    color:var(--ink);font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.08);
-  }
+  .lan-hero-photo img{width:100%;height:auto;display:block}
   .ba-row{
     padding:10px 12px;border-radius:9px;font-size:13.5px;line-height:1.48;
     display:flex;align-items:flex-start;gap:9px;
@@ -776,9 +766,8 @@ window.cxSendCapi = function(payload){
 
     <div class="grid-2">
       <div class="card ba-card">
-        <div class="ba-photo">
-          <img src="/img/derma/derma-qr-photo-sync.jpg" alt="Dermatologue transférant une photo clinique par QR Wi-Fi local vers son PC de consultation" width="1200" height="675" loading="lazy" decoding="async"/>
-          <span class="ba-photo-cap">Synchronisation QR Wi-Fi local · Zéro galerie smartphone</span>
+        <div class="ba-photo" data-zoom-src="/img/derma/card1_qr_phone_to_pc.jpg" data-zoom-title="Coffre Photo AES-256 par QR Wi-Fi local — Smartphone → PC Médecin" role="button" tabindex="0" style="cursor:zoom-in">
+          <img src="/img/derma/card1_qr_phone_to_pc.jpg" alt="Flux ClinixOS QR Wi-Fi local : capture smartphone Ghost-Overlay vers coffre photo AES-256 PC Médecin" width="1280" height="720" loading="lazy" decoding="async"/>
         </div>
         <div class="ba-head">
           <h3>1. Photos Avant/Après &amp; Secret Médical</h3>
@@ -789,9 +778,8 @@ window.cxSendCapi = function(payload){
       </div>
 
       <div class="card ba-card">
-        <div class="ba-photo">
-          <img src="/img/derma/derma-laser-precision.jpg" alt="Cabine laser médical et plateau stérile d'injectables en cabinet dermatologique" width="1200" height="675" loading="lazy" decoding="async"/>
-          <span class="ba-photo-cap">Cabine Laser &amp; Injectables · Fluences + N° de Lot tracés</span>
+        <div class="ba-photo" data-zoom-src="/img/derma/card2_laser_injectables.jpg" data-zoom-title="Séances Laser Candela / Phototype IV–VI & Cartographie 2D Botox / Teoxane" role="button" tabindex="0" style="cursor:zoom-in">
+          <img src="/img/derma/card2_laser_injectables.jpg" alt="Écrans ClinixOS Séances Laser Candela GentleMax Pro et Cartographie Faciale 2D Botox / Teoxane par N° de Lot" width="1280" height="720" loading="lazy" decoding="async"/>
         </div>
         <div class="ba-head">
           <h3>2. Séances Laser &amp; Injectables 2D</h3>
@@ -802,6 +790,9 @@ window.cxSendCapi = function(payload){
       </div>
 
       <div class="card ba-card">
+        <div class="ba-photo" data-zoom-src="/img/derma/card3_forfaits_caisse.jpg" data-zoom-title="Forfaits Séance 4/6, Alerte Reste à Payer & Caisse DZD (BNC G13)" role="button" tabindex="0" style="cursor:zoom-in">
+          <img src="/img/derma/card3_forfaits_caisse.jpg" alt="Écran ClinixOS Forfaits Séance 4/6, alerte rouge Reste à payer 30 000 DA et clôture caisse DZD" width="1280" height="720" loading="lazy" decoding="async"/>
+        </div>
         <div class="ba-head">
           <h3>3. Forfaits Séance 4/6 &amp; Caisse DZD</h3>
           <span class="pill">DGI &amp; BNC G13</span>
@@ -811,6 +802,9 @@ window.cxSendCapi = function(payload){
       </div>
 
       <div class="card ba-card">
+        <div class="ba-photo" data-zoom-src="/img/derma/06_ordonnance_magistrale_a5_print.png?v=360r2" data-zoom-title="Module 6 — Aperçu Impression A5 : Ordonnance Bilingue (FR/AR)" role="button" tabindex="0" style="cursor:zoom-in">
+          <img src="/img/derma/card4_ordonnance_a5.jpg" alt="Feuille imprimée Ordonnance A5 bilingue FR/AR ClinixOS avec Trio de Kligman, Skinoren et Bioderma SPF 50+" width="1280" height="720" loading="lazy" decoding="async"/>
+        </div>
         <div class="ba-head">
           <h3>4. Ordonnances A5 FR/AR &amp; Roaccutane</h3>
           <span class="pill em">Imprimé en 15 s</span>
@@ -879,12 +873,8 @@ window.cxSendCapi = function(payload){
       <h2 class="h2">1 licence = 3 PC synchronisés sans Internet (16&nbsp;666&nbsp;DA / poste à vie)</h2>
     </div>
 
-    <div class="lan-hero-photo">
-      <img src="/img/derma/derma-clinic-3pc-lan.jpg" alt="Cabinet de dermatologie et cabine laser reliés en réseau local LAN hors-ligne" width="1200" height="675" loading="lazy" decoding="async"/>
-      <div class="lan-photo-bar">
-        <span class="lan-chip"><span class="dot-em"></span> Bureau Médecin ↔ Cabine Laser ↔ Réception</span>
-        <span class="lan-chip">Réseau Local LAN · 100&nbsp;% Hors-Ligne</span>
-      </div>
+    <div class="lan-hero-photo" data-zoom-src="/img/derma/lan_3pc_real_screens.jpg" data-zoom-title="Réseau Local 3 PC LAN — Médecin · Cabine Laser · Réception (100 % Hors-Ligne)" role="button" tabindex="0">
+      <img src="/img/derma/lan_3pc_real_screens.jpg" alt="ClinixOS Derma &amp; Laser synchronisé en temps réel sur 3 PC en réseau local : Bureau Médecin, Cabine Laser et Réception cloisonnée" width="1600" height="578" loading="lazy" decoding="async"/>
     </div>
 
     <div class="grid-3">
@@ -1455,6 +1445,11 @@ window.cxSendCapi = function(payload){
   });
   document.getElementById('hero-screen-wrap').addEventListener('click', function(){
     openLb(heroImg.getAttribute('src'), heroTitle.textContent);
+  });
+  document.querySelectorAll('[data-zoom-src]').forEach(function(el){
+    el.addEventListener('click', function(){
+      openLb(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-title'));
+    });
   });
 
   /* 5. Interactive 6-Screen Product Tour */
