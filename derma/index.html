@@ -197,12 +197,13 @@ window.cxSendCapi = function(payload){
   .hdr-acts{display:flex;align-items:center;gap:10px;flex-shrink:0}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:44px;padding:8px 16px;border-radius:8px;max-width:100%;
-    font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid transparent;
+    min-height:44px;padding:10px 14px;border-radius:8px;max-width:100%;
+    font-size:13.5px;line-height:1.25;font-weight:600;cursor:pointer;border:1px solid transparent;
     transition:background .15s,border-color .15s,color .15s,transform .15s;
-    white-space:nowrap;
+    white-space:normal;text-align:center;
   }
-  @media(min-width:640px){.btn{padding:0 18px;font-size:14px}}
+  .hdr .btn{white-space:nowrap}
+  @media(min-width:640px){.btn{padding:0 18px;font-size:14px;white-space:nowrap}}
   .btn-primary{background:var(--primary-container);color:#fff;border-color:var(--primary)}
   .btn-primary:hover{background:var(--primary)}
   .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
@@ -260,14 +261,19 @@ window.cxSendCapi = function(payload){
   .hero-sub{font-size:15.5px;line-height:1.62;color:var(--ink-muted);margin:0 0 20px}
   .hero-sub strong{color:var(--ink);font-weight:600}
 
-  .stat-strip{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
-  @media(min-width:520px){.stat-strip{grid-template-columns:repeat(3,1fr)}}
+  .stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
   .stat-tile{
-    padding:12px 13px;border-radius:10px;
+    padding:9px 8px;border-radius:10px;
     background:var(--surface-low);border:1px solid var(--line-soft);
   }
-  .stat-t{font-size:13px;font-weight:700;color:var(--ink);margin:0}
-  .stat-s{font-size:12px;color:var(--ink-muted);margin:2px 0 0}
+  .stat-t{font-size:11.5px;font-weight:700;color:var(--ink);margin:0;line-height:1.25}
+  .stat-s{font-size:10.5px;color:var(--ink-muted);margin:2px 0 0;line-height:1.3}
+  @media(min-width:520px){
+    .stat-strip{gap:10px;margin-bottom:20px}
+    .stat-tile{padding:12px 13px}
+    .stat-t{font-size:13px}
+    .stat-s{font-size:12px}
+  }
 
   .offer-box{
     padding:20px;border-radius:12px;
@@ -1097,8 +1103,8 @@ window.cxSendCapi = function(payload){
           <span>Je confirme exercer en tant que <strong style="color:var(--ink)">médecin</strong> (cabinet de dermatologie, médecine esthétique ou centre laser médical en Algérie).</span>
         </label>
 
-        <button id="submit-btn" type="submit" class="btn btn-primary tabular" style="width:100%;height:50px;font-size:15px">
-          <span>VALIDER MA COMMANDE — 50&nbsp;000&nbsp;DA À LA LIVRAISON</span>
+        <button id="submit-btn" type="submit" class="btn btn-primary tabular" style="width:100%;min-height:50px;font-size:14.5px">
+          <span>VALIDER MA COMMANDE — 50&nbsp;000&nbsp;DA</span>
         </button>
 
         <p style="margin:0;text-align:center;font-size:11.5px;color:var(--ink-soft)">
