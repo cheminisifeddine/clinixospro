@@ -19,11 +19,17 @@ const TRIAL_REDIRECTS = {
 };
 // END TRIAL_REDIRECTS
 
+// Pure lifetime (activation-required, non-trial) installers hosted on R2
+const LIFETIME_REDIRECTS = {
+  '/lifetime': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
+  '/pro-win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
+};
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const normalizedPath = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
-  const target = TRIAL_REDIRECTS[normalizedPath];
+  const target = TRIAL_REDIRECTS[normalizedPath] || LIFETIME_REDIRECTS[normalizedPath];
   if (target) {
     return new Response(null, {
       status: 302,
