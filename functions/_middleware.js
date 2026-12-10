@@ -23,6 +23,8 @@ const TRIAL_REDIRECTS = {
 const LIFETIME_REDIRECTS = {
   '/lifetime': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
   '/pro-win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
+  '/win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
+  '/lifetime-win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
 };
 
 export async function onRequest(context) {
