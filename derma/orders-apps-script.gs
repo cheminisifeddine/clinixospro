@@ -1,4 +1,4 @@
-// ─── ClinixOS Derma & Laser (50 000 DA) — Réception Commandes Isolée ─────────
+// ─── ClinixOS Derma & Laser (Offre Lancement 29 900 DA) — Réception Commandes Isolée ─────────
 // Feuille Google Sheet séparée : "ClinixOS Derma & Laser — Commandes"
 // Idempotence stricte :
 //   1. Verrou LockService (20s)
@@ -74,10 +74,10 @@ function doPost(e) {
       p.wilaya || '',
       p.city || '',
       p.address || '',
-      p.specialty || 'Dermatologie / Laser Médical',
+      p.specialty || 'Derma — Dermatologie & Laser Médical',
       'ClinixOS Derma & Laser v3.6.0',
-      'Licence à vie — 3 PC LAN inclus',
-      '50000',
+      'Licence à vie — 3 PC LAN inclus (Offre Lancement 10 premiers cabinets)',
+      '29900',
       p.payment || 'Paiement à la livraison (COD)',
       p.carrier || '48h Express (58 wilayas)',
       p.promo_code || '',
@@ -92,5 +92,5 @@ function doPost(e) {
 }
 
 function doGet() {
-  return json({ result: 'success', service: 'clinixos-derma-orders', price_da: 50000 });
+  return json({ result: 'success', service: 'clinixos-derma-orders', price_da: 29900 });
 }
