@@ -197,11 +197,17 @@ export async function onRequestPost(context) {
 
   const brandName = isDental ? 'ClinixOS Dental' : 'ClinixOS Pro';
   const contentId = isDental ? 'clinixos-dental-usb' : 'clinixos-pro-usb';
+  const customContentName = typeof body.content_name === 'string' && body.content_name.trim()
+    ? body.content_name.trim().slice(0, 128)
+    : (eventName === 'ViewContent' ? brandName : `${brandName} - Cle USB`);
+  const customContentIds = Array.isArray(body.content_ids) && body.content_ids.length > 0
+    ? body.content_ids.map((x) => String(x || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64)).filter(Boolean)
+    : [contentId];
   const customData = {
     currency: 'DZD',
     value,
-    content_name: eventName === 'ViewContent' ? brandName : `${brandName} - Cle USB`,
-    content_ids: [contentId],
+    content_name: customContentName,
+    content_ids: customContentIds.length ? customContentIds : [contentId],
     content_type: 'product',
     content_category: isDental ? 'Dental Practice Software' : 'Medical Practice Software',
     num_items: 1,

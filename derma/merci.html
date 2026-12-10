@@ -121,7 +121,7 @@ fbq('track','PageView');
           <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison &amp; Garantie 15j BaridiMob.</strong> Vous réglez 29&nbsp;900&nbsp;DA à la réception (ou BaridiMob) et testez 15 jours sans risque.</p>
         </li>
       </ol>
-      <a class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20suis%20m%C3%A9decin%20(cabinet%20de%20dermatologie%20%2F%20m%C3%A9decine%20esth%C3%A9tique%20%26%20laser)%20et%20j%27ai%20une%20question%20avant%20de%20commander%20le%20logiciel%20ClinixOS%20Derma%20%26%20Laser%20(Offre%20Lancement%2029%20900%20DA)." target="_blank" rel="noopener">
+      <a id="merci-wa-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20valider%20ma%20commande%20ClinixOS%20Derma%20%26%20Laser%20(Offre%20Lancement%2029%20900%20DA%20-%203%20PC)%20et%20je%20souhaite%20confirmer%20mon%20exp%C3%A9dition%2048h%20et%20mon%20installation%20VIP%20AnyDesk." target="_blank" rel="noopener">
         <span>Contacter l'équipe VIP sur WhatsApp</span>
         <span class="text-sm font-medium opacity-95">Confirmation prioritaire &amp; créneau d'installation AnyDesk</span>
       </a>
@@ -158,6 +158,12 @@ fbq('track','PageView');
   var deduped = params.get('deduped') === '1';
   var refEl = document.getElementById('order-ref');
   if (refEl && orderId) refEl.textContent = orderId;
+  var waBtn = document.getElementById('merci-wa-btn');
+  if (waBtn && orderId) {
+    waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(
+      'Bonjour, je viens de valider ma commande ClinixOS Derma & Laser (Réf : ' + orderId + ' · Offre Lancement 29 900 DA · 3 PC). Merci de confirmer ma livraison 48h Express et mon installation AnyDesk.'
+    );
+  }
 
   /* Strict anti-double-fire Purchase guard on reload (localStorage + deduped flag) */
   try {
