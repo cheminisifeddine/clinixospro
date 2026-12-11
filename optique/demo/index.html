@@ -829,6 +829,9 @@ tbody tr:hover { background: var(--surface-2); }
           <div class="prof-role">Optique Lumière · Alger</div>
         </div>
       </div>
+      <a id="sidebar-order-link" href="/optique/?from_demo=1#commander" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:8px;background:#1D4ED8;color:#fff;font-size:12px;font-weight:700;text-decoration:none">
+        <span>Commander — 14 900 DA →</span>
+      </a>
     </div>
   </aside>
 
@@ -844,7 +847,8 @@ tbody tr:hover { background: var(--surface-2); }
         </div>
         <div class="head-actions">
           <span class="offline-pill"><span class="offline-dot"></span>100% hors-ligne · SQLite local</span>
-          <a href="/optique/" class="btn">Retour au site</a>
+          <a id="demo-back-link" href="/optique/" class="btn">Retour au site</a>
+          <a id="demo-order-link" href="/optique/?from_demo=1#commander" class="btn" style="background:#047857;border-color:#047857;color:#fff;font-weight:700">Commander — 14 900 DA →</a>
           <button class="btn btn-primary" onclick="switchView('ordonnance')">+ Nouvelle ordonnance</button>
         </div>
       </div>
@@ -1681,6 +1685,33 @@ updateRxPreview();
 updateRxPrice();
 renderAll();
 if (initTab && document.getElementById('view-' + initTab)) switchView(initTab);
+
+// Forward UTMs/fbclid + active demo module cleanly back to /optique/#commander
+(function(){
+  const keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  function buildOrderUrl(mod) {
+    const out = new URLSearchParams();
+    keep.forEach(k => { if (params.get(k)) out.set(k, params.get(k)); });
+    out.set('from_demo', '1');
+    if (mod) out.set('demo_module', mod);
+    return '/optique/?' + out.toString() + '#commander';
+  }
+  function syncOrderLinks(mod) {
+    const href = buildOrderUrl(mod || initTab || 'Tableau de bord');
+    ['demo-order-link', 'sidebar-order-link'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = href;
+    });
+  }
+  syncOrderLinks(initTab || 'Tableau de bord');
+  const origSwitch = window.switchView;
+  if (typeof origSwitch === 'function') {
+    window.switchView = function(name) {
+      origSwitch(name);
+      syncOrderLinks(name);
+    };
+  }
+})();
 </script>
 </body>
 </html>

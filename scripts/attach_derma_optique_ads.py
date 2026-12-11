@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Attach the already-uploaded 4:5 Derma & Optique photo creatives and ads
-to the created Meta Ad Sets once the $26.82 unsettled balance on
-act_2361908867650368 (colisify) is paid in Meta Billing.
+"""Attach BOTH the pre-uploaded 4:5 Photo Ads AND 9:16 Narrated Demo Videos
+(4 total ads: 2 for Derma, 2 for Optique) using the proven $3.43 CPA ClinixOS Pro
+copywriting formula once the unsettled balance on act_2361908867650368 (colisify)
+is paid in Meta Billing.
 
-Safe to run once billing is settled: checks account_status == 1 first,
-then creates both Ad Creatives + Ads (campaigns remain PAUSED for review).
+Safe & idempotent: checks account_status == 1 first, skips any already-created
+ad by name, and keeps both parent campaigns PAUSED for final review.
 """
 import json
 import urllib.parse
@@ -15,9 +16,44 @@ AD_ACCOUNT = "act_2361908867650368"
 PAGE_ID = "1302785209587466"
 BASE = "https://graph.facebook.com/v22.0"
 
+DERMA_MSG = (
+    "Docteur, gérez votre cabinet de dermatologie & laser sans abonnement et sans dépendre d'Internet.\n\n"
+    "ClinixOS Derma & Laser — 29 900 DA seulement, licence à vie (au lieu de 50 000 DA).\n\n"
+    "Un logiciel pensé pour le quotidien des dermatologues et centres laser en Algérie :\n\n"
+    "• 100% hors-ligne — aucune connexion Internet nécessaire, conforme Loi 18-07\n"
+    "• Photos Avant/Après par QR Wi-Fi local — chiffrées AES-256 sur votre PC Médecin, invisibles à la réception\n"
+    "• Séances Laser & Injectables — rappel des fluences Candela / Alma / Deka, Phototype IV–VI et lots Botox en 1 clic\n"
+    "• Forfaits & Caisse — alerte « Séance 4/6 · Reste à payer » au check-in + reçu A5 bilingue\n"
+    "• Ordonnances A5 FR/AR en 15 sec — base ANPP, Trio de Kligman 1-clic, 78 dermocosmétiques & sécurité Roaccutane\n"
+    "• 3 postes inclus — Bureau Médecin + Cabine Laser + Réception synchronisés en réseau local\n\n"
+    "Une seule fois : 29 900 DA. Aucun abonnement mensuel.\n\n"
+    "📦 Coffret Clé USB + installation à distance AnyDesk offerte + garantie 15 jours BaridiMob.\n\n"
+    "🚚 Livraison 48h au cabinet (58 wilayas)\n"
+    "💵 Paiement à la livraison\n\n"
+    "👉 Commandez ClinixOS Derma & Laser : clinixospro.com/derma"
+)
+
+OPTIQUE_MSG = (
+    "Opticien, gérez votre magasin d'optique sans abonnement et sans dépendre d'Internet.\n\n"
+    "ClinixOS Optique — 14 900 DA seulement, licence à vie (au lieu de 35 000 DA).\n\n"
+    "Un logiciel pensé pour le quotidien des magasins d'optique en Algérie :\n\n"
+    "• 100% hors-ligne — aucune connexion Internet nécessaire, vos données restent sur votre PC\n"
+    "• Ordonnances OD/OG en 15 sec — Sphère, Cylindre, Axe, Addition, EP, Hauteur & schéma de centrage\n"
+    "• Suivi atelier & verriers — Commandé → Verres reçus → En montage → Prêt à livrer + bon d'atelier A5\n"
+    "• Stock montures, solaires & lentilles — alertes stock bas et marge nette réelle en DA\n"
+    "• Devis PDF, factures & caisse — acomptes et restes à percevoir suivis au dinar près (Espèces, CIB, Edahabia)\n"
+    "• 2 postes inclus — Comptoir + Atelier synchronisés en réseau local LAN\n\n"
+    "Une seule fois : 14 900 DA. Aucun abonnement mensuel.\n\n"
+    "📦 Clé USB d'installation + carte licence + assistance WhatsApp offerte + garantie 15 jours BaridiMob.\n\n"
+    "🚚 Livraison au magasin (58 wilayas · Yalidine / Maystro)\n"
+    "💵 Paiement à la livraison après vérification du colis\n\n"
+    "👉 Commandez ClinixOS Optique : clinixospro.com/optique"
+)
+
 ADS = [
     {
-        "key": "derma",
+        "key": "derma_photo",
+        "kind": "photo",
         "campaign_id": "52624404241597",
         "adset_id": "52624404264197",
         "ad_name": "Derma_Photo01_SecretMedical_29900DA",
@@ -26,25 +62,25 @@ ADS = [
         "headline": "ClinixOS Derma & Laser : 29 900 DA Licence à vie",
         "description": "100% Hors-ligne | 3 PC inclus | Paiement à la livraison",
         "cta": "ORDER_NOW",
-        "message": (
-            "Docteur, gérez votre cabinet de dermatologie & laser sans abonnement et sans dépendre d'Internet.\n\n"
-            "ClinixOS Derma & Laser — 29 900 DA seulement, licence à vie (au lieu de 50 000 DA).\n\n"
-            "Un logiciel pensé pour le quotidien des dermatologues et centres laser en Algérie :\n\n"
-            "• 100% hors-ligne — aucune connexion Internet nécessaire, conforme Loi 18-07\n"
-            "• Photos Avant/Après par QR Wi-Fi local — chiffrées AES-256 sur votre PC Médecin, invisibles à la réception\n"
-            "• Séances Laser & Injectables — rappel des fluences Candela / Alma / Deka, Phototype IV–VI et lots Botox en 1 clic\n"
-            "• Forfaits & Caisse — alerte « Séance 4/6 · Reste à payer » au check-in + reçu A5 bilingue\n"
-            "• Ordonnances A5 FR/AR en 15 sec — base ANPP, Trio de Kligman 1-clic, 78 dermocosmétiques & sécurité Roaccutane\n"
-            "• 3 postes inclus — Bureau Médecin + Cabine Laser + Réception synchronisés en réseau local\n\n"
-            "Une seule fois : 29 900 DA. Aucun abonnement mensuel.\n\n"
-            "📦 Coffret Clé USB + installation à distance AnyDesk offerte + garantie 15 jours BaridiMob.\n\n"
-            "🚚 Livraison 48h au cabinet (58 wilayas)\n"
-            "💵 Paiement à la livraison\n\n"
-            "👉 Commandez ClinixOS Derma & Laser : clinixospro.com/derma"
-        ),
+        "message": DERMA_MSG,
     },
     {
-        "key": "optique",
+        "key": "derma_video",
+        "kind": "video",
+        "campaign_id": "52624404241597",
+        "adset_id": "52624404264197",
+        "ad_name": "Derma_Video01_Demo35s_29900DA",
+        "video_id": "1666262518520106",
+        "image_hash": "b49d4d9719df8c05b9a0efb8d81d17e7",
+        "link": "https://clinixospro.com/derma/?utm_source=facebook&utm_medium=paid_social&utm_campaign=derma_photo_launch_29900&utm_content=video01_demo35s_9x16",
+        "headline": "ClinixOS Derma & Laser : 29 900 DA Licence à vie",
+        "description": "Démo 35s · 3 PC · 100% Hors-ligne · Paiement livraison",
+        "cta": "ORDER_NOW",
+        "message": DERMA_MSG,
+    },
+    {
+        "key": "optique_photo",
+        "kind": "photo",
         "campaign_id": "52624404471197",
         "adset_id": "52624404511397",
         "ad_name": "Optique_Photo01_ODOG_Atelier_14900DA",
@@ -53,22 +89,21 @@ ADS = [
         "headline": "ClinixOS Optique : 14 900 DA Licence à vie",
         "description": "100% Hors-ligne | 2 Postes LAN | Paiement à la livraison",
         "cta": "ORDER_NOW",
-        "message": (
-            "Opticien, gérez votre magasin d'optique sans abonnement et sans dépendre d'Internet.\n\n"
-            "ClinixOS Optique — 14 900 DA seulement, licence à vie (au lieu de 35 000 DA).\n\n"
-            "Un logiciel pensé pour le quotidien des magasins d'optique en Algérie :\n\n"
-            "• 100% hors-ligne — aucune connexion Internet nécessaire, vos données restent sur votre PC\n"
-            "• Ordonnances OD/OG en 15 sec — Sphère, Cylindre, Axe, Addition, EP, Hauteur & schéma de centrage\n"
-            "• Suivi atelier & verriers — Commandé → Verres reçus → En montage → Prêt à livrer + bon d'atelier A5\n"
-            "• Stock montures, solaires & lentilles — alertes stock bas et marge nette réelle en DA\n"
-            "• Devis PDF, factures & caisse — acomptes et restes à percevoir suivis au dinar près (Espèces, CIB, Edahabia)\n"
-            "• 2 postes inclus — Comptoir + Atelier synchronisés en réseau local LAN\n\n"
-            "Une seule fois : 14 900 DA. Aucun abonnement mensuel.\n\n"
-            "📦 Clé USB d'installation + carte licence + assistance WhatsApp offerte + garantie 7 jours.\n\n"
-            "🚚 Livraison au magasin (58 wilayas · Yalidine / Maystro)\n"
-            "💵 Paiement à la livraison après vérification du colis\n\n"
-            "👉 Commandez ClinixOS Optique : clinixospro.com/optique"
-        ),
+        "message": OPTIQUE_MSG,
+    },
+    {
+        "key": "optique_video",
+        "kind": "video",
+        "campaign_id": "52624404471197",
+        "adset_id": "52624404511397",
+        "ad_name": "Optique_Video01_Demo34s_14900DA",
+        "video_id": "1134606582675662",
+        "image_hash": "fb26f093ad3a3dedb7fc4871fbaa07f5",
+        "link": "https://clinixospro.com/optique/?utm_source=facebook&utm_medium=paid_social&utm_campaign=optique_photo_launch_14900&utm_content=video01_demo34s_9x16",
+        "headline": "ClinixOS Optique : 14 900 DA Licence à vie",
+        "description": "Démo 34s · 2 Postes LAN · 100% Hors-ligne · COD 58 wilayas",
+        "cta": "ORDER_NOW",
+        "message": OPTIQUE_MSG,
     },
 ]
 
@@ -117,9 +152,8 @@ def main():
             print(f"[SKIP] {item['ad_name']} already exists on adset {item['adset_id']}")
             continue
 
-        creative = api_post(token, f"{AD_ACCOUNT}/adcreatives", {
-            "name": f"Creative_{item['ad_name']}",
-            "object_story_spec": json.dumps({
+        if item["kind"] == "photo":
+            story = {
                 "page_id": PAGE_ID,
                 "link_data": {
                     "link": item["link"],
@@ -132,7 +166,26 @@ def main():
                         "value": {"link": item["link"]},
                     },
                 },
-            }),
+            }
+        else:
+            story = {
+                "page_id": PAGE_ID,
+                "video_data": {
+                    "video_id": item["video_id"],
+                    "image_hash": item["image_hash"],
+                    "title": item["headline"],
+                    "message": item["message"],
+                    "link_description": item["description"],
+                    "call_to_action": {
+                        "type": item["cta"],
+                        "value": {"link": item["link"]},
+                    },
+                },
+            }
+
+        creative = api_post(token, f"{AD_ACCOUNT}/adcreatives", {
+            "name": f"Creative_{item['ad_name']}",
+            "object_story_spec": json.dumps(story),
         })
         ad = api_post(token, f"{AD_ACCOUNT}/ads", {
             "name": item["ad_name"],

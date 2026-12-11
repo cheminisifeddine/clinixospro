@@ -374,6 +374,13 @@ body {
 #sticky-cta a { max-width: 520px; width: 100%; }
 .fld-valid { border-color: #047857 !important; background-color: #ecfdf5 !important; }
 .fld-bad { border-color: #dc2626 !important; }
+.cod-steps-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; margin-bottom: 1.5rem; }
+@media (min-width: 768px) { .cod-steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.875rem; } }
+.vid-modal { display: none; position: fixed; inset: 0; z-index: 85; background: rgba(15,23,42,.92); align-items: center; justify-content: center; padding: 16px; }
+.vid-modal.open { display: flex; }
+.vid-dialog { width: 100%; max-width: 390px; max-height: 94vh; display: flex; flex-direction: column; gap: 10px; }
+.vid-frame { width: 100%; max-height: 76vh; border-radius: 12px; overflow: hidden; border: 1px solid rgba(147,197,253,.35); background: #000; }
+.vid-frame video { width: 100%; max-height: 76vh; display: block; object-fit: contain; background: #000; }
 </style>
 </head>
 <body class="overflow-x-hidden antialiased selection:bg-blue-700 selection:text-white">
@@ -447,10 +454,16 @@ body {
             </span>
             <svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="/optique/demo/" class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold transition-colors">
-            <svg class="lucide text-blue-700" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <span>Tester le logiciel maintenant (démo interactive complète)</span>
-          </a>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a href="/optique/demo/" class="optique-demo-link flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold transition-colors">
+              <svg class="lucide text-blue-700" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span>Démo interactive</span>
+            </a>
+            <button type="button" id="open-video-btn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-900 text-white text-sm font-semibold transition-colors cursor-pointer">
+              <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>Vidéo démo (34 s)</span>
+            </button>
+          </div>
 
           <!-- 4-Icon Trust Strip -->
           <div class="trust-4 pt-1 text-xs font-medium text-slate-600">
@@ -497,12 +510,12 @@ body {
             <img src="/optique/screens/optique-dashboard.jpg" alt="ClinixOS Optique — tableau de bord complet pour magasin d'optique" width="1440" height="820" fetchpriority="high" decoding="async" class="w-full h-auto block"/>
           </div>
         </div>
-        <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200">
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200">
           <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
             <svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
             <span>Données clients &amp; caisse stockées localement sur votre PC</span>
           </span>
-          <a href="/optique/demo/" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">Ouvrir la démo →</a>
+          <a href="/optique/demo/" class="optique-demo-link text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">Ouvrir la démo →</a>
         </div>
       </div>
     </div>
@@ -762,11 +775,20 @@ body {
 <!-- 7. ORDER & PRICING SECTION (Exact ClinixOS 12-Col Direct COD Conversion) -->
 <section id="commander" class="bg-white">
   <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-24">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-3">Commande en 60 secondes</span>
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-3">Commande en 60 secondes · 0 DA d'avance</span>
       <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Recevez votre licence <span class="text-blue-700">sans payer en ligne</span></h2>
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Remplissez ce formulaire. Notre équipe vous confirme la commande par téléphone / WhatsApp, puis la clé USB + carte licence part par Yalidine / Maystro. Vous payez en espèces à la réception.</p>
     </div>
+
+    <div class="cod-steps-4">
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong class="block text-slate-900 text-[13px] mb-0.5">1. Confirmation rapide</strong>Validation par téléphone / WhatsApp avant expédition.</div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong class="block text-slate-900 text-[13px] mb-0.5">2. Livraison 48h Express</strong>Yalidine / Maystro dans les 58 wilayas (sam–jeu).</div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong class="block text-slate-900 text-[13px] mb-0.5">3. Paiement à réception</strong>Vous ouvrez et vérifiez le colis avant de payer.</div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong class="block text-slate-900 text-[13px] mb-0.5">4. Assistance + 15j BaridiMob</strong>Installation accompagnée offerte &amp; garantie 15 jours.</div>
+    </div>
+
+    <div id="demo-ctx-banner" class="hidden mb-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium text-center"></div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
@@ -908,7 +930,7 @@ body {
           <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Clé USB d'installation + carte d'activation officielle</span></li>
           <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Vous ouvrez et vérifiez le colis avant de payer</span></li>
           <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Assistance installation WhatsApp offerte</span></li>
-          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Garantie 7 jours satisfait ou remboursé</span></li>
+          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Garantie 15 jours satisfait ou remboursé par BaridiMob</span></li>
         </ul>
       </div>
     </div>
@@ -993,6 +1015,24 @@ body {
     </div>
   </div>
 </footer>
+
+<!-- VIDEO DEMO MODAL (34s NARRATED WALKTHROUGH) -->
+<div id="vid-modal" class="vid-modal" role="dialog" aria-modal="true" aria-label="Démonstration vidéo ClinixOS Optique">
+  <div class="vid-dialog">
+    <div style="display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13.5px;font-weight:600">
+      <span>ClinixOS Optique — Démo guidée 34 s</span>
+      <button id="vid-close" type="button" aria-label="Fermer la vidéo" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:16px">✕</button>
+    </div>
+    <div class="vid-frame">
+      <video id="demo-video-el" controls playsinline preload="none" poster="/optique/ads/optique-launch-4x5.jpg">
+        <source src="/optique/ads/optique-demo-short-9x16.mp4" type="video/mp4"/>
+      </video>
+    </div>
+    <a id="vid-order-cta" href="#commander" class="w-full py-3.5 px-5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm text-center">
+      Commander sans avance — 14&nbsp;900&nbsp;DA à vie →
+    </a>
+  </div>
+</div>
 
 <!-- STICKY MOBILE CTA -->
 <div id="sticky-cta">
@@ -1114,6 +1154,47 @@ if ('IntersectionObserver' in window && orderSec) {
   }, { threshold: 0.05 }).observe(orderSec);
 }
 window.addEventListener('scroll', updateSticky, { passive: true });
+
+// 34s Demo Video Modal + UTM forwarding to /optique/demo/ + Demo return banner
+const vidModal = document.getElementById('vid-modal');
+const vidEl = document.getElementById('demo-video-el');
+const demoBanner = document.getElementById('demo-ctx-banner');
+function showDemoBanner(label) {
+  if (!demoBanner) return;
+  demoBanner.textContent = '✓ Démo consultée (' + label + ') — Offre Lancement 14 900 DA à vie (2 postes LAN) prête à commander.';
+  demoBanner.classList.remove('hidden');
+}
+function openVid() {
+  if (!vidModal) return;
+  vidModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (vidEl) { vidEl.currentTime = 0; vidEl.play().catch(() => {}); }
+}
+function closeVid() {
+  if (!vidModal || !vidModal.classList.contains('open')) return;
+  vidModal.classList.remove('open');
+  document.body.style.overflow = '';
+  if (vidEl) { try { vidEl.pause(); } catch(e){} }
+}
+const openVidBtn = document.getElementById('open-video-btn');
+const closeVidBtn = document.getElementById('vid-close');
+const vidOrderCta = document.getElementById('vid-order-cta');
+if (openVidBtn) openVidBtn.addEventListener('click', openVid);
+if (closeVidBtn) closeVidBtn.addEventListener('click', closeVid);
+if (vidModal) vidModal.addEventListener('click', e => { if (e.target === vidModal) closeVid(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
+if (vidOrderCta) vidOrderCta.addEventListener('click', () => { closeVid(); showDemoBanner('Démo vidéo 34 s'); });
+
+const urlParams = new URLSearchParams(location.search);
+if (urlParams.get('from_demo') === '1') {
+  showDemoBanner(urlParams.get('demo_module') || 'Démo interactive');
+}
+if (location.search) {
+  document.querySelectorAll('.optique-demo-link, a[href="/optique/demo/"]').forEach(a => {
+    const base = a.getAttribute('href').split('?')[0];
+    a.setAttribute('href', base + location.search);
+  });
+}
 
 // InitiateCheckout once on first form interaction
 const orderForm = document.getElementById('order-form');

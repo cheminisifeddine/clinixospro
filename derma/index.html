@@ -303,6 +303,46 @@ window.cxSendCapi = function(payload){
   .hero-points svg{flex-shrink:0;color:var(--emerald);margin-top:2px}
   .hero-points strong{color:var(--primary-container);font-weight:600}
 
+  /* Above-the-fold Demo Video Proof Strip */
+  .vid-strip{
+    margin-top:22px;display:flex;align-items:center;gap:14px;width:100%;max-width:560px;
+    padding:10px 14px 10px 10px;border-radius:10px;
+    background:var(--surface-lowest);border:1px solid var(--outline-variant);
+    box-shadow:var(--shadow-lux);cursor:pointer;text-align:left;
+    transition:border-color .2s,transform .15s;
+  }
+  .vid-strip:hover{border-color:var(--secondary);transform:translateY(-1px)}
+  .vid-thumb{
+    position:relative;width:104px;height:62px;border-radius:6px;overflow:hidden;
+    flex-shrink:0;border:1px solid var(--line);background:var(--primary-container);
+  }
+  .vid-thumb img{width:100%;height:100%;object-fit:cover;opacity:.92}
+  .vid-play-dot{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(13,35,31,.38);
+  }
+  .vid-play-dot span{
+    width:32px;height:32px;border-radius:999px;background:var(--secondary-fixed-dim);
+    color:var(--on-secondary-fixed);display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  .vid-modal{
+    display:none;position:fixed;inset:0;z-index:85;background:rgba(0,9,7,.92);
+    align-items:center;justify-content:center;padding:16px;
+  }
+  .vid-modal.open{display:flex}
+  .vid-dialog{
+    width:100%;max-width:390px;max-height:94vh;display:flex;flex-direction:column;gap:10px;
+  }
+  .vid-dialog-top{
+    display:flex;align-items:center;justify-content:space-between;color:#fbf9f4;font-size:13.5px;font-weight:600;
+  }
+  .vid-frame{
+    width:100%;max-height:76vh;border-radius:12px;overflow:hidden;
+    border:1px solid rgba(244,187,139,.35);background:#000;
+  }
+  .vid-frame video{width:100%;max-height:76vh;display:block;object-fit:contain;background:#000}
+
   /* Sculpted Luxury Offer Card */
   .offer-card{
     background:var(--surface-lowest);
@@ -573,6 +613,19 @@ window.cxSendCapi = function(payload){
             <span><strong>Ordonnances A5 FR/AR en 15 s :</strong> base ANPP, Trio de Kligman 1-clic, 78 dermocosmétiques &amp; garde-fou Roaccutane.</span>
           </li>
         </ul>
+
+        <button type="button" id="open-video-btn" class="vid-strip" aria-label="Regarder la démonstration vidéo de 35 secondes">
+          <div class="vid-thumb">
+            <img src="/img/derma/01_vue_derma_dashboard.png" alt="Aperçu ClinixOS Derma &amp; Laser" width="208" height="124" decoding="async"/>
+            <span class="vid-play-dot">
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </span>
+          </div>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600;color:var(--primary-container)">Voir le logiciel en action — Démo vidéo 35 s</div>
+            <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:2px">QR Photo AES-256 · Laser Candela · Forfaits · Ordonnance A5 (avec son)</div>
+          </div>
+        </button>
       </div>
 
       <div class="col-5">
@@ -964,6 +1017,24 @@ window.cxSendCapi = function(payload){
   </div>
 </div>
 
+<!-- VIDEO DEMO MODAL (35s NARRATED WALKTHROUGH) -->
+<div id="vid-modal" class="vid-modal" role="dialog" aria-modal="true" aria-label="Démonstration vidéo ClinixOS Derma &amp; Laser">
+  <div class="vid-dialog">
+    <div class="vid-dialog-top">
+      <span>ClinixOS Derma &amp; Laser — Démo 35 s</span>
+      <button id="vid-close" class="lb-close" type="button" aria-label="Fermer la vidéo">✕</button>
+    </div>
+    <div class="vid-frame">
+      <video id="demo-video-el" controls playsinline preload="none" poster="/img/derma/ads/derma-launch-4x5.jpg">
+        <source src="/derma/ads/derma-demo-short-9x16.mp4" type="video/mp4"/>
+      </video>
+    </div>
+    <a id="vid-order-cta" class="btn btn-champ tabular" href="#commander" style="width:100%;min-height:48px">
+      Commander sans avance — 29&nbsp;900&nbsp;DA →
+    </a>
+  </div>
+</div>
+
 <!-- STICKY MOBILE CTA -->
 <div id="sticky-cta">
   <a class="btn btn-primary tabular" href="#commander">COMMANDER SANS AVANCE — 29&nbsp;900&nbsp;DA</a>
@@ -1058,12 +1129,35 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   document.getElementById('lb-close').addEventListener('click', closeLb);
   document.getElementById('lb-stage').addEventListener('click', function(e){ if (e.target.id === 'lb-stage') closeLb(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeLb(); closeVid(); } });
   document.querySelectorAll('[data-zoom-src]').forEach(function(el){
     el.addEventListener('click', function(){
       openLb(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-title'));
     });
   });
+
+  /* 3b. 35s Narrated Demo Video Modal */
+  var vidModal = document.getElementById('vid-modal');
+  var vidEl = document.getElementById('demo-video-el');
+  function openVid(){
+    if (!vidModal) return;
+    vidModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (vidEl) { vidEl.currentTime = 0; vidEl.play().catch(function(){}); }
+  }
+  function closeVid(){
+    if (!vidModal || !vidModal.classList.contains('open')) return;
+    vidModal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (vidEl) { try { vidEl.pause(); } catch(e){} }
+  }
+  var openVidBtn = document.getElementById('open-video-btn');
+  var closeVidBtn = document.getElementById('vid-close');
+  var vidOrderCta = document.getElementById('vid-order-cta');
+  if (openVidBtn) openVidBtn.addEventListener('click', openVid);
+  if (closeVidBtn) closeVidBtn.addEventListener('click', closeVid);
+  if (vidModal) vidModal.addEventListener('click', function(e){ if (e.target === vidModal) closeVid(); });
+  if (vidOrderCta) vidOrderCta.addEventListener('click', function(){ closeVid(); setDemoOrderContext('Démo vidéo 35s'); });
 
   /* 4. FAQ Accordion */
   document.querySelectorAll('.faq-item').forEach(function(item){
