@@ -38,7 +38,10 @@ async function sha256Hex(str) {
 }
 
 function normDzPhone(raw) {
-  let d = String(raw || '').replace(/\D/g, '');
+  const ascii = String(raw || '')
+    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0));
+  let d = ascii.replace(/\D/g, '');
   if (!d) return '';
   if (d.startsWith('00213')) d = d.slice(2);
   else if (d.startsWith('0') && d.length === 10) d = '213' + d.slice(1);

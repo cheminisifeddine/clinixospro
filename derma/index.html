@@ -263,8 +263,8 @@ window.cxSendCapi = function(payload){
   .btn-wa:hover{background:var(--emerald-soft)}
   .cta-long{display:none}.cta-short{display:inline}
   @media(min-width:640px){.cta-long{display:inline}.cta-short{display:none}}
-  .hide-xs{display:none}
-  @media(min-width:540px){.hide-xs{display:inline-flex}}
+  .hdr .btn.btn-outline{padding:0 11px;font-size:12.5px}
+  @media(min-width:640px){.hdr .btn.btn-outline{padding:0 16px;font-size:13.5px}}
 
   /* Sections & Typography */
   .sec-s{background:var(--surface);border-top:1px solid var(--line-soft);padding:52px 0}
@@ -282,9 +282,9 @@ window.cxSendCapi = function(payload){
   @media(min-width:768px){.h2{font-size:38px;line-height:1.14;letter-spacing:-.03em}}
 
   /* 1. FOCUSED CONVERSION HERO (COLD FB ADS — ABOVE-THE-FOLD OFFER) */
-  .hero{background:var(--surface);padding:32px 0 48px}
-  @media(min-width:1024px){.hero{padding:60px 0 76px}}
-  .split-12{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+  .hero{background:var(--surface);padding:20px 0 38px}
+  @media(min-width:1024px){.hero{padding:56px 0 74px}}
+  .split-12{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
   @media(min-width:1024px){.split-12{grid-template-columns:repeat(12,minmax(0,1fr));gap:44px}}
   @media(min-width:1024px){.col-7{grid-column:span 7}.col-5{grid-column:span 5}}
   .split-12.top-align{align-items:start}
@@ -292,16 +292,34 @@ window.cxSendCapi = function(payload){
 
   .h1{
     font-family:'Manrope','Inter',sans-serif;
-    font-size:32px;line-height:1.12;letter-spacing:-.03em;font-weight:600;
-    color:var(--primary-container);margin:0 0 16px;
+    font-size:28.5px;line-height:1.12;letter-spacing:-.03em;font-weight:600;
+    color:var(--primary-container);margin:0 0 12px;
   }
+  @media(min-width:480px){.h1{font-size:33px;margin:0 0 15px}}
   @media(min-width:768px){.h1{font-size:48px;line-height:1.08}}
-  .hero-sub{font-size:16px;line-height:1.6;color:var(--on-surface-variant);margin:0 0 22px;max-width:600px}
-  @media(min-width:768px){.hero-sub{font-size:17.5px}}
-  .hero-points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
-  .hero-points li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.5;color:var(--on-surface)}
+  .hero-sub{font-size:15px;line-height:1.55;color:var(--on-surface-variant);margin:0 0 16px;max-width:600px}
+  @media(min-width:768px){.hero-sub{font-size:17.5px;line-height:1.6;margin:0 0 22px}}
+  .hero-points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  @media(min-width:768px){.hero-points{gap:12px}}
+  .hero-points li{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.45;color:var(--on-surface)}
+  @media(min-width:768px){.hero-points li{font-size:14.5px;line-height:1.5;gap:10px}}
   .hero-points svg{flex-shrink:0;color:var(--emerald);margin-top:2px}
   .hero-points strong{color:var(--primary-container);font-weight:600}
+
+  .deliv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .deliv-opt{
+    padding:10px 10px;border-radius:8px;border:1px solid var(--outline-variant);
+    background:var(--surface-lowest);color:var(--on-surface-variant);
+    font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:all .15s;
+  }
+  .deliv-opt.active{border-color:var(--primary-container);background:var(--emerald-soft);color:var(--primary-container)}
+  .proof-strip{
+    display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:22px;
+    padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--outline-variant);
+  }
+  @media(min-width:768px){.proof-strip{grid-template-columns:1fr 1fr;gap:16px}}
+  .proof-quote{background:var(--surface-lowest);border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:13.5px;line-height:1.5;color:var(--on-surface-variant)}
+  .proof-quote strong{color:var(--primary-container)}
 
   /* Above-the-fold Demo Video Proof Strip */
   .vid-strip{
@@ -576,7 +594,7 @@ window.cxSendCapi = function(payload){
     </nav>
 
     <div class="hdr-acts">
-      <a id="demo-hdr-link" class="btn btn-outline hide-xs" href="https://demo-derma.clinixospro.com/" target="_blank" rel="noopener">Démo</a>
+      <a id="demo-hdr-link" class="btn btn-outline" href="https://demo-derma.clinixospro.com/" target="_blank" rel="noopener">Démo</a>
       <a class="btn btn-primary tabular" href="#commander">
         <span class="cta-short">Commander</span>
         <span class="cta-long">Commander — 29&nbsp;900&nbsp;DA</span>
@@ -820,9 +838,20 @@ window.cxSendCapi = function(payload){
 
     <div class="cod-steps">
       <div class="cod-step"><strong>1. Confirmation WhatsApp</strong>Validation rapide avec notre conseiller avant expédition.</div>
-      <div class="cod-step"><strong>2. Livraison 48h Express</strong>Envoi au cabinet ou à domicile (58 wilayas, sam–jeu).</div>
+      <div class="cod-step"><strong>2. Livraison 48h ou Stop-Desk</strong>Au cabinet, domicile ou bureau Yalidine / Maystro (58 wilayas).</div>
       <div class="cod-step"><strong>3. Paiement à réception</strong>Vous ouvrez et vérifiez le coffret avant de payer 29&nbsp;900&nbsp;DA.</div>
       <div class="cod-step"><strong>4. Installation offerte</strong>Configuration en-tête FR/AR &amp; 3 PC par AnyDesk + 15j BaridiMob.</div>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-quote">
+        <div style="font-size:12px;font-weight:600;color:var(--emerald);margin-bottom:4px">★★★★★ Retour praticien vérifié (Écosystème ClinixOS Algérie)</div>
+        « Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. Le logiciel est impeccable. » — <strong>Dr. Blaha Abderrahmane (Chirurgien)</strong>
+      </div>
+      <div class="proof-quote">
+        <div style="font-size:12px;font-weight:600;color:var(--emerald);margin-bottom:4px">★★★★★ Migration &amp; fiabilité quotidienne</div>
+        « Très facile à prendre en main, très intuitif… L'équipe est professionnelle, ils ont même récupéré ma base de données de mon ancien logiciel. » — <strong>Ayoub Khelil, Praticien ClinixOS</strong>
+      </div>
     </div>
 
     <div class="split-12 top-align">
@@ -886,7 +915,13 @@ window.cxSendCapi = function(payload){
           </div>
 
           <div>
-            <label class="lbl" for="address">Adresse de livraison (cabinet ou domicile) <span class="req">*</span></label>
+            <span class="lbl">Mode de réception (58 wilayas) <span class="req">*</span></span>
+            <input type="hidden" id="delivery_mode" name="delivery_mode" value="Au cabinet / domicile"/>
+            <div class="deliv-row" role="radiogroup" aria-label="Mode de livraison">
+              <button type="button" class="deliv-opt active" data-deliv="Au cabinet / domicile">🚚 Au cabinet / domicile</button>
+              <button type="button" class="deliv-opt" data-deliv="Stop-Desk (Bureau Yalidine / Maystro)">🏢 Bureau Stop-Desk</button>
+            </div>
+            <label id="address-lbl" class="lbl" for="address">Adresse de livraison (cabinet ou domicile) <span class="req">*</span></label>
             <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="Ex : 14 Rue Didouche Mourad, Cabinet Derma ou repère proche" class="inp"/>
           </div>
 
@@ -920,8 +955,8 @@ window.cxSendCapi = function(payload){
 
           <div class="sum-lines">
             <div class="sum-row"><span>Licence ClinixOS Derma &amp; Laser (3 PC)</span><span class="v-dark tabular">29&nbsp;900&nbsp;DA</span></div>
-            <div class="sum-row"><span>Livraison 48h (58 wilayas)</span><span class="v-em">Offerte</span></div>
-            <div class="sum-row"><span>Installation AnyDesk</span><span class="v-em">Offerte</span></div>
+            <div class="sum-row"><span>Livraison 48h / Stop-Desk (58 wilayas)</span><span class="v-em">Offerte</span></div>
+            <div class="sum-row"><span>Installation AnyDesk &amp; Facture sur demande</span><span class="v-em">Offerte</span></div>
           </div>
 
           <div class="sum-total">
@@ -1193,9 +1228,14 @@ document.addEventListener('DOMContentLoaded', function(){
   window.addEventListener('scroll', updateSticky, {passive:true});
   window.addEventListener('load', updateSticky);
 
-  /* 6. Live Algerian 05/06/07 Phone Validation + Dynamic WhatsApp */
+  /* 6. Live Algerian 05/06/07 Phone Validation (with Arabic-Indic digit support) + Stop-Desk + Dynamic WhatsApp */
+  function toAsciiDigits(s){
+    return String(s || '')
+      .replace(/[٠-٩]/g, function(c){ return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function(c){ return String(c.charCodeAt(0) - 0x06f0); });
+  }
   function normDzPhone(raw){
-    var d = String(raw || '').replace(/\D/g, '');
+    var d = toAsciiDigits(raw).replace(/\D/g, '');
     if (d.indexOf('00213') === 0) d = d.slice(2);
     else if (d.indexOf('0') === 0 && d.length === 10) d = '213' + d.slice(1);
     else if (/^[5-7]\d{8}$/.test(d)) d = '213' + d;
@@ -1206,7 +1246,25 @@ document.addEventListener('DOMContentLoaded', function(){
   var phoneHint = document.getElementById('phone-hint');
   var nameInp = document.getElementById('name');
   var addrInp = document.getElementById('address');
+  var addrLbl = document.getElementById('address-lbl');
+  var delivInp = document.getElementById('delivery_mode');
   var waBtn = document.getElementById('wa-checkout-btn');
+
+  document.querySelectorAll('.deliv-opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-deliv');
+      if (delivInp) delivInp.value = mode;
+      document.querySelectorAll('.deliv-opt').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      if (mode.indexOf('Stop-Desk') !== -1) {
+        if (addrLbl) addrLbl.innerHTML = 'Bureau Stop-Desk Yalidine / Maystro souhaité <span class="req">*</span>';
+        if (addrInp) addrInp.placeholder = 'Ex : Bureau Yalidine Hydra, Oran Centre, Sétif...';
+      } else {
+        if (addrLbl) addrLbl.innerHTML = 'Adresse de livraison (cabinet ou domicile) <span class="req">*</span>';
+        if (addrInp) addrInp.placeholder = 'Ex : 14 Rue Didouche Mourad, Cabinet Derma ou repère proche';
+      }
+      refreshWaFallback();
+    });
+  });
 
   function refreshWaFallback(){
     if (!waBtn) return;
@@ -1224,6 +1282,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
   if (phoneInp && phoneHint) {
     phoneInp.addEventListener('input', function(){
+      var conv = toAsciiDigits(phoneInp.value);
+      if (conv !== phoneInp.value) phoneInp.value = conv;
       var ok = !!normDzPhone(phoneInp.value);
       phoneInp.classList.toggle('valid', ok);
       if (ok) {
@@ -1290,9 +1350,10 @@ document.addEventListener('DOMContentLoaded', function(){
       return;
     }
 
+    var delivMode = (delivInp && delivInp.value) ? delivInp.value : 'Au cabinet / domicile';
     var demoCtx = demoCtxInp && demoCtxInp.value ? (' [Démo: ' + demoCtxInp.value + ']') : '';
-    var dermaNote = '[DERMA & LASER v3.6.0 — Offre Lancement 29 900 DA · 3 PC LAN]' + demoCtx;
-    var sheetAddress = address + ' | ' + dermaNote;
+    var dermaNote = '[DERMA & LASER v3.6.0 — Offre Lancement 29 900 DA · 3 PC LAN · ' + delivMode + ']' + demoCtx;
+    var sheetAddress = '[' + delivMode + '] ' + address + ' | ' + dermaNote;
     var sheetSpecialty = 'Derma — Dermatologie & Laser Médical';
 
     submitting = true;
@@ -1321,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', function(){
     sheetParams.set('payment', 'COD');
     sheetParams.set('carrier', 'Livraison rapide 58 wilayas (48h Express, du samedi au jeudi)');
     sheetParams.set('name', name);
-    sheetParams.set('phone', phone);
+    sheetParams.set('phone', toAsciiDigits(phone));
     sheetParams.set('phone2', '');
     sheetParams.set('wilaya', wilaya);
     sheetParams.set('city', city);

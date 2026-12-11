@@ -722,26 +722,118 @@ tbody tr:hover { background: var(--surface-2); }
 .view { display: none; }
 .view.active { display: block; }
 
+.mob-shell, .mob-backdrop { display: none; }
+
 @media (max-width: 1240px) {
   .kpi-6 { grid-template-columns: repeat(3, 1fr); }
   .qa-grid { grid-template-columns: repeat(3, 1fr); }
   .grid-rx, .grid-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-  .app { flex-direction: column; }
-  .main { margin-left: 0; padding: 16px; }
-  .kpi-6 { grid-template-columns: repeat(2, 1fr); }
-  .qa-grid { grid-template-columns: repeat(2, 1fr); }
-  .pipe-5 { grid-template-columns: repeat(2, 1fr); }
+  .mob-shell { display: block; position: sticky; top: 0; z-index: 45; }
+  .mob-top-cta {
+    background: #0F172A; color: #FFFFFF; padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 600;
+  }
+  .mob-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; display: inline-block; margin-right: 6px; }
+  .mob-top-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .mob-btn-ghost {
+    padding: 6px 10px; border-radius: 7px; border: 1px solid #334155;
+    color: #E2E8F0; text-decoration: none; font-size: 12px; font-weight: 600;
+  }
+  .mob-btn-order {
+    padding: 6px 12px; border-radius: 7px; background: #2563EB;
+    color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 700;
+  }
+  .mob-nav-bar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .mob-menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; background: none; border: none;
+    color: var(--text); font-size: 14.5px; font-weight: 700; cursor: pointer; padding: 4px 2px;
+  }
+  .mob-brand-right { display: inline-flex; align-items: center; gap: 7px; }
+  .mob-brand-right img { height: 22px; width: auto; }
+  .mob-brand-pill {
+    padding: 2px 7px; border-radius: 5px; background: var(--blue-soft);
+    border: 1px solid var(--blue-ring); color: var(--blue);
+    font-size: 10px; font-weight: 800; letter-spacing: .06em;
+  }
+  .mob-tour {
+    background: #EFF6FF; border-bottom: 1px solid #BFDBFE;
+    padding: 8px 12px; display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mob-tour.hidden { display: none; }
+  .mob-tour-lbl { font-size: 11.5px; font-weight: 700; color: #1E40AF; white-space: nowrap; margin-right: 2px; }
+  .mob-tour-chip {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid #BFDBFE;
+    background: #FFFFFF; color: #0F172A; font-size: 12px; font-weight: 600;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .mob-tour-chip.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+  .mob-tour-close {
+    margin-left: auto; background: none; border: none; color: #64748B;
+    font-size: 15px; padding: 2px 6px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 272px; height: 100vh;
+    border-right: 1px solid var(--border); overflow-y: auto;
+    transform: translateX(-105%); transition: transform .22s ease; z-index: 60;
+  }
+  .sidebar.mob-open { transform: translateX(0); }
+  .mob-backdrop.mob-open {
+    display: block; position: fixed; inset: 0; background: rgba(15,23,42,.52); z-index: 55;
+  }
+  .app { flex-direction: column; min-height: auto; }
+  .main { margin-left: 0; padding: 14px 12px 32px; width: 100%; max-width: 100vw; overflow-x: hidden; }
+  .page-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .head-actions #demo-back-link, .head-actions #demo-order-link { display: none; }
+  .kpi-6 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .qa-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pipe-5 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .form-grid, .rx-row { overflow-x: auto; }
+  input, select, textarea { font-size: 16px !important; }
 }
 </style>
 </head>
 <body>
+<!-- MOBILE CONVERSION & GUIDED DEMO SHELL (Thumb-Friendly DZ 4G Mobile) -->
+<div class="mob-shell">
+  <div class="mob-top-cta">
+    <span><span class="mob-live-dot"></span>Démo Live · <span style="color:#6EE7B7">14 900 DA à vie</span></span>
+    <div class="mob-top-btns">
+      <a id="mob-back-link" href="/optique/" class="mob-btn-ghost">← Site</a>
+      <a id="mob-order-link" href="/optique/?from_demo=1#commander" class="mob-btn-order">Commander →</a>
+    </div>
+  </div>
+  <div class="mob-nav-bar">
+    <button type="button" class="mob-menu-btn" onclick="toggleMobMenu()" aria-label="Ouvrir le menu des modules">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span id="mob-view-title">Tableau de bord</span>
+    </button>
+    <div class="mob-brand-right">
+      <img src="/optique/logo-trimmed.png" alt="ClinixOS"/>
+      <span class="mob-brand-pill">OPTIQUE</span>
+    </div>
+  </div>
+  <div class="mob-tour" id="mob-tour-bar">
+    <span class="mob-tour-lbl">✨ 3 clics :</span>
+    <button type="button" class="mob-tour-chip" data-tour="ordonnance" onclick="switchView('ordonnance')">1. Ordonnance OD/OG</button>
+    <button type="button" class="mob-tour-chip" data-tour="atelier" onclick="switchView('atelier')">2. Atelier &amp; Verrier</button>
+    <button type="button" class="mob-tour-chip" data-tour="caisse" onclick="switchView('caisse')">3. Reçu &amp; Caisse</button>
+    <button type="button" class="mob-tour-close" onclick="document.getElementById('mob-tour-bar').classList.add('hidden')" aria-label="Masquer">✕</button>
+  </div>
+</div>
+<div class="mob-backdrop" id="mob-backdrop" onclick="closeMobMenu()"></div>
+
 <div class="app">
 
   <!-- CLINIXOS SIDEBAR FOUNDATION -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="app-sidebar">
     <div class="sb-brand">
       <div class="sb-logo-row">
         <img src="/optique/logo-trimmed.png" alt="ClinixOS">
@@ -1356,6 +1448,31 @@ function toast(msg) {
   toast._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
+const VIEW_LABELS = {
+  dashboard: 'Tableau de bord',
+  clients: 'Clients & dossiers',
+  ordonnance: 'Ordonnances OD/OG',
+  atelier: 'Atelier & verrier',
+  stock: 'Stock & montures',
+  devis: 'Devis & factures CNAS',
+  caisse: 'Caisse & acomptes',
+  stats: 'Statistiques'
+};
+function toggleMobMenu() {
+  const sb = document.getElementById('app-sidebar');
+  const bd = document.getElementById('mob-backdrop');
+  if (sb && bd) {
+    sb.classList.toggle('mob-open');
+    bd.classList.toggle('mob-open');
+  }
+}
+function closeMobMenu() {
+  const sb = document.getElementById('app-sidebar');
+  const bd = document.getElementById('mob-backdrop');
+  if (sb) sb.classList.remove('mob-open');
+  if (bd) bd.classList.remove('mob-open');
+}
+
 function switchView(view, subFilter) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
@@ -1363,6 +1480,15 @@ function switchView(view, subFilter) {
   document.querySelectorAll('.nav-btn[data-view]').forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
   });
+  document.querySelectorAll('.mob-tour-chip[data-tour]').forEach(c => {
+    c.classList.toggle('active', c.dataset.tour === view);
+  });
+  const mobTitle = document.getElementById('mob-view-title');
+  if (mobTitle && VIEW_LABELS[view]) mobTitle.textContent = VIEW_LABELS[view];
+  closeMobMenu();
+  if (window.innerWidth <= 860) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   if (view === 'atelier' && subFilter) atelierFilter = subFilter;
   if (view === 'stock' && subFilter) stockFilter = subFilter;
   renderAll();
@@ -1698,9 +1824,16 @@ if (initTab && document.getElementById('view-' + initTab)) switchView(initTab);
   }
   function syncOrderLinks(mod) {
     const href = buildOrderUrl(mod || initTab || 'Tableau de bord');
-    ['demo-order-link', 'sidebar-order-link'].forEach(id => {
+    ['demo-order-link', 'sidebar-order-link', 'mob-order-link'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.href = href;
+    });
+    const backQs = new URLSearchParams();
+    keep.forEach(k => { if (params.get(k)) backQs.set(k, params.get(k)); });
+    const backHref = '/optique/' + (backQs.toString() ? ('?' + backQs.toString()) : '');
+    ['demo-back-link', 'mob-back-link'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = backHref;
     });
   }
   syncOrderLinks(initTab || 'Tableau de bord');
