@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Démo Interactive — ClinixOS Gynéco (5 Cas Cliniques Algériens en Direct)</title>
   <meta name="description" content="Testez ClinixOS Gynéco en 15 secondes sans installation : suivi de grossesse SA/DPA, alertes Rh-, biométrie Écho Hadlock EPF, ordonnances A5 bilingues et vue Secrétaire.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23BE185D'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="../favicon.png">
   <style>
     :root {
       --bg-white: #FFFFFF;
@@ -1007,10 +1007,12 @@
   <!-- Top Clinical Header -->
   <header class="demo-header">
     <div class="demo-header-inner">
-      <div class="demo-brand">
-        <a href="../" class="brand-icon" title="Retour à la présentation ClinixOS Gynéco">+</a>
-        <span class="brand-title" data-brand="productName">ClinixOS Gynéco</span>
-        <span class="live-badge">● Démo Interactive Hors-Ligne</span>
+      <div class="demo-brand" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%;">
+        <a href="../" style="display:inline-flex;align-items:center;gap:6px;min-width:0;" title="Retour à la présentation ClinixOS Gynéco">
+          <img src="../logo-clinixos.png" alt="ClinixOS" style="height:22px;width:auto;display:block;">
+          <span class="brand-title" style="padding:2px 7px;border-radius:999px;background:#FDF2F8;border:1px solid #FBCFE8;color:#BE185D;font-size:10.5px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;" data-brand="productName">ClinixOS Gynéco</span>
+        </a>
+        <span class="live-badge">● Démo Interactive</span>
       </div>
 
       <div class="header-controls">
@@ -2724,6 +2726,19 @@
         .addEventListener('click', function () {
           window.print();
         });
+
+      // Support ?tab= deep links from /gyneco/ real screenshot gallery
+      try {
+        var qTab = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
+        if (qTab === 'echo') state.activeTab = 'echo';
+        else if (qTab === 'ordonnance') state.activeTab = 'ordonnance';
+        else if (qTab === 'femme' || qTab === 'caisse') {
+          state.activeTab = 'caisse';
+          if (qTab === 'femme') state.selectedPatientId = 'khelifi';
+        } else if (qTab === 'obstetrique' || qTab === 'grossesse') {
+          state.activeTab = 'grossesse';
+        }
+      } catch (_e) {}
 
       // Boot initial state
       renderAll();

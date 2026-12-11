@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html class="scroll-smooth" lang="fr-DZ">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ClinixOS Gynéco — Logiciel Gynécologie-Obstétrique &amp; Échographie Algérie | 24 900 DA à vie</title>
-  <meta name="description" content="Logiciel médical 100 % hors-ligne conçu pour les cabinets de Gynécologie-Obstétrique en Algérie. Suivi de grossesse SA/DPA, comptes-rendus d'échographie T1/T2/T3 &amp; Pelvien en 30 secondes (EPF Hadlock), ordonnances A5 bilingues — Licence à vie 2 PC sans abonnement.">
+  <meta name="description" content="Logiciel médical Windows 100 % hors-ligne pour cabinets de Gynécologie-Obstétrique en Algérie. Suivi grossesse SA/DPA &amp; alerte Rh-, comptes-rendus écho T1/T2/T3 &amp; Pelvien (Hadlock EPF) en 30 sec, ordonnances A5 bilingues FR/AR. 24 900 DA licence à vie 2 PC.">
+  <meta name="author" content="ClinixOS">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#BE185D">
+  <meta name="theme-color" content="#1D4ED8">
   <meta property="og:site_name" content="ClinixOS Gynéco">
-  <meta property="og:title" content="ClinixOS Gynéco — Suivi de Grossesse, Écho 30s &amp; Ordonnances A5 (24 900 DA à vie)">
-  <meta property="og:description" content="Calcul automatique SA/DPA, alertes Rh-, modèles écho T1/T2/T3 &amp; Pelvien avec Hadlock EPF, et synchronisation Médecin ↔ Secrétaire 100 % hors-ligne. Livraison Clé USB 48h (58 wilayas).">
+  <meta property="og:title" content="ClinixOS Gynéco — Logiciel Gynécologie-Obstétrique Algérie (24 900 DA à vie)">
+  <meta property="og:description" content="Suivi de grossesse SA/DPA, alertes Rh-, comptes-rendus d'échographie T1/T2/T3 Hadlock en 30 sec, ordonnances A5 FR/AR et liaison 2 PC Médecin ↔ Secrétaire 100 % hors-ligne (Loi 18-07).">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_DZ">
   <meta property="og:url" content="https://clinixospro.com/gyneco/">
-  <meta property="og:image" content="https://clinixospro.com/gyneco/ads/gyneco-og.png">
+  <meta property="og:image" content="https://clinixospro.com/gyneco/screens/gyneco-obstetrique.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ClinixOS Gynéco — Logiciel Gynécologie-Obstétrique Algérie (24 900 DA à vie)">
   <meta name="twitter:description" content="100 % hors-ligne (Loi 18-07) · Suivi grossesse SA/DPA, Écho T1/T2/T3 Hadlock en 30s, Ordonnances A5 FR/AR · Licence à vie 2 PC.">
-  <meta name="twitter:image" content="https://clinixospro.com/gyneco/ads/gyneco-og.png">
+  <meta name="twitter:image" content="https://clinixospro.com/gyneco/screens/gyneco-obstetrique.jpg">
   <link rel="canonical" href="https://clinixospro.com/gyneco/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23BE185D'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Gynéco","url":"https://clinixospro.com/gyneco/","image":"https://clinixospro.com/gyneco/ads/gyneco-og.png","description":"Logiciel Windows 100 % hors-ligne pour cabinets de Gynécologie-Obstétrique en Algérie : suivi de grossesse SA/DPA, alertes Rh-, comptes-rendus d'échographie T1/T2/T3 et pelvienne avec EPF Hadlock, ordonnances A5 bilingues et synchronisation 2 PC Médecin-Secrétaire.","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11","offers":{"@type":"Offer","price":"24900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/gyneco/#commander","priceValidUntil":"2027-12-31"}}</script>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Gynéco","url":"https://clinixospro.com/gyneco/","image":"https://clinixospro.com/gyneco/screens/gyneco-obstetrique.jpg","description":"Logiciel Windows 100 % hors-ligne pour cabinets de Gynécologie-Obstétrique en Algérie : suivi de grossesse SA/DPA, alertes Rh-, comptes-rendus d'échographie T1/T2/T3 et pelvienne avec EPF Hadlock, ordonnances A5 bilingues et synchronisation 2 PC Médecin-Secrétaire.","inLanguage":"fr-DZ","applicationCategory":"MedicalApplication","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11","softwareVersion":"3.6.0","offers":{"@type":"Offer","price":"24900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/gyneco/#commander","priceValidUntil":"2027-12-31"}}</script>
   <script>
   /* Meta Pixel + High-EMQ Server CAPI (HTTPS production only — zero external requests on local offline tests) */
   (function(){
@@ -79,7 +80,12 @@
           content_ids: ['clinixos-gyneco-2pc'],
           content_type: 'product'
         }, payload || {});
-        fetch('/api/capi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function(){});
+        var raw = JSON.stringify(body);
+        if (navigator.sendBeacon) {
+          var blob = new Blob([raw], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/capi', blob)) return;
+        }
+        fetch('/api/capi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw, keepalive: true }).catch(function(){});
       } catch(e){}
     };
     if (isLiveHttps) {
@@ -93,1960 +99,1277 @@
       f.addEventListener('load',inject);f.setTimeout(inject,900)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', window.CX_GYNECO_PIXEL_ID);
       fbq('track', 'PageView');
+      var vcSent = false;
       var vcEid = window.cxMakeEid('vc_gyneco');
-      fbq('track', 'ViewContent', { value: 24900, currency: 'DZD', content_name: 'ClinixOS Gynéco (Pack Cabinet 2 PC)', content_ids: ['clinixos-gyneco-2pc'], content_type: 'product' }, { eventID: vcEid });
-      window.cxSendCapi({ event_name: 'ViewContent', event_id: vcEid, value: 24900 });
+      var fireVC = function(){
+        if (vcSent) return; vcSent = true;
+        try { fbq('track', 'ViewContent', { value: 24900, currency: 'DZD', content_name: 'ClinixOS Gynéco (Pack Cabinet 2 PC)', content_ids: ['clinixos-gyneco-2pc'], content_type: 'product', content_category: 'Gynecology & Obstetrics Clinic Software', num_items: 1 }, { eventID: vcEid }); } catch(e){}
+        window.cxSendCapi({ event_name: 'ViewContent', event_id: vcEid, value: 24900 });
+      };
+      if (window.cxCookie('_fbp')) { fireVC(); } else {
+        var tries = 0; var poll = setInterval(function(){ tries++; if (window.cxCookie('_fbp') || tries >= 5) { clearInterval(poll); fireVC(); } }, 90);
+      }
     }
   })();
   </script>
   <style>
+    /* =========================================================================
+       CLINIXOS OFFICIAL LANDING DESIGN SYSTEM — ÉDITION GYNÉCO-OBSTÉTRIQUE
+       Identique à la famille ClinixOS Pro / Optique / Derma :
+       Fond Blanc & Slate (#FFFFFF / #F8FAFC), Bleu ClinixOS (#1D4ED8),
+       Accent Clinique Gynéco (#BE185D), Fenêtre Windows 11 (.win11),
+       Galerie interactive 6 captures réelles + Lightbox + Vidéo démo.
+       ========================================================================= */
     :root {
-      --bg-white: #FFFFFF;
-      --bg-slate: #F8FAFC;
-      --bg-subtle: #F1F5F9;
-      --text-main: #0F172A;
-      --text-body: #334155;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --rose: #BE185D;
-      --rose-dark: #9D174D;
-      --rose-soft: #FDF2F8;
-      --rose-border: #FBCFE8;
-      --alert-red: #DC2626;
-      --alert-bg: #FEF2F2;
-      --alert-border: #FECACA;
-      --ok-green: #15803D;
-      --ok-bg: #F0FDF4;
-      --ok-border: #BBF7D0;
-      --wa-green: #15803D;
-      --wa-hover: #166534;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.07);
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+      --blue-50: #EFF6FF;
+      --blue-100: #DBEAFE;
+      --blue-200: #BFDBFE;
+      --blue-600: #2563EB;
+      --blue-700: #1D4ED8;
+      --blue-800: #1E40AF;
+      --rose-50: #FDF2F8;
+      --rose-200: #FBCFE8;
+      --rose-700: #BE185D;
+      --rose-800: #9D174D;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --emerald-700: #047857;
+      --red-50: #FEF2F2;
+      --red-200: #FECACA;
+      --red-700: #B91C1C;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      overflow-x: clip;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
     body {
       margin: 0;
-      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-white);
+      background: var(--white);
+      color: var(--slate-900);
       line-height: 1.55;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button, input, select { font-family: inherit; }
+    section { scroll-margin-top: 76px; }
+    .num, .tabular { font-variant-numeric: tabular-nums; }
+    .lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+    [hidden] { display: none !important; }
 
-    .tabular,
-    .num {
-      font-variant-numeric: tabular-nums;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img, svg {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 28px;
-      }
-    }
-
-    /* ── Sticky Top Bar ── */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    /* ── STICKY CLINIXOS HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      padding: 10px 0;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--rose);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-badge-sub {
-      display: none;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--rose);
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    @media (min-width: 900px) {
-      .brand-badge-sub {
-        display: inline-block;
-      }
-    }
-
-    .topbar-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-phone {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-body);
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg-slate);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .nav-phone:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-subtle);
-    }
-
-    .nav-demo {
-      display: inline-flex;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--rose);
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--rose-border);
-      background: var(--rose-soft);
-    }
-
-    .nav-demo:hover {
-      background: #FCE7F3;
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: var(--rose);
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--rose);
-      transition: background 0.15s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--rose-dark);
-    }
-
-    @media (max-width: 480px) {
-      .topbar-inner {
-        padding: 8px 0;
-        gap: 6px;
-      }
-      .brand-logo {
-        font-size: 14.5px;
-        gap: 7px;
-      }
-      .brand-mark {
-        width: 26px;
-        height: 26px;
-      }
-      .topbar-nav {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .nav-phone, .nav-demo, .nav-cta {
-        font-size: 12px;
-        padding: 6px 8px;
-      }
-    }
-
-    /* ── Buttons ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-      line-height: 1.3;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--rose);
-      color: #FFFFFF;
-      border-color: var(--rose);
-      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.2);
-    }
-
-    .btn-primary:hover {
-      background: var(--rose-dark);
-      border-color: var(--rose-dark);
-    }
-
-    .btn-secondary {
-      background: var(--bg-white);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-slate);
-      border-color: #94A3B8;
-    }
-
-    .btn-whatsapp {
-      background: var(--ok-bg);
-      color: var(--wa-green);
-      border-color: var(--ok-border);
-    }
-
-    .btn-whatsapp:hover {
-      background: #DCFCE7;
-    }
-
-    /* ── Section Commons ── */
-    .lp-section {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    @media (min-width: 900px) {
-      .lp-section {
-        padding: 72px 0;
-      }
-    }
-
-    .lp-section.bg-slate {
-      background: var(--bg-slate);
-    }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--rose);
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .section-header {
-      max-width: 760px;
-      margin-bottom: 32px;
-    }
-
-    .section-title {
-      font-size: 25px;
-      line-height: 1.24;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px 0;
-      color: var(--text-main);
-    }
-
-    @media (min-width: 768px) {
-      .section-title {
-        font-size: 32px;
-      }
-    }
-
-    .section-desc {
-      margin: 0;
-      font-size: 16px;
-      color: var(--text-body);
-    }
-
-    /* ── Section 1: Hero ── */
-    .hero-section {
-      padding: 36px 0 52px;
-      background: var(--bg-white);
-      border-bottom: 1px solid var(--border);
-    }
-
-    @media (min-width: 960px) {
-      .hero-section {
-        padding: 56px 0 72px;
-      }
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    @media (min-width: 980px) {
-      .hero-grid {
-        grid-template-columns: 1.12fr 0.88fr;
-        gap: 40px;
-      }
-    }
-
-    .hero-title {
-      font-size: 28px;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin: 0 0 16px 0;
-      color: var(--text-main);
-    }
-
-    @media (min-width: 768px) {
-      .hero-title {
-        font-size: 38px;
-      }
-    }
-
-    @media (min-width: 1120px) {
-      .hero-title {
-        font-size: 42px;
-      }
-    }
-
-    .hero-subtitle {
-      font-size: 16.5px;
-      line-height: 1.55;
-      color: var(--text-body);
-      margin: 0 0 24px 0;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-ctas {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-    }
-
-    .trust-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-slate);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .trust-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--rose);
-      flex-shrink: 0;
-    }
-
-    /* Hero UI Preview Card */
-    .ui-window {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-      min-width: 0;
-    }
-
-    .ui-window-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--bg-slate);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .window-dots {
-      display: inline-flex;
-      gap: 5px;
-    }
-
-    .window-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #CBD5E1;
-    }
-
-    .lan-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ok-green);
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .ui-window-body {
-      padding: 16px;
-    }
-
-    .snapshot-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .snapshot-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 0;
-    }
-
-    .snapshot-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin: 2px 0 0 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .rh-alert-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--alert-red);
-      background: var(--alert-bg);
-      border: 1px solid var(--alert-border);
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .snapshot-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .metric-box {
-      background: var(--bg-slate);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      min-width: 0;
-    }
-
-    .metric-box.highlight {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-    }
-
-    .metric-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .metric-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .metric-box.highlight .metric-val {
-      color: var(--rose);
-    }
-
-    .biometry-strip {
-      background: var(--bg-slate);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--text-body);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 12px;
-    }
-
-    .biometry-strip strong {
-      color: var(--text-main);
-    }
-
-    .snapshot-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-    }
-
-    .snapshot-link {
-      font-weight: 700;
-      color: var(--rose);
-    }
-
-    .snapshot-link:hover {
-      text-decoration: underline;
-    }
-
-    /* ── Section 2: 3 Interactive Proof Tabs ── */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 840px) {
-      .tabs-bar {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .tab-btn {
-      appearance: none;
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-body);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--border-strong);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      background: var(--bg-white);
-      border-color: var(--rose);
-      box-shadow: 0 0 0 1px var(--rose);
-      color: var(--text-main);
-    }
-
-    .tab-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tab-btn[aria-selected="true"] .tab-num {
-      background: var(--rose);
-      color: #FFFFFF;
-    }
-
-    .tab-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-panel[hidden] {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .tab-panel {
-        padding: 26px;
-      }
-    }
-
-    .mockup-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 880px) {
-      .mockup-grid-2 {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 22px;
-      }
-    }
-
-    .mockup-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      background: var(--bg-slate);
-      min-width: 0;
-    }
-
-    .mockup-card-white {
-      background: var(--bg-white);
-    }
-
-    .mockup-card-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 0 0 10px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .pill-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-white);
-      color: var(--text-body);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill-tag.rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: var(--rose);
-    }
-
-    .pill-tag.red {
-      background: var(--alert-bg);
-      border-color: var(--alert-border);
-      color: var(--alert-red);
-    }
-
-    .pill-tag.green {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-green);
-    }
-
-    .prenatal-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .prenatal-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (min-width: 600px) {
-      .prenatal-row {
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-      }
-    }
-
-    .prenatal-row.alert {
-      background: var(--alert-bg);
-      border-color: var(--alert-border);
-    }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-    }
-
-    .echo-cliche-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .a4-mini-preview {
-      background: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      font-size: 12.5px;
-    }
-
-    .bilingual-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 2px solid var(--text-main);
-    }
-
-    .lan-sync-bridge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      margin: 10px 0;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      border-radius: var(--radius-sm);
-      color: var(--ok-green);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    /* ── Section 3: Why Switch 3 Crisp Cards ── */
-    .cards-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 860px) {
-      .cards-3 {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-    }
-
-    .reason-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .reason-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      color: var(--rose);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .reason-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin: 0;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .reason-text {
-      font-size: 14.5px;
-      color: var(--text-body);
-      margin: 0;
-    }
-
-    /* ── Section 4: Offer & Transparent Pricing Box ── */
-    .pricing-box {
-      max-width: 840px;
-      margin: 0 auto;
-      background: var(--bg-white);
-      border: 2px solid var(--rose);
-      border-radius: var(--radius-lg);
-      padding: 24px 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    @media (min-width: 768px) {
-      .pricing-box {
-        padding: 36px 38px;
-      }
-    }
-
-    .pricing-top {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 700px) {
-      .pricing-top {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .pack-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin: 4px 0;
-      color: var(--text-main);
-    }
-
-    .pack-seats {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-body);
-      margin: 0;
-    }
-
-    .price-block {
-      text-align: left;
-    }
-
-    @media (min-width: 700px) {
-      .price-block {
-        text-align: right;
-      }
-    }
-
-    .price-amount {
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--rose);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .price-caption {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .offer-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 24px 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .offer-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px 22px;
-      }
-    }
-
-    .offer-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-      color: var(--text-main);
-    }
-
-    .check-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      color: var(--rose);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .pricing-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .pricing-actions {
-        flex-direction: row;
-        align-items: center;
-      }
-      .pricing-actions .btn-primary {
-        flex: 1;
-      }
-    }
-
-    /* ── Section 5: FAQ Accordion ── */
-    .faq-list {
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-white);
-      overflow: hidden;
-    }
-
-    .faq-question {
-      width: 100%;
-      background: none;
-      border: 0;
-      padding: 16px 18px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .faq-question:hover {
-      background: var(--bg-slate);
-    }
-
-    .faq-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-slate);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-weight: 700;
-      color: var(--rose);
-      transition: transform 0.15s ease;
-    }
-
-    .faq-question[aria-expanded="true"] .faq-icon {
-      transform: rotate(45deg);
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-    }
-
-    .faq-answer {
-      padding: 0 18px 16px 18px;
-      font-size: 14.5px;
-      color: var(--text-body);
-      border-top: 1px solid var(--bg-subtle);
-    }
-
-    .faq-answer[hidden] {
-      display: none;
-    }
-
-    /* ── Section 6: COD Checkout Form (#commander) ── */
-    .checkout-wrapper {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (min-width: 920px) {
-      .checkout-wrapper {
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 36px;
-      }
-    }
-
-    .checkout-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    @media (min-width: 768px) {
-      .checkout-card {
-        padding: 28px 30px;
-      }
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 13px;
-      font-family: inherit;
-      font-size: 16px;
-      line-height: 1.35;
-      color: var(--text-main);
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.14);
-    }
-
-    .form-error {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--alert-bg);
-      border: 1px solid var(--alert-border);
-      color: var(--alert-red);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .form-error[hidden] {
-      display: none;
-    }
-
-    .submit-btn {
-      width: 100%;
-      font-size: 16px;
-      min-height: 52px;
-    }
-
-    .wa-fallback-wrap {
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .wa-fallback-btn {
-      width: 100%;
-      font-size: 15px;
-    }
-
-    .cod-reassurance {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .summary-side {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-    }
-
-    .summary-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14.5px;
-    }
-
-    .summary-row:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    /* Order Confirmation View */
-    .order-confirm-box {
-      padding: 6px 0;
-    }
-
-    .order-confirm-box[hidden] {
-      display: none;
-    }
-
-    .confirm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok-green);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .confirm-summary {
-      background: var(--bg-slate);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin: 14px 0 18px;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .confirm-summary div {
-      padding: 4px 0;
-    }
-
-    /* Footer */
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .site-header-inner {
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    @media (min-width: 768px) { .site-header-inner { height: 70px; } }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
+    .brand-logo { height: 24px; width: auto; max-height: 24px; object-fit: contain; }
+    @media (min-width: 640px) { .brand-logo { height: 30px; max-height: 30px; } }
+    .ed-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--rose-50); border: 1px solid var(--rose-200);
+      color: var(--rose-700); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    }
+    .nav-desktop { display: none; align-items: center; gap: 22px; }
+    @media (min-width: 960px) { .nav-desktop { display: flex; } }
+    .nav-desktop a { font-size: 13.5px; font-weight: 500; color: var(--slate-600); transition: color .15s; white-space: nowrap; }
+    .nav-desktop a:hover { color: var(--blue-700); }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-demo-hdr {
+      display: none; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 8px;
+      border: 1px solid var(--slate-300); background: var(--white);
+      color: var(--slate-800); font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .btn-demo-hdr:hover { background: var(--slate-50); border-color: var(--slate-400); }
+    @media (min-width: 640px) { .btn-demo-hdr { display: inline-flex; } }
+    .btn-cmd-hdr {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 8px;
+      background: var(--blue-700); color: var(--white);
+      font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .15s;
+    }
+    @media (min-width: 640px) { .btn-cmd-hdr { padding: 9px 16px; font-size: 13.5px; } }
+    .btn-cmd-hdr:hover { background: var(--blue-800); }
+    .cmd-price-desktop { display: none; }
+    @media (min-width: 520px) { .cmd-price-desktop { display: inline; } }
+
+    /* ── SECTION 1 : HERO (Exact ClinixOS 12-Col Conversion Blueprint) ── */
+    .hero-sec { background: var(--white); padding: 26px 0 38px; }
+    @media (min-width: 1024px) { .hero-sec { padding: 48px 0 68px; } }
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+    @media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr); gap: 42px; } }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--rose-50); border: 1px solid var(--rose-200);
+      color: var(--rose-700); font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rose-700); flex-shrink: 0; }
+    .hero-h1 {
+      margin: 0 0 14px;
+      font-size: 28px; line-height: 1.13; font-weight: 800;
+      letter-spacing: -0.025em; color: var(--slate-900);
+    }
+    @media (min-width: 640px) { .hero-h1 { font-size: 38px; } }
+    @media (min-width: 1024px) { .hero-h1 { font-size: 42px; } }
+    .hero-h1 .accent { color: var(--blue-700); }
+    .hero-h1 .rose { color: var(--rose-700); }
+    .hero-sub {
+      margin: 0 0 18px; font-size: 15.5px; line-height: 1.6; color: var(--slate-600);
+    }
+    @media (min-width: 640px) { .hero-sub { font-size: 16.5px; } }
+    .hero-sub strong { color: var(--slate-900); font-weight: 600; }
+
+    .reality-box {
+      padding: 14px 16px; border-radius: 12px;
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px;
+    }
+    .reality-box p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--slate-700); }
+    .reality-box strong { color: var(--slate-900); }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary-hero {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; border-radius: 10px;
+      background: var(--blue-700); border: 1px solid var(--blue-800);
+      color: var(--white); transition: background .15s, transform .1s;
+    }
+    .btn-primary-hero:hover { background: var(--blue-800); }
+    .btn-primary-hero:active { transform: scale(.99); }
+    .btn-primary-hero .t1 { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .btn-primary-hero .t2 { display: block; font-size: 12px; color: #DBEAFE; margin-top: 2px; }
+
+    .cta-dual { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 480px) { .cta-dual { grid-template-columns: 1fr 1fr; } }
+    .btn-sec-demo {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 9px;
+      background: var(--white); border: 1px solid var(--slate-300);
+      color: var(--slate-900); font-size: 13.5px; font-weight: 700; transition: background .15s;
+    }
+    .btn-sec-demo:hover { background: var(--slate-50); }
+    .btn-sec-video {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 9px;
+      background: var(--slate-900); border: 1px solid var(--slate-900);
+      color: var(--white); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background .15s;
+    }
+    .btn-sec-video:hover { background: var(--slate-800); }
+
+    .trust-4 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 6px;
+    }
+    .trust-chip {
+      display: flex; align-items: center; gap: 7px;
+      padding: 8px 11px; border-radius: 8px;
+      background: var(--white); border: 1px solid var(--slate-200);
+      font-size: 12.5px; font-weight: 600; color: var(--slate-700);
+    }
+
+    /* ── EXACT CLINIXOS WINDOWS 11 APP FRAME (.win11) ── */
+    .win11 {
+      background: var(--white); border: 1px solid var(--slate-300);
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 16px 36px -14px rgba(15,23,42,.15);
+    }
+    .win11-bar {
+      height: 36px; background: var(--slate-50); border-bottom: 1px solid var(--slate-200);
+      padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .win11-title {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      font-size: 12px; font-weight: 600; color: var(--slate-700);
+    }
+    .win11-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .win11-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .win11-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px;
+      background: var(--emerald-50); border: 1px solid var(--emerald-200);
+      color: var(--emerald-700); font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .win11-btns { display: none; align-items: center; gap: 4px; color: var(--slate-500); }
+    @media (min-width: 480px) { .win11-btns { display: inline-flex; } }
+    .win11-btn { width: 22px; height: 20px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; }
+    .win11-stage { position: relative; cursor: zoom-in; background: var(--slate-100); }
+    .win11-stage img { width: 100%; height: auto; display: block; }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.84); color: var(--white);
+      font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 7px;
+      display: inline-flex; align-items: center; gap: 5px; pointer-events: none;
+    }
+    .hero-frame-foot {
+      margin-top: 10px; padding: 10px 14px; border-radius: 9px;
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; color: var(--slate-700);
+    }
+
+    /* ── METRICS STRIP ── */
+    .metrics-strip {
+      background: var(--slate-50); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200);
+      padding: 24px 0;
+    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 960px) { .metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+    .metric-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 16px 12px; text-align: center;
+    }
+    .metric-big { font-size: 28px; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em; line-height: 1.1; }
+    @media (min-width: 768px) { .metric-big { font-size: 32px; } }
+    .metric-lbl { font-size: 13px; font-weight: 700; color: var(--slate-900); margin-top: 4px; }
+    .metric-sub { font-size: 11.5px; color: var(--slate-500); margin-top: 2px; }
+
+    /* ── SHARED SECTION HEADINGS ── */
+    .sec-w { background: var(--white); padding: 54px 0; }
+    .sec-s { background: var(--slate-50); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); padding: 54px 0; }
+    @media (min-width: 1024px) { .sec-w, .sec-s { padding: 72px 0; } }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 34px; }
+    .sec-kicker {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--slate-200); background: var(--white);
+      color: var(--slate-700); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .sec-h2 {
+      margin: 0 0 10px; font-size: 25px; line-height: 1.18; font-weight: 800;
+      letter-spacing: -0.025em; color: var(--slate-900);
+    }
+    @media (min-width: 768px) { .sec-h2 { font-size: 34px; } }
+    .sec-h2 .accent { color: var(--blue-700); }
+    .sec-h2 .rose { color: var(--rose-700); }
+    .sec-sub { margin: 0; font-size: 15px; line-height: 1.6; color: var(--slate-600); }
+
+    /* ── SECTION 2 : INTERACTIVE WIN11 REAL SCREENSHOT GALLERY ── */
+    .gal-caption-bar {
+      padding: 13px 18px; border-top: 1px solid var(--slate-200); background: var(--slate-50);
+      font-size: 13.5px; color: var(--slate-700); text-align: center;
+    }
+    .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    @media (min-width: 640px) { .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .gal-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .gal-thumb {
+      appearance: none; padding: 0; text-align: left; cursor: pointer;
+      border-radius: 9px; overflow: hidden; border: 2px solid var(--slate-200);
+      background: var(--white); transition: border-color .15s, transform .12s;
+    }
+    .gal-thumb:hover { border-color: var(--blue-600); }
+    .gal-thumb.active { border-color: var(--blue-700); box-shadow: 0 0 0 2px rgba(29,78,216,.14); }
+    .gal-thumb img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: top left; }
+    .gal-thumb span { display: block; padding: 6px 8px; font-size: 11.5px; font-weight: 700; color: var(--slate-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ── 4 REAL CLINICAL VISUAL PROOF CARDS (Just like Derma) ── */
+    .proof-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 40px; }
+    @media (min-width: 900px) { .proof-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+    .prob-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 6px 20px -10px rgba(15,23,42,.08);
+    }
+    .prob-media { position: relative; border-bottom: 1px solid var(--slate-200); cursor: zoom-in; background: var(--slate-100); }
+    .prob-media img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: top left; }
+    .prob-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .prob-tag {
+      width: fit-content; padding: 3px 9px; border-radius: 999px;
+      background: var(--rose-50); border: 1px solid var(--rose-200);
+      color: var(--rose-700); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .prob-body h3 { margin: 4px 0 0; font-size: 17px; font-weight: 800; color: var(--slate-900); line-height: 1.3; }
+    .prob-body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--slate-600); }
+
+    /* ── SECTION 3 : WHY SWITCH FROM WORD (3 CRISP CARDS) ── */
+    .cards-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    @media (min-width: 900px) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .why-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column;
+    }
+    .why-ico {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--blue-50); border: 1px solid var(--blue-200); color: var(--blue-700);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .why-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; color: var(--slate-900); }
+    .why-card p { margin: 0 0 14px; font-size: 14px; line-height: 1.58; color: var(--slate-600); }
+    .why-badge {
+      margin-top: auto; width: fit-content; padding: 4px 10px; border-radius: 6px;
+      background: var(--slate-100); color: var(--slate-700); font-size: 12px; font-weight: 600;
+    }
+
+    /* ── SECTION 4 : 2-PC LAN + TRANSPARENT PRICING & DARK OFFER BOX ── */
+    .offer-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+    @media (min-width: 1024px) { .offer-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; } }
+    .pc-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .pc-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 18px; display: flex; align-items: flex-start; gap: 14px;
+    }
+    .pc-ico {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: var(--blue-700); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pc-ico.rose { background: var(--rose-700); }
+    .pc-card h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; color: var(--slate-900); }
+    .pc-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--slate-600); }
+
+    .dark-offer {
+      background: var(--slate-900); color: var(--white);
+      border-radius: 16px; padding: 28px 24px;
+      border: 1px solid var(--slate-700); border-top: 4px solid var(--rose-700);
+      box-shadow: 0 22px 46px -18px rgba(15,23,42,.35);
+    }
+    .dark-tag {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: rgba(190, 24, 93, 0.22); border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #FBCFE8; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .dark-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 14px 0 6px; }
+    .dark-price { font-size: 38px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+    .dark-old { font-size: 18px; color: var(--slate-400); text-decoration: line-through; font-weight: 600; }
+    .dark-list { list-style: none; padding: 0; margin: 18px 0 22px; display: flex; flex-direction: column; gap: 11px; }
+    .dark-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #E2E8F0; }
+    .dark-list svg { color: #34D399; flex-shrink: 0; margin-top: 2px; }
+    .btn-dark-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 18px; border-radius: 10px;
+      background: var(--blue-600); color: var(--white); font-size: 15px; font-weight: 800;
+      transition: background .15s;
+    }
+    .btn-dark-cta:hover { background: var(--blue-700); }
+
+    /* ── SECTION 5 : FAQ ── */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+    .faq-list { border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .faq-item + .faq-item { border-top: 1px solid var(--slate-200); }
+    .faq-btn {
+      width: 100%; background: transparent; border: 0; padding: 18px 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      text-align: left; font-size: 15.5px; font-weight: 700; color: var(--slate-900); cursor: pointer;
+    }
+    .faq-btn:hover { color: var(--blue-700); }
+    .faq-btn svg { transition: transform .2s; flex-shrink: 0; color: var(--slate-500); }
+    .faq-btn[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--blue-700); }
+    .faq-ans { padding: 0 4px 18px; font-size: 14.5px; line-height: 1.62; color: var(--slate-600); }
+
+    /* ── SECTION 6 : DIRECT COD CHECKOUT (#commander) ── */
+    .cod-steps-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+    @media (min-width: 768px) { .cod-steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .cod-step {
+      padding: 13px 14px; border-radius: 10px; background: var(--slate-50);
+      border: 1px solid var(--slate-200); font-size: 12.5px; color: var(--slate-600);
+    }
+    .cod-step strong { display: block; color: var(--slate-900); font-size: 13px; margin-bottom: 3px; }
+
+    .proof-eco {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+      padding: 14px; border-radius: 12px; background: var(--slate-50);
+      border: 1px solid var(--slate-200); margin-bottom: 22px;
+    }
+    @media (min-width: 768px) { .proof-eco { grid-template-columns: 1fr 1fr; } }
+    .proof-eco-item {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 9px; padding: 13px 15px;
+    }
+    .proof-eco-stars { font-size: 11.5px; font-weight: 700; color: var(--emerald-700); margin-bottom: 4px; }
+    .proof-eco-txt { margin: 0; font-size: 13px; line-height: 1.5; color: var(--slate-700); }
+
+    .checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+    @media (min-width: 1024px) { .checkout-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); } }
+    .order-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px;
+      padding: 22px 18px; box-shadow: 0 4px 18px -6px rgba(15,23,42,.06);
+    }
+    @media (min-width: 640px) { .order-card { padding: 28px; } }
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--slate-800); margin-bottom: 6px; }
+    .field-control {
+      width: 100%; padding: 12px 14px; border-radius: 9px;
+      border: 1.5px solid var(--slate-300); background: var(--white);
+      color: var(--slate-900); font-size: 16px; line-height: 1.4;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field-control:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+    select.field-control {
+      appearance: none; -webkit-appearance: none; padding-right: 40px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .form-err {
+      padding: 11px 14px; border-radius: 9px; margin-bottom: 14px;
+      background: var(--red-50); border: 1px solid var(--red-200);
+      color: var(--red-700); font-size: 13.5px; font-weight: 600;
+    }
+    .btn-submit {
+      width: 100%; padding: 15px 18px; border-radius: 10px; border: 0;
+      background: var(--blue-700); color: var(--white);
+      font-size: 16px; font-weight: 800; cursor: pointer; transition: background .15s;
+    }
+    .btn-submit:hover { background: var(--blue-800); }
+    .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+    .btn-wa-direct {
+      margin-top: 10px; width: 100%; padding: 12px 16px; border-radius: 10px;
+      background: #15803D; color: var(--white); font-size: 14.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-wa-direct:hover { background: #166534; }
+    .conf-box {
+      padding: 22px; border-radius: 12px;
+      background: var(--emerald-50); border: 1px solid var(--emerald-200);
+    }
+    .conf-box h3 { margin: 0 0 8px; color: var(--emerald-700); font-size: 19px; }
+    .conf-summary {
+      background: var(--white); border: 1px solid var(--emerald-200); border-radius: 9px;
+      padding: 12px 14px; margin: 14px 0; font-size: 13.5px; color: var(--slate-800);
+      display: grid; gap: 6px;
+    }
+
+    .recap-card {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 14px;
+      padding: 20px; position: static;
+    }
+    @media (min-width: 1024px) { .recap-card { position: sticky; top: 86px; } }
+    .recap-img {
+      border-radius: 10px; overflow: hidden; border: 1px solid var(--slate-200);
+      margin-bottom: 14px; background: var(--white);
+    }
+    .recap-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--slate-200);
+      font-size: 13.5px; color: var(--slate-600);
+    }
+    .recap-row strong { color: var(--slate-900); }
+    .recap-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 14px 0 4px; font-size: 15px; font-weight: 700;
+    }
+    .recap-total .val { font-size: 26px; font-weight: 800; color: var(--blue-700); }
+
+    /* ── FOOTER & FLOATING CONTROLS ── */
     .site-footer {
-      padding: 28px 0 36px;
-      background: var(--bg-white);
-      font-size: 13px;
-      color: var(--text-muted);
+      background: var(--slate-900); color: var(--slate-400);
+      padding: 34px 0 88px; font-size: 13px;
     }
+    @media (min-width: 1024px) { .site-footer { padding: 36px 0; } }
+    .footer-in {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    @media (min-width: 768px) { .footer-in { flex-direction: row; } }
+    .footer-logo-box { background: var(--white); padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; }
+    .footer-logo-box img { height: 22px; width: auto; }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .wa-float {
+      position: fixed; right: 12px; bottom: 72px; z-index: 44;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px; border-radius: 999px;
+      background: #16A34A; color: var(--white);
+      font-size: 13px; font-weight: 700; box-shadow: 0 10px 26px rgba(22,163,74,.32);
     }
+    .wa-float-lbl { display: none; }
+    @media (min-width: 1024px) {
+      .wa-float { right: 18px; bottom: 20px; padding: 10px 15px; }
+      .wa-float-lbl { display: inline; }
+    }
+    .wa-float:hover { background: #15803D; }
+
+    .sticky-mob-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(255,255,255,.97); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--slate-200); padding: 10px 14px;
+      display: flex; gap: 8px;
+    }
+    @media (min-width: 1024px) { .sticky-mob-cta { display: none; } }
+    .sticky-mob-cta a {
+      flex: 1; text-align: center; padding: 11px 12px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 700;
+    }
+    .sticky-mob-cta .s-cmd { background: var(--blue-700); color: var(--white); }
+    .sticky-mob-cta .s-demo { background: var(--slate-100); color: var(--slate-900); border: 1px solid var(--slate-300); flex: 0.7; }
+
+    /* ── MODALS : LIGHTBOX & VIDEO DEMO PLAYER ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex; flex-direction: column;
+    }
+    .modal-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; color: var(--white); border-bottom: 1px solid rgba(255,255,255,.15);
+      font-size: 14px; font-weight: 600;
+    }
+    .modal-close {
+      background: rgba(255,255,255,.12); color: var(--white);
+      border: 1px solid rgba(255,255,255,.25); border-radius: 8px;
+      padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .modal-stage {
+      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow: auto;
+    }
+    .modal-stage img { max-width: 100%; max-height: 100%; border-radius: 10px; background: var(--white); }
+    .modal-stage video { max-width: 100%; max-height: 82vh; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); background: #000; }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#hero" class="brand-logo">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span data-brand="productName">ClinixOS Gynéco</span>
-        <span class="brand-badge-sub">Édition Algérie · Hors-Ligne</span>
+  <!-- OFFICIAL CLINIXOS STICKY HEADER -->
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand-link" href="./" aria-label="ClinixOS Gynéco">
+        <img src="./logo-clinixos.png" alt="ClinixOS" class="brand-logo" width="160" height="36">
+        <span class="ed-pill">Gynéco</span>
       </a>
-      <nav class="topbar-nav" aria-label="Navigation rapide">
-        <a href="tel:+213558495780" data-brand-tel class="nav-phone" title="Support & Confirmation Téléphone / WhatsApp">
-          <span aria-hidden="true">☎</span>
-          <span data-brand="supportPhone">0558 495 780</span>
-        </a>
-        <a href="./demo/" class="nav-demo">Démo Interactive</a>
-        <a href="#commander" class="nav-cta">Commander</a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#captures">Captures réelles</a>
+        <a href="#pourquoi">Pourquoi changer</a>
+        <a href="#offre">2 PC &amp; Tarif</a>
+        <a href="#faq">Questions</a>
+        <a href="tel:+213558495780" data-brand-tel class="num" style="font-weight:700;color:#0F172A">0558 495 780</a>
       </nav>
+
+      <div class="hdr-actions">
+        <a href="./demo/" class="btn-demo-hdr">Démo interactive</a>
+        <a href="#commander" class="btn-cmd-hdr num">
+          Commander<span class="cmd-price-desktop"> — <span data-brand="priceFormatted">24 900 DA</span></span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- SECTION 1 — Hero Section (Above the Fold) -->
-    <section id="hero" data-section="1-hero" class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="section-eyebrow">Gynécologie-Obstétrique · Algérie</span>
-          <h1 class="hero-title">Suivi de Grossesse, Comptes-Rendus d'Écho en 30 Secondes et Ordonnances A5 — 100 % Hors-Ligne.</h1>
-          <p class="hero-subtitle">Conçu pour les cabinets de Gynécologie-Obstétrique en Algérie. Calcul automatique SA/DPA, modèles T1/T2/T3 &amp; Pelvien, et synchronisation Médecin ↔ Secrétaire sans internet.</p>
+    <!-- 1. HERO SECTION (Exact ClinixOS 12-Col Blueprint + Real Inside-Software Win11 Visual) -->
+    <section id="hero" data-section="1" class="hero-sec">
+      <div class="container">
+        <div class="hero-split">
+          <div>
+            <span class="hero-pill">
+              <span class="dot"></span>
+              <span>Fondation ClinixOS · Cabinets de Gynécologie-Obstétrique Algérie</span>
+            </span>
 
-          <div class="hero-ctas">
-            <a href="#commander" class="btn btn-primary">Commander sur Clé USB (Paiement à la livraison)</a>
-            <a href="./demo/" class="btn btn-secondary">Tester la Démo Interactive (15 sec)</a>
+            <h1 class="hero-h1">
+              Suivi de Grossesse, Comptes-Rendus d'Écho en 30 Secondes et Ordonnances A5 — 100 % Hors-Ligne.
+            </h1>
+
+            <p class="hero-sub">
+              Conçu pour les cabinets de Gynécologie-Obstétrique en Algérie. Calcul automatique <strong>SA/DPA</strong>, modèles <strong>T1/T2/T3 &amp; Pelvien</strong> (EPF Hadlock), et synchronisation <strong>Médecin ↔ Secrétaire</strong> sans internet — <strong class="num" data-brand="priceFormatted">24 900 DA</strong> à vie (au lieu de <span class="num" style="text-decoration:line-through;color:#94A3B8">45 000 DA</span>).
+            </p>
+
+            <!-- Proven ClinixOS Reality Box -->
+            <div class="reality-box">
+              <svg class="lucide" style="color:#BE185D;margin-top:2px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <p>
+                <strong style="display:block;margin-bottom:2px">La réalité en salle d'examen :</strong>
+                Retaper un compte-rendu d'écho T2 sur Word entre deux patientes, recalculer la DPA et le poids Hadlock à la main, ou stocker des clichés sur le cloud vous fait perdre des heures chaque semaine. <strong>ClinixOS Gynéco règle tout en local.</strong>
+              </p>
+            </div>
+
+            <div class="cta-stack">
+              <a href="#commander" class="btn-primary-hero">
+                <span>
+                  <span class="t1">Commander sur Clé USB (Paiement à la livraison)</span>
+                  <span class="t2 num">Licence à vie 2 PC · <span data-brand="priceFormatted">24 900 DA</span> · Livraison 48h (58 wilayas)</span>
+                </span>
+                <svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+
+              <div class="cta-dual">
+                <a href="./demo/" class="btn-sec-demo">
+                  <svg class="lucide" style="color:#1D4ED8" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  <span>Tester la Démo Interactive (15 sec)</span>
+                </a>
+                <button type="button" id="open-video-btn" class="btn-sec-video">
+                  <svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Voir la vidéo démo (31 s)</span>
+                </button>
+              </div>
+
+              <div class="trust-4">
+                <div class="trust-chip">
+                  <svg class="lucide" style="color:#1D4ED8" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+                  <span>Licence à vie 2 PC (0 DA/mois)</span>
+                </div>
+                <div class="trust-chip">
+                  <svg class="lucide" style="color:#BE185D" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M2 2l20 20"/></svg>
+                  <span>100 % Hors-Ligne (Loi 18-07)</span>
+                </div>
+                <div class="trust-chip">
+                  <svg class="lucide" style="color:#047857" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+                  <span>Garantie 15 Jours BaridiMob</span>
+                </div>
+                <div class="trust-chip">
+                  <svg class="lucide" style="color:#1D4ED8" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  <span>Windows 7, 8, 10 &amp; 11</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <ul class="trust-pills" aria-label="Garanties ClinixOS Gynéco">
-            <li class="trust-pill"><span class="trust-dot"></span>Licence à vie 2 PC (0 DA/mois)</li>
-            <li class="trust-pill"><span class="trust-dot"></span>100 % Hors-Ligne (Loi 18-07)</li>
-            <li class="trust-pill"><span class="trust-dot"></span>Garantie 15 Jours BaridiMob</li>
-          </ul>
+          <!-- REAL INSIDE-SOFTWARE WINDOWS 11 FRAME -->
+          <div>
+            <div class="win11">
+              <div class="win11-bar">
+                <div class="win11-title">
+                  <img src="./favicon.png" alt="" width="16" height="16">
+                  <span>ClinixOS Gynéco v3.6 — Capture réelle du logiciel (Mme Amrani Meriem · 22 SA + 3 j · O-)</span>
+                </div>
+                <div class="win11-right">
+                  <span class="win11-pill">100 % Hors-Ligne</span>
+                  <span class="win11-btns" aria-hidden="true">
+                    <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 5h8"/></svg></span>
+                    <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><rect x="1" y="1" width="8" height="8"/></svg></span>
+                    <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 1l8 8M9 1L1 9"/></svg></span>
+                  </span>
+                </div>
+              </div>
+              <div class="win11-stage" data-zoom-src="./screens/gyneco-obstetrique.jpg" data-zoom-title="ClinixOS Gynéco — Suivi de Grossesse Intelligent (Mme Amrani Meriem · 22 SA + 3 j · Alerte Rh- O-)">
+                <img src="./screens/gyneco-obstetrique.jpg" alt="Capture réelle du logiciel ClinixOS Gynéco — Suivi de grossesse 22 SA + 3 j, DPA et Alerte Rh-" width="1440" height="840" fetchpriority="high">
+                <span class="zoom-hint">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                  Agrandir la capture
+                </span>
+              </div>
+            </div>
+            <div class="hero-frame-foot">
+              <span style="display:inline-flex;align-items:center;gap:7px">
+                <svg class="lucide" style="color:#047857" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+                <span><strong>Mme Amrani Meriem · 22 SA + 3 j · EPF Hadlock 506 g</strong> — stocké 100 % sur votre PC</span>
+              </span>
+              <a href="./demo/" style="color:#1D4ED8;font-weight:700;white-space:nowrap">Ouvrir la démo →</a>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Crisp Hero UI Preview Card -->
-        <div class="ui-window" aria-label="Aperçu clinique ClinixOS Gynéco">
-          <div class="ui-window-bar">
-            <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>Poste Médecin · Dossier Obstétrical</span>
-            <span class="lan-pill">● LAN 2 PC Actif</span>
-          </div>
-          <div class="ui-window-body">
-            <div class="snapshot-header">
-              <div>
-                <p class="snapshot-name">Mme Amrani Meriem</p>
-                <p class="snapshot-meta">28 ans · G2 P1 A0 C0 · Alger · Dossier #2026-104</p>
-              </div>
-              <span class="rh-alert-badge">⚠ Alerte Rh- (O-) · Anti-D / RAI</span>
+      <!-- METRICS STRIP -->
+      <div class="metrics-strip" style="margin-top:38px">
+        <div class="container">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-big num">30 sec</div>
+              <div class="metric-lbl">Par compte-rendu d'écho</div>
+              <div class="metric-sub">T1, T2 Hadlock, T3 &amp; Pelvien + A4 FR/AR</div>
             </div>
-
-            <div class="snapshot-metrics">
-              <div class="metric-box highlight">
-                <span class="metric-label">Terme Actuel</span>
-                <span class="metric-val">22 SA + 3 j</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">DPA (40 SA)</span>
-                <span class="metric-val">14/04/2027</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Écho T2 Morpho</span>
-                <span class="metric-val">EPF Hadlock 506 g</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Ordonnance A5</span>
-                <span class="metric-val">N° 0001/2026</span>
-              </div>
+            <div class="metric-card">
+              <div class="metric-big num">100 %</div>
+              <div class="metric-lbl">Hors-ligne — Loi 18-07</div>
+              <div class="metric-sub">Clichés &amp; dossiers jamais sur le Cloud</div>
             </div>
-
-            <div class="biometry-strip">
-              <strong>Mme Amrani Meriem · 22 SA + 3 j · DPA 14/04/2027 · Alerte Rh- (O-) · Écho T2 EPF Hadlock 506 g</strong><br>
-              Biométrie : BIP 54 mm · PC 198 mm · PA 176 mm · LF 39 mm · BCF 146 bpm
+            <div class="metric-card">
+              <div class="metric-big num">0 DA</div>
+              <div class="metric-lbl">D'abonnement mensuel</div>
+              <div class="metric-sub">Licence définitive à vie (<span data-brand="priceFormatted">24 900 DA</span>)</div>
             </div>
-
-            <div class="snapshot-footer">
-              <span class="tabular" style="color:var(--text-muted);">En-tête bilingue FR / AR prêt à imprimer</span>
-              <a href="./demo/" class="snapshot-link">Ouvrir ce dossier en direct →</a>
+            <div class="metric-card">
+              <div class="metric-big num">2 Postes</div>
+              <div class="metric-lbl">Médecin + Secrétaire inclus</div>
+              <div class="metric-sub">Synchronisés en LAN sans Wi-Fi internet</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2 — Visual Proof (3 Clean Interactive Tabs) -->
-    <section id="apercu-clinique" data-section="2-visual-proof" class="lp-section bg-slate">
+    <!-- 2. VISUAL PROOF : REAL INSIDE-SOFTWARE GALLERY + 4 REAL CLINICAL CARDS -->
+    <section id="captures" data-section="2" class="sec-w">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Preuve Clinique Réelle</span>
-          <h2 class="section-title">Une interface calme, pensée pour le rythme réel d'une consultation gynécologique</h2>
-          <p class="section-desc">Explorez les 3 écrans quotidiens du cabinet — zéro menu superflu, zéro saisie redondante.</p>
+        <div class="sec-head">
+          <span class="sec-kicker">Captures réelles à l'intérieur du logiciel</span>
+          <h2 class="sec-h2">Voyez <span class="accent">ClinixOS Gynéco</span> en action</h2>
+          <p class="sec-sub">Chaque capture ci-dessous provient directement du véritable logiciel Windows ClinixOS Gynéco. Cliquez sur un écran pour l'inspecter en grand ou testez-le dans la démo.</p>
         </div>
 
-        <div class="tabs-bar" role="tablist" aria-label="Modules cliniques ClinixOS Gynéco">
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1">
-            <span class="tab-num">1</span>
-            <span>Suivi de Grossesse &amp; Alertes Rh-</span>
+        <!-- Exact ClinixOS Win11 Interactive 6-Screen Gallery -->
+        <div class="win11">
+          <div class="win11-bar">
+            <div class="win11-title">
+              <img src="./favicon.png" alt="" width="16" height="16">
+              <span id="gal-title">1. Suivi de Grossesse Intelligent — DDR → SA + Jours, DPA &amp; Alerte Rh-</span>
+            </div>
+            <div class="win11-right">
+              <a id="gal-live" href="./demo/?tab=obstetrique" style="font-size:12px;font-weight:700;color:#1D4ED8;white-space:nowrap">Tester cet écran →</a>
+              <span id="gal-count" class="num" style="font-size:11.5px;font-weight:700;color:#64748B">1 / 6</span>
+            </div>
+          </div>
+          <div class="win11-stage" id="gal-stage-wrap" data-zoom-src="./screens/gyneco-obstetrique.jpg" data-zoom-title="Suivi de Grossesse Intelligent — DDR → SA + Jours, DPA & Alerte Rh-">
+            <img id="gal-view" src="./screens/gyneco-obstetrique.jpg" alt="ClinixOS Gynéco — Suivi de Grossesse" width="1440" height="840">
+            <span class="zoom-hint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+              Cliquer pour zoomer
+            </span>
+          </div>
+          <div class="gal-caption-bar" id="gal-caption">
+            Entrez la DDR ou la DDG : terme exact (22 SA + 3 j), DPA (40/41 SA), formule G/P/A/C et alerte rouge Rhésus Négatif (Prophylaxie Anti-D / RAI) calculés instantanément.
+          </div>
+        </div>
+
+        <div id="gal-thumbs" class="gal-grid">
+          <button type="button" id="tab-btn-1" class="gal-thumb active" data-idx="1" data-tab="obstetrique" data-img="./screens/gyneco-obstetrique.jpg" data-title="1. Suivi de Grossesse Intelligent — DDR → SA + Jours, DPA & Alerte Rh-" data-caption="Entrez la DDR ou la DDG : terme exact (22 SA + 3 j), DPA (40/41 SA), formule G/P/A/C et alerte rouge Rhésus Négatif (Prophylaxie Anti-D / RAI) calculés instantanément.">
+            <img src="./screens/gyneco-obstetrique.jpg" alt="Suivi Grossesse & Rh-" loading="lazy">
+            <span>1. Grossesse &amp; Rh-</span>
           </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2">
-            <span class="tab-num">2</span>
-            <span>Comptes-Rendus Écho T1 / T2 / T3 &amp; Pelvien en 30s</span>
+          <button type="button" id="tab-btn-2" class="gal-thumb" data-idx="2" data-tab="echo" data-img="./screens/gyneco-echo-t2.jpg" data-title="2. Échographie T1 / T2 / T3 & Pelvienne — EPF Hadlock 506 g en 30 secondes" data-caption="Biométrie BIP, PC, PA, LF avec calcul automatique du poids fœtal (EPF Hadlock 506 g), morphologie normale pré-remplie en 1 clic et attachement hors-ligne de 2 ou 4 clichés.">
+            <img src="./screens/gyneco-echo-t2.jpg" alt="Écho T2 Hadlock" loading="lazy">
+            <span>2. Écho T2 Hadlock</span>
           </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3">
-            <span class="tab-num">3</span>
-            <span>Salle d'Attente Secrétaire ↔ Cabinet Médecin</span>
+          <button type="button" id="tab-btn-3" class="gal-thumb" data-idx="3" data-tab="femme" data-img="./screens/gyneco-dossier-femme.jpg" data-title="3. Dossier Gynéco, DIU, FCV & Verrouillage Secret Médical" data-caption="Contraception avec dates de pose/retrait DIU & implant, dépistage FCV Bethesda, monitorage folliculaire J1–J28 et verrouillage secret médical vis-à-vis du Poste Secrétaire.">
+            <img src="./screens/gyneco-dossier-femme.jpg" alt="Dossier Gynéco & DIU" loading="lazy">
+            <span>3. Gynéco &amp; DIU</span>
+          </button>
+          <button type="button" class="gal-thumb" data-idx="4" data-tab="ordonnance" data-img="./screens/gyneco-ordonnance-caisse.jpg" data-title="4. Ordonnance A5 Bilingue FR/AR, N° de Série & Caisse Rapide" data-caption="Base nationale ANPP + favoris gynéco en 1 clic, numéro de série automatique (N° 0001/2026), marges millimétriques pour papier pré-imprimé et actes rapides en DA.">
+            <img src="./screens/gyneco-ordonnance-caisse.jpg" alt="Ordonnance A5 & Caisse" loading="lazy">
+            <span>4. Ordonnance A5</span>
+          </button>
+          <button type="button" class="gal-thumb" data-idx="5" data-tab="obstetrique" data-img="./screens/gyneco-nouvelle-patiente-10s.jpg" data-title="5. Accueil Secrétaire 10 secondes — Règle Zéro Friction" data-caption="Poste Secrétaire ↔ Poste Médecin : la secrétaire enregistre Nom, Prénom, Téléphone et Groupe Sanguin / Rhésus en 10 secondes — le dossier s'ouvre immédiatement en salle d'examen.">
+            <img src="./screens/gyneco-nouvelle-patiente-10s.jpg" alt="Accueil 10 secondes" loading="lazy">
+            <span>5. Accueil 10 sec</span>
+          </button>
+          <button type="button" class="gal-thumb" data-idx="6" data-tab="echo" data-img="./screens/gyneco-impression-a4-a5.jpg" data-title="6. Impressions Bilingues A4 Écho & A5 Ordonnance (FR / Arabe — Zéro Pub)" data-caption="En-tête bilingue Français à gauche et Arabe RTL (أخصائية في أمراض النساء والتوليد) à droite, N° d'Ordre, 2 ou 4 clichés échographiques, zéro publicité logicielle.">
+            <img src="./screens/gyneco-impression-a4-a5.jpg" alt="Impressions A4 & A5 FR/AR" loading="lazy">
+            <span>6. Prints A4 &amp; A5</span>
           </button>
         </div>
 
-        <!-- TAB 1: Suivi de Grossesse & Alertes Rh- -->
-        <div id="tab-panel-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-1">
-          <div class="mockup-grid-2">
-            <div class="mockup-card">
-              <div class="mockup-card-title">
-                <span>Calculateur DDR → SA + DPA instantané</span>
-                <span class="pill-tag rose">G2 P1 A0 C0</span>
-              </div>
-              <div class="snapshot-metrics">
-                <div class="metric-box">
-                  <span class="metric-label">DDR saisie</span>
-                  <span class="metric-val">08/07/2026</span>
-                </div>
-                <div class="metric-box highlight">
-                  <span class="metric-label">Terme &amp; DPA (40/41 SA)</span>
-                  <span class="metric-val">22 SA + 3 j · 14/04/2027</span>
-                </div>
-              </div>
-              <div class="rh-alert-badge" style="width:100%;margin-bottom:10px;">
-                ⚠ Groupe O- : Prophylaxie Anti-D / RAI à vérifier (28 SA &amp; Post-Partum)
-              </div>
-
-              <div class="mockup-card-title" style="margin-top:12px;">
-                <span>Tableau de surveillance prénatale (TA / Poids / BCF)</span>
-              </div>
-              <div class="prenatal-rows">
-                <div class="prenatal-row">
-                  <span><strong>16 SA + 1 j</strong></span>
-                  <span>Poids : 63.5 kg</span>
-                  <span>TA : 115/72 mmHg</span>
-                  <span>BCF : 150 bpm</span>
-                </div>
-                <div class="prenatal-row">
-                  <span><strong>22 SA + 3 j</strong></span>
-                  <span>Poids : 66.2 kg</span>
-                  <span>TA : 118/74 mmHg</span>
-                  <span>BCF : 146 bpm</span>
-                </div>
-                <div class="prenatal-row alert">
-                  <span><strong>33 SA + 1 j</strong></span>
-                  <span>Poids : 78.4 kg</span>
-                  <span style="color:var(--alert-red);font-weight:800;">TA : 144/92 mmHg ⚠</span>
-                  <span>Albumine : Traces</span>
-                </div>
-              </div>
+        <!-- 4 Real Software Showcase Cards (Derma Blueprint) -->
+        <div class="proof-grid-2">
+          <article class="prob-card">
+            <div class="prob-media" data-zoom-src="./screens/gyneco-obstetrique.jpg" data-zoom-title="Suivi de Grossesse Intelligent & Alerte Rh-">
+              <img src="./screens/gyneco-obstetrique.jpg" alt="Suivi de Grossesse Intelligent ClinixOS Gynéco" loading="lazy">
             </div>
-
-            <div class="mockup-card mockup-card-white">
-              <div class="mockup-card-title">
-                <span>Checklist Bilan Prénatal Algérien</span>
-                <span class="pill-tag">1 clic par examen</span>
-              </div>
-              <div class="checklist-grid">
-                <div class="checklist-item"><span>Groupage / Rhésus &amp; RAI</span><span class="pill-tag red">À contrôler 28 SA</span></div>
-                <div class="checklist-item"><span>FNS / Ferritine</span><span class="pill-tag green">Normal</span></div>
-                <div class="checklist-item"><span>Glycémie à jeun / HGPO 75g</span><span class="pill-tag green">Normal</span></div>
-                <div class="checklist-item"><span>Toxoplasmose (IgG / IgM)</span><span class="pill-tag red">Mensuel (IgG-)</span></div>
-                <div class="checklist-item"><span>Rubéole (IgG / IgM)</span><span class="pill-tag green">Immunisée</span></div>
-                <div class="checklist-item"><span>HBsAg · HCV · HIV · TPHA-VDRL</span><span class="pill-tag green">Négatifs</span></div>
-                <div class="checklist-item"><span>ECBU / Chimie des urines</span><span class="pill-tag green">Stérile</span></div>
-              </div>
+            <div class="prob-body">
+              <span class="prob-tag">Obstétrique · Alerte Rh-</span>
+              <h3>Terme SA + Jours, DPA &amp; alerte Rhésus Négatif automatiques</h3>
+              <p>Saisissez la DDR ou la DDG : ClinixOS calcule le terme exact au jour près, la DPA (40 SA DZ / 41 SA FR), affiche un bandeau rouge <strong>Anti-D / RAI</strong> dès qu'une patiente est Rh- et signale toute TA ≥ 140/90 mmHg.</p>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- TAB 2: Comptes-Rendus Écho T1 / T2 / T3 & Pelvien en 30s -->
-        <div id="tab-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
-          <div class="mockup-grid-2">
-            <div class="mockup-card">
-              <div class="mockup-card-title">
-                <span>Biométrie &amp; Calcul Automatique EPF Hadlock</span>
-                <span class="pill-tag rose">Modèle T2 Morpho</span>
-              </div>
-              <div class="snapshot-metrics">
-                <div class="metric-box"><span class="metric-label">BIP (mm)</span><span class="metric-val">54 mm</span></div>
-                <div class="metric-box"><span class="metric-label">PC (mm)</span><span class="metric-val">198 mm</span></div>
-                <div class="metric-box"><span class="metric-label">PA (mm)</span><span class="metric-val">176 mm</span></div>
-                <div class="metric-box"><span class="metric-label">LF (mm)</span><span class="metric-val">39 mm</span></div>
-              </div>
-              <div class="biometry-strip" style="background:var(--rose-soft);border-color:var(--rose-border);">
-                <strong>Poids Fœtal Estimé (Hadlock 1985) : 506 g</strong> (± 10 %) · Morphologie normale complète pré-remplie en 1 clic (Crâne, Cœur 4 cavités, Rachis, Estomac, Reins, Vessie, Membres).
-              </div>
-              <div class="echo-cliche-pair" aria-label="Grille clichés échographiques locaux">
-                <svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;background:#090D16;">
-                  <path d="M90 14 L150 14 L215 120 Q120 132 25 120 Z" fill="#1E293B"/>
-                  <ellipse cx="120" cy="74" rx="42" ry="28" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <line x1="78" y1="74" x2="162" y2="74" stroke="#FACC15" stroke-width="1.3" stroke-dasharray="3 2"/>
-                  <text x="10" y="16" fill="#E2E8F0" font-size="9.5" font-family="monospace">Cliché 1 · Coupe Céphalique</text>
-                  <text x="10" y="126" fill="#FACC15" font-size="10" font-family="monospace">BIP 54 mm · PC 198 mm</text>
-                </svg>
-                <svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;background:#090D16;">
-                  <path d="M90 14 L150 14 L215 120 Q120 132 25 120 Z" fill="#1E293B"/>
-                  <line x1="74" y1="82" x2="168" y2="66" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
-                  <text x="68" y="86" fill="#FACC15" font-size="11" font-family="monospace">+</text>
-                  <text x="168" y="70" fill="#FACC15" font-size="11" font-family="monospace">+</text>
-                  <text x="10" y="16" fill="#E2E8F0" font-size="9.5" font-family="monospace">Cliché 2 · Fémur &amp; Abdomen</text>
-                  <text x="10" y="126" fill="#FACC15" font-size="10" font-family="monospace">PA 176 mm · LF 39 mm</text>
-                </svg>
-              </div>
+          <article class="prob-card">
+            <div class="prob-media" data-zoom-src="./screens/gyneco-echo-t2.jpg" data-zoom-title="Échographie T1 / T2 / T3 & Pelvienne — Hadlock EPF">
+              <img src="./screens/gyneco-echo-t2.jpg" alt="Compte-rendu échographie T2 Hadlock ClinixOS Gynéco" loading="lazy">
             </div>
+            <div class="prob-body">
+              <span class="prob-tag">Échographie 30s · Hadlock 1985</span>
+              <h3>4 modèles T1, T2 Morpho, T3 &amp; Pelvien + EPF Hadlock auto</h3>
+              <p>Tapez BIP, PC, PA, LF : le poids fœtal estimé (ex. <strong>506 g</strong>) s'affiche instantanément, la morphologie des 7 pôles se pré-remplit en 1 clic et vos clichés USB/échographe s'intègrent en grille 2 ou 4 sur l'A4.</p>
+            </div>
+          </article>
 
-            <div class="a4-mini-preview">
-              <div class="bilingual-head">
-                <div>
-                  <strong>Dr. Cabinet de Gynécologie-Obstétrique</strong><br>
-                  <span style="color:var(--text-muted);font-size:11.5px;">Échographie Obstétricale &amp; Pelvienne · N° d'Ordre</span>
-                </div>
-                <div dir="rtl" lang="ar" style="text-align:right;font-weight:700;">
-                  أخصائية في أمراض النساء والتوليد<br>
-                  <span style="font-weight:400;font-size:11.5px;color:var(--text-muted);">متابعة الحمل والتصوير بالصدى</span>
-                </div>
-              </div>
-              <p style="margin:0 0 8px;"><strong>COMPTE-RENDU D'ÉCHOGRAPHIE T2</strong> — Mme Amrani Meriem (22 SA + 3 j)</p>
-              <p style="margin:0 0 8px;color:var(--text-body);">Activité cardiaque régulière à 146 bpm. Présentation céphalique. Biométrie eutrophe (EPF Hadlock 506 g). Morphologie des 7 pôles sans anomalie visible. Placenta antérieur haut inséré, liquide amniotique normal.</p>
-              <p style="margin:0;padding:8px;background:var(--bg-slate);border-left:3px solid var(--rose);font-weight:700;">CONCLUSION : Grossesse monofœtale évolutive de 22 SA + 3 j d'aspect morphologique normal. Grille 2 ou 4 clichés locaux jointe sur A4 (zéro publicité logicielle).</p>
+          <article class="prob-card">
+            <div class="prob-media" data-zoom-src="./screens/gyneco-impression-a4-a5.jpg" data-zoom-title="Documents médicaux bilingues FR/AR A4 & A5 (Zéro Pub)">
+              <img src="./screens/gyneco-impression-a4-a5.jpg" alt="Impression A4 Écho et Ordonnance A5 bilingue FR Arabe" loading="lazy">
             </div>
-          </div>
-        </div>
+            <div class="prob-body">
+              <span class="prob-tag">Impression Bilingue FR / AR · Zéro Pub</span>
+              <h3>En-tête bilingue Français / Arabe &amp; marges A5 au millimètre</h3>
+              <p>En-tête professionnel (<span dir="rtl" lang="ar">أخصائية في أمراض النساء والتوليد</span> + N° d'Ordre), zéro mention publicitaire, numéro de série optionnel (<strong>N° 0001/2026</strong>) et curseur de marges pour vos ordonnances A5 pré-imprimées.</p>
+            </div>
+          </article>
 
-        <!-- TAB 3: Salle d'Attente Secrétaire ↔ Cabinet Médecin -->
-        <div id="tab-panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
-          <div class="lan-sync-bridge">
-            Synchronisation temps réel entre les 2 PC via câble / routeur local (LAN) — 0 connexion internet requise
-          </div>
-          <div class="mockup-grid-2">
-            <div class="mockup-card mockup-card-white">
-              <div class="mockup-card-title">
-                <span>1. Poste Secrétaire (Accueil &amp; Caisse)</span>
-                <span class="pill-tag green">Inscription en 10s</span>
-              </div>
-              <p style="font-size:13px;color:var(--text-body);margin:0 0 10px;">Saisie rapide <strong>Nom &amp; Prénom + Téléphone</strong> uniquement pour ne jamais bloquer l'accueil :</p>
-              <div class="checklist-grid">
-                <div class="checklist-item"><span><strong>01 · Mme Amrani Meriem</strong> (22 SA + 3 j)</span><span class="pill-tag rose">En consultation</span></div>
-                <div class="checklist-item"><span><strong>02 · Mme Boudiaf Sara</strong> (33 SA + 1 j)</span><span class="pill-tag">Salle d'attente</span></div>
-                <div class="checklist-item"><span><strong>03 · Mme Khelifi Nadia</strong> (Écho Pelvienne)</span><span class="pill-tag">Salle d'attente</span></div>
-                <div class="checklist-item"><span>Caisse : <strong>Écho Obstétricale T2</strong></span><span class="pill-tag green">Encaissé : 4 500 DA</span></div>
-              </div>
+          <article class="prob-card">
+            <div class="prob-media" data-zoom-src="./screens/gyneco-accueil-10s.jpg" data-zoom-title="File d'attente Secrétaire ↔ Salle d'examen Médecin en LAN">
+              <img src="./screens/gyneco-accueil-10s.jpg" alt="Salle d'attente et liaison Secrétaire Médecin ClinixOS Gynéco" loading="lazy">
             </div>
-
-            <div class="mockup-card">
-              <div class="mockup-card-title">
-                <span>2. Poste Médecin (Cabinet &amp; Confidentialité)</span>
-                <span class="pill-tag red">Cadenas Privé Actif</span>
-              </div>
-              <p style="font-size:13px;color:var(--text-body);margin:0 0 10px;">La patiente inscrite à l'accueil apparaît instantanément sur l'écran du médecin :</p>
-              <div class="checklist-grid">
-                <div class="checklist-item"><span>Dossier obstétrical, antécédents &amp; FCV</span><span class="pill-tag green">Accès Médecin seul</span></div>
-                <div class="checklist-item"><span>Notes gynécologiques / fertilité sensibles</span><span class="pill-tag red">Verrouillées côté secrétaire</span></div>
-                <div class="checklist-item"><span>Recette journalière &amp; restes à payer</span><span class="pill-tag">Temps réel</span></div>
-              </div>
+            <div class="prob-body">
+              <span class="prob-tag">2 PC LAN · Secret Médical</span>
+              <h3>Accueil Secrétaire en 10 sec ↔ Salle Médecin sans Internet</h3>
+              <p>Le <strong>Poste Secrétaire</strong> inscrit la patiente en 10 secondes (Nom, Prénom, Tél, Groupe sanguin), gère la file d'attente et la Caisse — pendant que vos notes gynécologiques et échos restent verrouillés sur le <strong>Poste Médecin</strong>.</p>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3 — Why Gynecologists Switch From Word / Old Software (3 Crisp Cards) -->
-    <section id="pourquoi-changer" data-section="3-why-switch" class="lp-section">
+    <!-- 3. WHY GYNECOLOGISTS SWITCH FROM WORD / OLD SOFTWARE -->
+    <section id="pourquoi" data-section="3" class="sec-s">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Conçu pour le terrain</span>
-          <h2 class="section-title">Pourquoi les gynécologues remplacent Word et les anciens logiciels complexes</h2>
+        <div class="sec-head">
+          <span class="sec-kicker">Pourquoi les gynécologues changent</span>
+          <h2 class="sec-h2">Fini Word, les coupures Internet et <span class="rose">les abonnements à vie</span></h2>
+          <p class="sec-sub">Conçu sur l'architecture ClinixOS éprouvée en Algérie, sans dépendance cloud ni frais cachés.</p>
         </div>
 
         <div class="cards-3">
-          <article class="reason-card">
-            <span class="reason-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <h3 class="reason-title">Fini les comptes-rendus Word retapés entre deux patientes</h3>
-            <p class="reason-text">Modèles structurés T1, T2 Morphologique, T3 Croissance et Écho Pelvienne avec calcul automatique EPF Hadlock, plus ordonnances A5 avec vos favoris gynécologiques en 30 secondes.</p>
+          <article class="why-card">
+            <div class="why-ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Stop aux comptes-rendus Word retapés entre deux patientes</h3>
+            <p>Modèles obstétricaux T1, T2, T3 &amp; Pelvien prêts à l'emploi, Hadlock EPF calculé tout seul, 3 certificats en 1 clic (Grossesse, Arrêt de travail, Orientation Maternité) et ordonnances A5 bilingues en 30 secondes.</p>
+            <span class="why-badge">Gain réel : 1h à 1h30 / jour</span>
           </article>
 
-          <article class="reason-card">
-            <span class="reason-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            </span>
-            <h3 class="reason-title">Confidentialité absolue des dossiers &amp; clichés d'échographie</h3>
-            <p class="reason-text">Zéro risque de fuite cloud : tous vos dossiers obstétricaux, notes privées et clichés restent stockés localement dans votre cabinet, conformément à la <strong>Loi algérienne 18-07</strong>.</p>
+          <article class="why-card">
+            <div class="why-ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+            </div>
+            <h3>Confidentialité absolue des dossiers &amp; clichés (Loi 18-07)</h3>
+            <p>Aucun dossier patiente ni cliché d'échographie ne quitte votre cabinet. Base SQLite locale avec sauvegarde chiffrée AES-256 en 1 clic sur clé USB et verrouillage des notes cliniques côté secrétaire.</p>
+            <span class="why-badge">0 risque de fuite Cloud</span>
           </article>
 
-          <article class="reason-card">
-            <span class="reason-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-            </span>
-            <h3 class="reason-title">Payez une seule fois, propriétaire à vie</h3>
-            <p class="reason-text">Zéro abonnement mensuel ou annuel (0 DA/mois). Fonctionne sans ralentissement même pendant les coupures d'internet, compatible <strong>Windows 7, 8, 10 et 11</strong>.</p>
+          <article class="why-card">
+            <div class="why-ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>Payez une seule fois, compatible Windows 7, 8, 10 et 11</h3>
+            <p>Zéro abonnement mensuel, zéro blocage lors des coupures ADSL/4G. La clé USB contient à la fois la version Windows 10/11 et la version dédiée Windows 7 / 8.1 pour votre PC d'échographie ou du secrétariat.</p>
+            <span class="why-badge">Propriétaire à vie · 0 DA/mois</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4 — Offer & Transparent Pricing Box -->
-    <section id="offre" data-section="4-offer-pricing" class="lp-section bg-slate">
+    <!-- 4. 2-PC ARCHITECTURE + TRANSPARENT OFFER & PRICING BOX -->
+    <section id="offre" data-section="4" class="sec-w">
       <div class="container">
-        <div class="section-header" style="margin-left:auto;margin-right:auto;text-align:center;">
-          <span class="section-eyebrow">Offre Clé en Main</span>
-          <h2 class="section-title">Un tarif unique et transparent pour équiper tout votre cabinet</h2>
-          <p class="section-desc">Aucun frais caché, aucun renouvellement annuel, paiement main à main à la réception de votre Clé USB.</p>
-        </div>
+        <div class="offer-split">
+          <div>
+            <span class="sec-kicker">Architecture Cabinet 2 PC</span>
+            <h2 class="sec-h2" style="text-align:left">Poste Médecin + Poste Secrétaire synchronisés <span class="accent">sans Internet</span>.</h2>
+            <p class="sec-sub" style="text-align:left;margin-top:8px">Les deux ordinateurs communiquent directement sur votre routeur ou câble réseau local, même si l'ADSL ou la fibre est coupée.</p>
 
-        <div class="pricing-box">
-          <div class="pricing-top">
-            <div>
-              <span class="pill-tag rose">Pack Cabinet Complet · 2 Postes Inclus</span>
-              <h3 class="pack-title"><span data-brand="productName">ClinixOS Gynéco</span> — Pack Cabinet 2 PC</h3>
-              <p class="pack-seats" data-brand="seatsLabel">1 Poste Médecin + 1 Poste Secrétaire</p>
+            <div class="pc-stack">
+              <div class="pc-card">
+                <div class="pc-ico rose">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <div>
+                  <h3>Poste 1 : Poste Médecin (Salle d'examen &amp; Écho)</h3>
+                  <p>Dossier obstétrical complet (SA/DPA, alertes Rh-, HTA, bilan DZ), comptes-rendus T1/T2/T3 &amp; Pelvien avec EPF Hadlock et clichés, dossier femme/DIU/FCV/fertilité, ordonnances A5, certificats et recettes.</p>
+                </div>
+              </div>
+
+              <div class="pc-card">
+                <div class="pc-ico">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                </div>
+                <div>
+                  <h3>Poste 2 : Poste Secrétaire (Accueil 10s &amp; Caisse)</h3>
+                  <p>Inscription rapide en 10 secondes, salle d'attente temps réel, planning des RDV et encaissements / versements par acte — <strong>sans aucun accès à vos notes gynécologiques ou comptes-rendus privés</strong>.</p>
+                </div>
+              </div>
             </div>
-            <div class="price-block">
-              <div class="price-amount" data-brand="priceFormatted">24 900 DA</div>
-              <div class="price-caption">Paiement unique à vie · 0 DA/mois</div>
-            </div>
-          </div>
 
-          <ul class="offer-list">
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Clé USB d'installation officielle</strong> (versions Windows 7/8 et Windows 10/11 incluses)</span>
-            </li>
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Licence définitive à vie pour 2 PC</strong> en réseau local (0 DA/mois, 0 renouvellement)</span>
-            </li>
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Personnalisation de votre en-tête bilingue Français / Arabe</strong> + calibrage marges A5 pré-imprimées</span>
-            </li>
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span>Installation et configuration réseau à distance via <strong>AnyDesk offerte</strong></span>
-            </li>
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Garantie Satisfait ou Remboursé 15 jours</strong> (remboursement rapide via <strong>BaridiMob / CCP</strong>)</span>
-            </li>
-            <li>
-              <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Livraison Express 48h dans les 58 wilayas</strong> (Paiement à la livraison — main à main)</span>
-            </li>
-          </ul>
-
-          <div class="pricing-actions">
-            <a href="#commander" class="btn btn-primary">Commander mon Pack Cabinet 2 PC (<span data-brand="priceFormatted">24 900 DA</span>)</a>
-            <a href="./demo/" class="btn btn-secondary">Essayer la Démo Interactive</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5 — Short FAQ (4 Real Doctor Objections Only) -->
-    <section id="faq" data-section="5-faq" class="lp-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Questions Fréquentes</span>
-          <h2 class="section-title">Réponses claires aux 4 questions techniques des médecins</h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1">
-              <span>1. Est-ce que la synchronisation Médecin ↔ Secrétaire fonctionne vraiment sans internet ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-1" class="faq-answer">
-              Oui, à 100 %. Les deux ordinateurs communiquent directement via votre câble réseau ou votre routeur/switch local (LAN) à l'intérieur du cabinet. Même en cas de coupure totale d'ADSL ou de fibre, la salle d'attente, les dossiers et la caisse restent synchronisés à la seconde près.
+            <div class="win11" style="margin-top:18px">
+              <div class="win11-bar">
+                <div class="win11-title">
+                  <img src="./favicon.png" alt="" width="15" height="15">
+                  <span>Tableau de bord ClinixOS Gynéco — Recettes du jour &amp; Rappels</span>
+                </div>
+                <span class="win11-pill">Vue Médecin</span>
+              </div>
+              <div class="win11-stage" data-zoom-src="./screens/gyneco-dashboard.jpg" data-zoom-title="Tableau de bord ClinixOS Gynéco">
+                <img src="./screens/gyneco-dashboard.jpg" alt="Tableau de bord ClinixOS Gynéco" loading="lazy">
+              </div>
             </div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-              <span>2. Puis-je adapter les modèles d'échographie et les marges pour mes ordonnances A5 pré-imprimées ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-2" class="faq-answer" hidden>
-              Oui. Tous les modèles d'échographie (T1, T2, T3, Pelvienne) sont 100 % modifiables. Pour vos ordonnances A5, vous pouvez soit imprimer l'en-tête bilingue Français / Arabe complet, soit régler le curseur de marges haut/bas au millimètre près pour vos blocs pré-imprimés, avec numéro de série optionnel (<code>N° 0001/2026</code>).
+          <!-- DARK CLINIXOS TRANSPARENT PRICING BOX -->
+          <aside class="dark-offer">
+            <span class="dark-tag">Pack Cabinet 2 PC · Tarif Transparent</span>
+            <div class="dark-price-row num">
+              <span class="dark-price" data-brand="priceFormatted">24 900 DA</span>
+              <span class="dark-old">45 000 DA</span>
             </div>
-          </div>
+            <p style="margin:0;font-size:13.5px;color:#CBD5E1">Paiement unique à la livraison · <strong>0 DA/mois</strong> · Licence à vie</p>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-              <span>3. Mon PC relié à l'échographe ou celui de la secrétaire est sous Windows 7 — est-ce compatible ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-3" class="faq-answer" hidden>
-              Oui. La Clé USB contient nativement l'installeur dédié Windows 7 / 8 ainsi que la version Windows 10 / 11. Les deux systèmes peuvent même cohabiter sur le même réseau local entre l'accueil et le bureau du médecin.
-            </div>
-          </div>
+            <ul class="dark-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span><strong>Licence définitive 2 PC</strong> (1 Poste Médecin + 1 Poste Secrétaire en LAN)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span><strong>Clé USB officielle livrée en 48h Express</strong> (installateurs Windows 7/8 et Windows 10/11 inclus)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span><strong>Personnalisation offerte</strong> de votre en-tête bilingue FR/AR + marges A5 pré-imprimées</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span><strong>Installation à distance AnyDesk offerte</strong> (mise en réseau des 2 PC incluse)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span><strong>Garantie Satisfait ou Remboursé 15 jours</strong> (remboursement rapide via BaridiMob / CCP)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+                <span>Support direct Algérie : <strong class="num" data-brand="supportPhone">0558 495 780</strong></span>
+              </li>
+            </ul>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-              <span>4. Comment se passent l'installation et la garantie 15 jours ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-4" class="faq-answer" hidden>
-              Votre Clé USB est livrée en 48h avec paiement à la livraison. Dès réception, notre technicien réalise avec vous la mise en service des 2 PC et le calibrage de votre imprimante sur AnyDesk (support direct au <strong data-brand="supportPhone">0558 495 780</strong>). Vous bénéficiez de 15 jours d'essai réel au cabinet, couvert par un remboursement intégral via BaridiMob ou CCP sur simple demande.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6 — Frictionless COD Checkout Form (#commander) -->
-    <section id="commander" data-section="6-cod-checkout" class="lp-section bg-slate">
-      <div class="container checkout-wrapper">
-        <div>
-          <span class="section-eyebrow">Commande Directe · Paiement à la Livraison</span>
-          <h2 class="section-title">Recevez votre Clé USB <span data-brand="productName">ClinixOS Gynéco</span> en 48h</h2>
-          <p class="section-desc" style="margin-bottom:20px;">Remplissez ces 4 champs en 20 secondes. Notre chargé d'accompagnement médical vous appelle depuis le <strong data-brand="supportPhone">0558 495 780</strong> pour confirmer l'expédition.</p>
-
-          <div class="summary-side">
-            <div class="summary-row">
-              <span>Édition</span>
-              <strong data-brand="productName">ClinixOS Gynéco</strong>
-            </div>
-            <div class="summary-row">
-              <span>Postes inclus</span>
-              <strong data-brand="seatsLabel">1 Poste Médecin + 1 Poste Secrétaire</strong>
-            </div>
-            <div class="summary-row">
-              <span>Support &amp; Mise en service</span>
-              <strong>Clé USB + AnyDesk offert</strong>
-            </div>
-            <div class="summary-row">
-              <span>Garantie cabinet</span>
-              <strong>15 Jours (BaridiMob / CCP)</strong>
-            </div>
-            <div class="summary-row">
-              <span>Total à la livraison (0 abonnement)</span>
-              <strong class="tabular" style="font-size:19px;color:var(--rose);" data-brand="priceFormatted">24 900 DA</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="checkout-card">
-          <form id="cod-order-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="order-name">Nom complet (Dr.)</label>
-              <input
-                type="text"
-                id="order-name"
-                name="name"
-                class="form-control"
-                placeholder="Ex : Dr. Benali Nadia"
-                autocomplete="name"
-                required
-              >
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="order-phone">Numéro de téléphone (WhatsApp / Appel)</label>
-              <input
-                type="tel"
-                id="order-phone"
-                name="phone"
-                class="form-control tabular"
-                placeholder="Ex : 0551 42 88 19"
-                autocomplete="tel"
-                inputmode="tel"
-                required
-              >
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="order-wilaya">Wilaya</label>
-              <select id="order-wilaya" name="wilaya" class="form-control" required>
-                <option value="" disabled selected>Sélectionnez votre wilaya (58 wilayas)</option>
-                <option value="01 - Adrar">01 - Adrar</option>
-                <option value="02 - Chlef">02 - Chlef</option>
-                <option value="03 - Laghouat">03 - Laghouat</option>
-                <option value="04 - Oum El Bouaghi">04 - Oum El Bouaghi</option>
-                <option value="05 - Batna">05 - Batna</option>
-                <option value="06 - Béjaïa">06 - Béjaïa</option>
-                <option value="07 - Biskra">07 - Biskra</option>
-                <option value="08 - Béchar">08 - Béchar</option>
-                <option value="09 - Blida">09 - Blida</option>
-                <option value="10 - Bouira">10 - Bouira</option>
-                <option value="11 - Tamanrasset">11 - Tamanrasset</option>
-                <option value="12 - Tébessa">12 - Tébessa</option>
-                <option value="13 - Tlemcen">13 - Tlemcen</option>
-                <option value="14 - Tiaret">14 - Tiaret</option>
-                <option value="15 - Tizi Ouzou">15 - Tizi Ouzou</option>
-                <option value="16 - Alger">16 - Alger</option>
-                <option value="17 - Djelfa">17 - Djelfa</option>
-                <option value="18 - Jijel">18 - Jijel</option>
-                <option value="19 - Sétif">19 - Sétif</option>
-                <option value="20 - Saïda">20 - Saïda</option>
-                <option value="21 - Skikda">21 - Skikda</option>
-                <option value="22 - Sidi Bel Abbès">22 - Sidi Bel Abbès</option>
-                <option value="23 - Annaba">23 - Annaba</option>
-                <option value="24 - Guelma">24 - Guelma</option>
-                <option value="25 - Constantine">25 - Constantine</option>
-                <option value="26 - Médéa">26 - Médéa</option>
-                <option value="27 - Mostaganem">27 - Mostaganem</option>
-                <option value="28 - M'Sila">28 - M'Sila</option>
-                <option value="29 - Mascara">29 - Mascara</option>
-                <option value="30 - Ouargla">30 - Ouargla</option>
-                <option value="31 - Oran">31 - Oran</option>
-                <option value="32 - El Bayadh">32 - El Bayadh</option>
-                <option value="33 - Illizi">33 - Illizi</option>
-                <option value="34 - Bordj Bou Arréridj">34 - Bordj Bou Arréridj</option>
-                <option value="35 - Boumerdès">35 - Boumerdès</option>
-                <option value="36 - El Tarf">36 - El Tarf</option>
-                <option value="37 - Tindouf">37 - Tindouf</option>
-                <option value="38 - Tissemsilt">38 - Tissemsilt</option>
-                <option value="39 - El Oued">39 - El Oued</option>
-                <option value="40 - Khenchela">40 - Khenchela</option>
-                <option value="41 - Souk Ahras">41 - Souk Ahras</option>
-                <option value="42 - Tipaza">42 - Tipaza</option>
-                <option value="43 - Mila">43 - Mila</option>
-                <option value="44 - Aïn Defla">44 - Aïn Defla</option>
-                <option value="45 - Naâma">45 - Naâma</option>
-                <option value="46 - Aïn Témouchent">46 - Aïn Témouchent</option>
-                <option value="47 - Ghardaïa">47 - Ghardaïa</option>
-                <option value="48 - Relizane">48 - Relizane</option>
-                <option value="49 - Timimoun">49 - Timimoun</option>
-                <option value="50 - Bordj Badji Mokhtar">50 - Bordj Badji Mokhtar</option>
-                <option value="51 - Ouled Djellal">51 - Ouled Djellal</option>
-                <option value="52 - Béni Abbès">52 - Béni Abbès</option>
-                <option value="53 - In Salah">53 - In Salah</option>
-                <option value="54 - In Guezzam">54 - In Guezzam</option>
-                <option value="55 - Touggourt">55 - Touggourt</option>
-                <option value="56 - Djanet">56 - Djanet</option>
-                <option value="57 - El M'Ghair">57 - El M'Ghair</option>
-                <option value="58 - El Meniaa">58 - El Meniaa</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="order-delivery">Livraison</label>
-              <select id="order-delivery" name="delivery" class="form-control" required>
-                <option value="À domicile (48h Express)" selected>À domicile (48h Express)</option>
-                <option value="Stop-Desk / Bureau de livraison (48h Express)">Stop-Desk / Bureau de livraison (48h Express)</option>
-              </select>
-            </div>
-
-            <div id="order-error" class="form-error" role="alert" hidden></div>
-
-            <button type="submit" id="order-submit-btn" class="btn btn-primary submit-btn">
-              Valider ma commande sur Clé USB (<span data-brand="priceFormatted">24 900 DA</span>)
-            </button>
-
-            <div class="wa-fallback-wrap">
-              <a
-                href="https://wa.me/213558495780"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-brand-whatsapp
-                class="btn btn-whatsapp wa-fallback-btn"
-              >
-                Commander ou poser une question sur WhatsApp (<span data-brand="supportPhone">0558 495 780</span>)
-              </a>
-            </div>
-
-            <p class="cod-reassurance">
-              Aucun prépaiement en ligne · Paiement à la livraison après réception du colis · Garantie 15 jours.
-            </p>
-          </form>
-
-          <!-- Instant Order Confirmation Screen -->
-          <div id="order-confirmation" class="order-confirm-box" aria-live="polite" hidden>
-            <span class="confirm-badge">✓ Demande enregistrée avec succès</span>
-            <h3 style="margin:0 0 8px;font-size:21px;">Merci <span id="conf-name">Docteur</span>, votre Clé USB est réservée.</h3>
-            <p style="margin:0;color:var(--text-body);font-size:14.5px;">
-              Notre équipe vous contacte très rapidement depuis le <strong data-brand="supportPhone">0558 495 780</strong> pour valider l'adresse exacte d'expédition et préparer votre en-tête bilingue.
-            </p>
-
-            <div class="confirm-summary">
-              <div><strong>Produit :</strong> <span data-brand="productName">ClinixOS Gynéco</span> (Pack Cabinet 2 PC)</div>
-              <div><strong>Téléphone :</strong> <span id="conf-phone">—</span></div>
-              <div><strong>Wilaya :</strong> <span id="conf-wilaya">—</span></div>
-              <div><strong>Mode de livraison :</strong> <span id="conf-delivery">—</span></div>
-              <div><strong>Montant à la livraison :</strong> <strong style="color:var(--rose);" data-brand="priceFormatted">24 900 DA</strong></div>
-            </div>
-
-            <a
-              id="conf-whatsapp-btn"
-              href="https://wa.me/213558495780"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-whatsapp submit-btn"
-              style="background:#15803D;color:#FFFFFF;border-color:#15803D;"
-            >
-              Confirmation Directe WhatsApp (<span data-brand="supportPhone">0558 495 780</span>) →
+            <a href="#commander" class="btn-dark-cta">
+              Commander sur Clé USB (<span data-brand="priceFormatted">24 900 DA</span>) →
             </a>
+            <p style="margin:10px 0 0;text-align:center;font-size:12px;color:#94A3B8">0 DA d'avance — vous payez en espèces uniquement à la réception.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-            <button
-              type="button"
-              id="order-reset-btn"
-              class="btn btn-secondary"
-              style="width:100%;margin-top:10px;font-size:14px;"
-            >
-              Modifier les informations de livraison
-            </button>
+    <!-- 5. SHORT FAQ (4 REAL DOCTOR OBJECTIONS ONLY) -->
+    <section id="faq" data-section="5" class="sec-s">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">Questions fréquentes des médecins</span>
+          <h2 class="sec-h2">4 réponses directes avant de commander</h2>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faq-ans-1">
+                <span>La synchronisation Médecin ↔ Secrétaire fonctionne-t-elle vraiment sans Internet ?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="faq-ans-1" class="faq-ans">
+                <strong>Oui, à 100 %.</strong> Les deux PC communiquent directement via le Wi-Fi local ou le câble de votre routeur de cabinet. Même si l'ADSL, la fibre ou la 4G est totalement coupée, la secrétaire inscrit les patientes en 10 secondes et les dossiers s'ouvrent instantanément dans votre salle d'examen.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-ans-2">
+                <span>Puis-je adapter les modèles d'échographie et mes ordonnances A5 pré-imprimées ?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="faq-ans-2" class="faq-ans" hidden>
+                <strong>Oui, intégralement.</strong> Dans <em>Paramètres → Impression</em>, un curseur millimétrique règle la marge haute et basse pour tomber au millimètre près sur votre papier pré-imprimé, avec option de numéro de série automatique (ex. <code>N° 0001/2026</code>). Tous les comptes-rendus T1/T2/T3/Pelvien sont modifiables librement.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-ans-3">
+                <span>Mon PC d'échographie ou celui de la secrétaire est sous Windows 7 — est-ce compatible ?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="faq-ans-3" class="faq-ans" hidden>
+                <strong>Oui.</strong> ClinixOS Gynéco est compatible <strong>Windows 7, 8, 8.1, 10 et 11</strong>. Les deux installateurs dédiés sont fournis directement sur votre Clé USB afin d'équiper aussi bien un poste récent qu'un poste plus ancien sans ralentissement.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-ans-4">
+                <span>Comment se passent l'installation et la garantie 15 jours ?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="faq-ans-4" class="faq-ans" hidden>
+                Dès réception de votre Clé USB en 48h (paiement en espèces à la livraison), notre technicien (<strong class="num" data-brand="supportPhone">0558 495 780</strong>) se connecte gratuitement via <strong>AnyDesk</strong> pour installer vos 2 PC, configurer votre en-tête bilingue FR/AR et calibrer votre imprimante A5/A4. Si le logiciel ne vous convient pas sous <strong>15 jours</strong>, vous êtes remboursé intégralement par <strong>BaridiMob ou CCP</strong>.
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FRICTIONLESS COD CHECKOUT FORM (#commander — Exact ClinixOS Conversion Section) -->
+    <section id="commander" data-section="6" class="sec-w">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker" style="background:#1D4ED8;color:#FFFFFF;border-color:#1D4ED8">Commande en 30 secondes · 0 DA d'avance</span>
+          <h2 class="sec-h2">Recevez votre Clé USB <span class="accent">sans payer en ligne</span></h2>
+          <p class="sec-sub">Remplissez ces 4 informations. Nous confirmons par téléphone / WhatsApp avant expédition 48h dans les 58 wilayas. Vous payez à la livraison.</p>
+        </div>
+
+        <div class="cod-steps-4">
+          <div class="cod-step"><strong>1. Confirmation rapide</strong>Appel / WhatsApp depuis le 0558 495 780 avant envoi.</div>
+          <div class="cod-step"><strong>2. Livraison 48h Express</strong>À domicile au cabinet ou Stop-Desk (58 wilayas).</div>
+          <div class="cod-step"><strong>3. Paiement à réception</strong>Vous vérifiez votre Clé USB + carte licence avant de payer.</div>
+          <div class="cod-step"><strong>4. AnyDesk + 15j BaridiMob</strong>Installation 2 PC offerte &amp; garantie 15 jours remboursée.</div>
+        </div>
+
+        <!-- Real Verified ClinixOS Ecosystem Proof (Same as Optique & Derma) -->
+        <div class="proof-eco">
+          <div class="proof-eco-item">
+            <div class="proof-eco-stars">★★★★★ Retour praticien vérifié (Écosystème ClinixOS Algérie)</div>
+            <p class="proof-eco-txt">« Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. Le logiciel est impeccable. » — <strong>Dr. Blaha Abderrahmane</strong></p>
+          </div>
+          <div class="proof-eco-item">
+            <div class="proof-eco-stars">★★★★★ Prise en main &amp; accompagnement technique</div>
+            <p class="proof-eco-txt">« Très facile à prendre en main, très intuitif… L'équipe est professionnelle, ils ont même récupéré ma base de mon ancien logiciel. » — <strong>Ayoub Khelil, Utilisateur ClinixOS</strong></p>
+          </div>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="order-card">
+            <form id="cod-order-form" novalidate>
+              <div id="order-error" class="form-err" role="alert" hidden></div>
+
+              <div class="field-group">
+                <label class="field-label" for="order-name">Nom complet (Dr.) *</label>
+                <input id="order-name" name="name" type="text" class="field-control" placeholder="Ex : Dr. Benkhaled Nadia" autocomplete="name" required>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="order-phone">Numéro de téléphone (WhatsApp / Appel) *</label>
+                <input id="order-phone" name="phone" type="tel" class="field-control num" placeholder="Ex : 0551 42 88 19" autocomplete="tel" inputmode="tel" required>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="order-wilaya">Wilaya (58 wilayas) *</label>
+                <select id="order-wilaya" name="wilaya" class="field-control" required>
+                  <option value="">Sélectionnez votre wilaya…</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="order-delivery">Mode de livraison *</label>
+                <select id="order-delivery" name="delivery" class="field-control" required>
+                  <option value="À domicile (48h Express)">À domicile / Au cabinet (48h Express)</option>
+                  <option value="Stop-Desk (48h Express)">Stop-Desk / Bureau de livraison (48h Express)</option>
+                </select>
+              </div>
+
+              <button id="order-submit-btn" type="submit" class="btn-submit num">
+                Valider ma commande sur Clé USB (<span data-brand="priceFormatted">24 900 DA</span>)
+              </button>
+
+              <a href="https://wa.me/213558495780" data-brand-whatsapp class="btn-wa-direct" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.16 1.6 5.97L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.88z"/></svg>
+                <span>Commander ou poser une question sur WhatsApp (<span class="num" data-brand="supportPhone">0558 495 780</span>)</span>
+              </a>
+            </form>
+
+            <!-- Instant Confirmation State -->
+            <div id="order-confirmation" class="conf-box" hidden>
+              <h3>✓ Commande enregistrée avec succès</h3>
+              <p style="margin:0;font-size:14px;color:#1E293B">Merci Docteur ! Notre équipe vous appelle sous peu depuis le <strong class="num" data-brand="supportPhone">0558 495 780</strong> pour confirmer l'expédition 48h Express.</p>
+              <div class="conf-summary">
+                <div><strong>Médecin :</strong> <span id="conf-name"></span></div>
+                <div><strong>Téléphone :</strong> <span id="conf-phone" class="num"></span></div>
+                <div><strong>Wilaya :</strong> <span id="conf-wilaya"></span></div>
+                <div><strong>Livraison :</strong> <span id="conf-delivery"></span></div>
+                <div><strong>Montant à la livraison :</strong> <span class="num" data-brand="priceFormatted">24 900 DA</span> (Pack Cabinet 2 PC)</div>
+              </div>
+              <a id="conf-whatsapp-btn" href="https://wa.me/213558495780" class="btn-wa-direct" target="_blank" rel="noopener">
+                Confirmer immédiatement sur WhatsApp (0558 495 780)
+              </a>
+              <button id="order-reset-btn" type="button" style="margin-top:10px;background:transparent;border:0;color:#475569;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline">
+                Modifier ma commande
+              </button>
+            </div>
+          </div>
+
+          <!-- STICKY RECAP CARD -->
+          <aside class="recap-card">
+            <div class="recap-img">
+              <img src="./screens/gyneco-obstetrique.jpg" alt="Aperçu réel ClinixOS Gynéco" loading="lazy">
+            </div>
+            <div style="font-size:15.5px;font-weight:800;color:#0F172A;margin-bottom:4px">Pack Cabinet ClinixOS Gynéco (2 PC)</div>
+            <div style="font-size:12.5px;color:#475569;margin-bottom:12px">Clé USB officielle (Win 7/8/10/11) + Carte licence définitive à vie</div>
+
+            <div class="recap-row"><span>Postes inclus</span><strong>1 Médecin + 1 Secrétaire</strong></div>
+            <div class="recap-row"><span>Abonnement mensuel</span><strong style="color:#047857">0 DA / mois (à vie)</strong></div>
+            <div class="recap-row"><span>Installation AnyDesk + En-tête FR/AR</span><strong style="color:#047857">Offerte</strong></div>
+            <div class="recap-row"><span>Livraison 48h (58 wilayas)</span><strong>Paiement à la livraison</strong></div>
+            <div class="recap-row"><span>Garantie satisfait ou remboursé</span><strong>15 jours (BaridiMob / CCP)</strong></div>
+            <div class="recap-total">
+              <span>Total à la livraison</span>
+              <span class="val num" data-brand="priceFormatted">24 900 DA</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong data-brand="productName">ClinixOS Gynéco</strong> · Logiciel Médical Hors-Ligne (Conforme Loi 18-07) · Licence à vie 2 PC
+    <div class="container footer-in">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="footer-logo-box">
+          <img src="./logo-clinixos.png" alt="ClinixOS">
+          <span class="ed-pill">Gynéco</span>
+        </span>
+        <span>Logiciel médical 100 % hors-ligne · Conforme Loi 18-07 (Algérie)</span>
       </div>
-      <div class="tabular">
-        Support &amp; Installation AnyDesk : <a href="tel:+213558495780" data-brand-tel style="font-weight:700;color:var(--text-main);" data-brand="supportPhone">0558 495 780</a> · <a href="./demo/" style="color:var(--rose);font-weight:700;">Démo Interactive</a>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <a href="./demo/" style="color:#E2E8F0;font-weight:600">Démo Interactive</a>
+        <a href="./legal.html" style="color:#CBD5E1">Mentions légales</a>
+        <a href="tel:+213558495780" data-brand-tel class="num" style="color:#FFFFFF;font-weight:700">0558 495 780</a>
       </div>
     </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/213558495780" data-brand-whatsapp class="wa-float" target="_blank" rel="noopener" aria-label="Contacter ClinixOS Gynéco sur WhatsApp">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.16 1.6 5.97L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42z"/></svg>
+    <span class="wa-float-lbl num">0558 495 780</span>
+  </a>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky-mob-cta">
+    <a href="./demo/" class="s-demo">Démo 15s</a>
+    <a href="#commander" class="s-cmd num">Commander · 24 900 DA</a>
+  </div>
+
+  <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Aperçu agrandi" hidden>
+    <div class="modal-bar">
+      <span id="lightbox-title">Capture réelle ClinixOS Gynéco</span>
+      <button type="button" id="lightbox-close" class="modal-close">Fermer ✕</button>
+    </div>
+    <div class="modal-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Capture agrandie ClinixOS Gynéco">
+    </div>
+  </div>
+
+  <!-- 31s VIDEO DEMO MODAL -->
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Vidéo démo ClinixOS Gynéco" hidden>
+    <div class="modal-bar">
+      <span>Démonstration Vidéo — ClinixOS Gynéco (31 secondes · avec son)</span>
+      <button type="button" id="video-close" class="modal-close">Fermer ✕</button>
+    </div>
+    <div class="modal-stage">
+      <video id="demo-video-el" controls playsinline preload="none" poster="./screens/gyneco-obstetrique.jpg">
+        <source src="./ads/gyneco-demo-short-9x16.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
   <script src="./brand-config.js"></script>
   <script>
     (function () {
-      'use strict';
-
       var brand = window.CLINIX_GYNECO_BRAND || {
         productName: 'ClinixOS Gynéco',
         priceDa: 24900,
         priceFormatted: '24 900 DA',
         supportPhone: '0558 495 780',
+        supportPhoneE164: '+213558495780',
         whatsappUrl: 'https://wa.me/213558495780',
-        orderEndpoint:
-          'https://script.google.com/macros/s/AKfycbzvjQ9Yjm-oIrKqz1Ii1-XiCvNATamySYDrSEk1Pc0XEcdCBSXVmcVzgD-YoykESeS35w/exec',
+        orderEndpoint: 'https://script.google.com/macros/s/AKfycbzvjQ9Yjm-oIrKqz1Ii1-XiCvNATamySYDrSEk1Pc0XEcdCBSXVmcVzgD-YoykESeS35w/exec'
       };
 
-      if (typeof brand.hydrateDom === 'function') {
-        brand.hydrateDom(document);
+      if (typeof window.hydrateGynecoBrand === 'function') {
+        window.hydrateGynecoBrand();
       }
 
-      // ── Interactive Section 2 Proof Tabs ──
-      var tabButtons = Array.prototype.slice.call(
-        document.querySelectorAll('[role="tab"]')
-      );
-      var tabPanels = Array.prototype.slice.call(
-        document.querySelectorAll('[role="tabpanel"]')
-      );
-
-      function activateTab(btn) {
-        var targetId = btn.getAttribute('aria-controls');
-        tabButtons.forEach(function (b) {
-          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-        });
-        tabPanels.forEach(function (panel) {
-          if (panel.id === targetId) {
-            panel.removeAttribute('hidden');
-          } else {
-            panel.setAttribute('hidden', '');
-          }
+      // ── Complete 58 Algerian Wilayas ──
+      var WILAYAS = [
+        '01 - Adrar','02 - Chlef','03 - Laghouat','04 - Oum El Bouaghi','05 - Batna','06 - Béjaïa',
+        '07 - Biskra','08 - Béchar','09 - Blida','10 - Bouira','11 - Tamanrasset','12 - Tébessa',
+        '13 - Tlemcen','14 - Tiaret','15 - Tizi Ouzou','16 - Alger','17 - Djelfa','18 - Jijel',
+        '19 - Sétif','20 - Saïda','21 - Skikda','22 - Sidi Bel Abbès','23 - Annaba','24 - Guelma',
+        '25 - Constantine','26 - Médéa','27 - Mostaganem','28 - M\'Sila','29 - Mascara','30 - Ouargla',
+        '31 - Oran','32 - El Bayadh','33 - Illizi','34 - Bordj Bou Arréridj','35 - Boumerdès','36 - El Tarf',
+        '37 - Tindouf','38 - Tissemsilt','39 - El Oued','40 - Khenchela','41 - Souk Ahras','42 - Tipaza',
+        '43 - Mila','44 - Aïn Defla','45 - Naâma','46 - Aïn Témouchent','47 - Ghardaïa','48 - Relizane',
+        '49 - Timimoun','50 - Bordj Badji Mokhtar','51 - Ouled Djellal','52 - Béni Abbès','53 - In Salah',
+        '54 - In Guezzam','55 - Touggourt','56 - Djanet','57 - El M\'Ghair','58 - El Meniaa'
+      ];
+      var wilayaEl = document.getElementById('order-wilaya');
+      if (wilayaEl) {
+        WILAYAS.forEach(function (w) {
+          var opt = document.createElement('option');
+          opt.value = w;
+          opt.textContent = w;
+          wilayaEl.appendChild(opt);
         });
       }
 
-      tabButtons.forEach(function (btn) {
+      // ── Interactive Win11 Screenshot Gallery ──
+      var galView = document.getElementById('gal-view');
+      var galTitle = document.getElementById('gal-title');
+      var galCaption = document.getElementById('gal-caption');
+      var galCount = document.getElementById('gal-count');
+      var galLive = document.getElementById('gal-live');
+      var galStageWrap = document.getElementById('gal-stage-wrap');
+      var thumbs = document.querySelectorAll('.gal-thumb');
+      thumbs.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activateTab(btn);
+          thumbs.forEach(function (t) { t.classList.remove('active'); });
+          btn.classList.add('active');
+          var img = btn.getAttribute('data-img');
+          var title = btn.getAttribute('data-title');
+          var cap = btn.getAttribute('data-caption');
+          var idx = btn.getAttribute('data-idx');
+          var tab = btn.getAttribute('data-tab') || 'obstetrique';
+          if (galView) { galView.src = img; galView.alt = title; }
+          if (galTitle) galTitle.textContent = title;
+          if (galCaption) galCaption.textContent = cap;
+          if (galCount) galCount.textContent = idx + ' / 6';
+          if (galLive) galLive.href = './demo/?tab=' + encodeURIComponent(tab);
+          if (galStageWrap) {
+            galStageWrap.setAttribute('data-zoom-src', img);
+            galStageWrap.setAttribute('data-zoom-title', title);
+          }
         });
       });
 
-      // ── Interactive Section 5 FAQ Accordion ──
-      var faqButtons = Array.prototype.slice.call(
-        document.querySelectorAll('.faq-question')
-      );
-      faqButtons.forEach(function (btn) {
+      // ── Fullscreen Zoom Lightbox ──
+      var lbModal = document.getElementById('lightbox-modal');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbTitle = document.getElementById('lightbox-title');
+      var lbClose = document.getElementById('lightbox-close');
+      document.querySelectorAll('[data-zoom-src]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var src = el.getAttribute('data-zoom-src');
+          var title = el.getAttribute('data-zoom-title') || 'ClinixOS Gynéco';
+          if (lbImg) lbImg.src = src;
+          if (lbTitle) lbTitle.textContent = title;
+          if (lbModal) lbModal.removeAttribute('hidden');
+        });
+      });
+      function closeLb() { if (lbModal) lbModal.setAttribute('hidden', ''); }
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      if (lbModal) lbModal.addEventListener('click', function (e) { if (e.target === lbModal || e.target.id === 'lightbox-stage') closeLb(); });
+
+      // ── 31s Video Demo Modal ──
+      var vidBtn = document.getElementById('open-video-btn');
+      var vidModal = document.getElementById('video-modal');
+      var vidClose = document.getElementById('video-close');
+      var vidEl = document.getElementById('demo-video-el');
+      function closeVid() {
+        if (vidEl) { try { vidEl.pause(); } catch(_e){} }
+        if (vidModal) vidModal.setAttribute('hidden', '');
+      }
+      if (vidBtn && vidModal) {
+        vidBtn.addEventListener('click', function () {
+          vidModal.removeAttribute('hidden');
+          if (vidEl) { try { vidEl.currentTime = 0; vidEl.play(); } catch(_e){} }
+        });
+      }
+      if (vidClose) vidClose.addEventListener('click', closeVid);
+      if (vidModal) vidModal.addEventListener('click', function (e) { if (e.target === vidModal) closeVid(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeLb(); closeVid(); } });
+
+      // ── FAQ Accordion ──
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var expanded = btn.getAttribute('aria-expanded') === 'true';
-          var ansId = btn.getAttribute('aria-controls');
-          var ans = ansId ? document.getElementById(ansId) : null;
+          var ans = document.getElementById(btn.getAttribute('aria-controls'));
           btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
           if (ans) {
-            if (expanded) {
-              ans.setAttribute('hidden', '');
-            } else {
-              ans.removeAttribute('hidden');
-            }
+            if (expanded) ans.setAttribute('hidden', '');
+            else ans.removeAttribute('hidden');
           }
         });
       });
@@ -2057,7 +1380,6 @@
           .replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
           .replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x06f0); });
       }
-
       function isValidAlgerianPhone(raw) {
         if (!raw) return false;
         var compact = toAsciiDigits(raw).replace(/[\s.\-()]/g, '');
@@ -2067,7 +1389,6 @@
         if (/^0[234]\d{7,8}$/.test(compact)) return true;
         return false;
       }
-
       function normDzPhone213(raw) {
         var d = toAsciiDigits(raw).replace(/\D/g, '');
         if (!d) return '';
@@ -2077,7 +1398,7 @@
         return d;
       }
 
-      // ── Section 6 COD Form Submission ──
+      // ── COD Checkout Form Submission (Unified Google Sheet + Pixel + CAPI) ──
       var form = document.getElementById('cod-order-form');
       var errBox = document.getElementById('order-error');
       var submitBtn = document.getElementById('order-submit-btn');
@@ -2093,12 +1414,9 @@
           try {
             if (typeof window.fbq === 'function') {
               window.fbq('track', 'InitiateCheckout', {
-                value: brand.priceDa,
-                currency: 'DZD',
+                value: brand.priceDa, currency: 'DZD',
                 content_name: brand.productName + ' (Pack Cabinet 2 PC)',
-                content_ids: ['clinixos-gyneco-2pc'],
-                content_type: 'product',
-                num_items: 1
+                content_ids: ['clinixos-gyneco-2pc'], content_type: 'product', num_items: 1
               }, { eventID: icEid });
             }
             if (typeof window.cxSendCapi === 'function') {
@@ -2106,24 +1424,10 @@
             }
           } catch (_e) {}
         });
-      }
 
-      function showError(msg) {
-        if (!errBox) return;
-        errBox.textContent = msg;
-        errBox.removeAttribute('hidden');
-      }
-
-      function clearError() {
-        if (!errBox) return;
-        errBox.textContent = '';
-        errBox.setAttribute('hidden', '');
-      }
-
-      if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          clearError();
+          if (errBox) { errBox.textContent = ''; errBox.setAttribute('hidden', ''); }
 
           var nameInput = document.getElementById('order-name');
           var phoneInput = document.getElementById('order-phone');
@@ -2136,21 +1440,17 @@
           var delivery = deliverySelect ? deliverySelect.value.trim() : '';
 
           if (name.length < 3) {
-            showError('Veuillez saisir votre nom complet (ex : Dr. Benali Nadia).');
+            if (errBox) { errBox.textContent = 'Veuillez saisir votre nom complet (ex : Dr. Benkhaled Nadia).'; errBox.removeAttribute('hidden'); }
             if (nameInput) nameInput.focus();
             return;
           }
-
           if (!isValidAlgerianPhone(phone)) {
-            showError(
-              'Veuillez saisir un numéro de téléphone algérien valide (ex : 0551 42 88 19).'
-            );
+            if (errBox) { errBox.textContent = 'Veuillez saisir un numéro de téléphone algérien valide (ex : 0551 42 88 19).'; errBox.removeAttribute('hidden'); }
             if (phoneInput) phoneInput.focus();
             return;
           }
-
           if (!wilaya) {
-            showError('Veuillez sélectionner votre wilaya parmi les 58 wilayas.');
+            if (errBox) { errBox.textContent = 'Veuillez sélectionner votre wilaya parmi les 58 wilayas.'; errBox.removeAttribute('hidden'); }
             if (wilayaSelect) wilayaSelect.focus();
             return;
           }
@@ -2159,11 +1459,15 @@
           var normPhone = normDzPhone213(asciiPhone);
           var trk = window.cxGynecoTracking || {};
           var purEid = window.cxMakeEid ? window.cxMakeEid('pur_gyneco') : ('pur_' + Date.now());
+          var orderId = 'CXG-' + String(Date.now()).slice(-6);
           var dedupeKey = 'cx_gyneco_phone_72h_' + normPhone;
           var localDeduped = false;
           try {
             var prev = JSON.parse(localStorage.getItem(dedupeKey) || 'null');
-            if (prev && (Date.now() - prev.ts) <= 72 * 60 * 60 * 1000) localDeduped = true;
+            if (prev && (Date.now() - prev.ts) <= 72 * 60 * 60 * 1000) {
+              localDeduped = true;
+              if (prev.orderId) orderId = prev.orderId;
+            }
           } catch (_e) {}
 
           var sheetParams = new URLSearchParams();
@@ -2200,32 +1504,18 @@
           var serverDeduped = localDeduped;
           var postPromise;
           try {
-            postPromise = fetch(brand.orderEndpoint, {
-              method: 'POST',
-              body: sheetParams,
-            })
-              .then(function (resp) {
-                return resp && resp.json ? resp.json().catch(function () { return {}; }) : {};
-              })
-              .then(function (data) {
-                if (data && data.deduped) serverDeduped = true;
-                return data;
-              })
-              .catch(function () {
-                return null;
-              });
+            postPromise = fetch(brand.orderEndpoint, { method: 'POST', body: sheetParams })
+              .then(function (resp) { return resp && resp.json ? resp.json().catch(function () { return {}; }) : {}; })
+              .then(function (data) { if (data && data.deduped) serverDeduped = true; return data; })
+              .catch(function () { return null; });
           } catch (_err) {
             postPromise = Promise.resolve(null);
           }
 
-          var timeoutPromise = new Promise(function (resolve) {
-            setTimeout(resolve, 1800);
-          });
-
-          Promise.race([postPromise, timeoutPromise]).then(function () {
+          Promise.race([postPromise, new Promise(function (r) { setTimeout(r, 1800); })]).then(function () {
             try {
               if (!localDeduped && normPhone) {
-                localStorage.setItem(dedupeKey, JSON.stringify({ ts: Date.now(), eid: purEid }));
+                localStorage.setItem(dedupeKey, JSON.stringify({ ts: Date.now(), orderId: orderId, eid: purEid }));
               }
             } catch (_e) {}
 
@@ -2233,31 +1523,23 @@
               try {
                 if (typeof window.fbq === 'function') {
                   window.fbq('track', 'Purchase', {
-                    value: brand.priceDa,
-                    currency: 'DZD',
+                    value: brand.priceDa, currency: 'DZD',
                     content_name: brand.productName + ' (Pack Cabinet 2 PC)',
-                    content_ids: ['clinixos-gyneco-2pc'],
-                    content_type: 'product',
-                    num_items: 1
+                    content_ids: ['clinixos-gyneco-2pc'], content_type: 'product', num_items: 1
                   }, { eventID: purEid });
                 }
                 if (typeof window.cxSendCapi === 'function') {
                   window.cxSendCapi({
-                    event_name: 'Purchase',
-                    event_id: purEid,
-                    value: brand.priceDa,
-                    phone: normPhone,
-                    name: name,
-                    wilaya: wilaya,
-                    city: wilaya
+                    event_name: 'Purchase', event_id: purEid, value: brand.priceDa,
+                    phone: normPhone, name: name, wilaya: wilaya, city: wilaya
                   });
                 }
               } catch (_e) {}
             }
+
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.innerHTML =
-                'Valider ma commande sur Clé USB (' + brand.priceFormatted + ')';
+              submitBtn.textContent = 'Valider ma commande sur Clé USB (' + brand.priceFormatted + ')';
             }
 
             document.getElementById('conf-name').textContent = name;
@@ -2266,33 +1548,29 @@
             document.getElementById('conf-delivery').textContent = delivery;
 
             var waText =
-              'Bonjour, je confirme ma commande ' +
-              brand.productName +
-              ' (' +
-              brand.priceFormatted +
-              ' — Pack Cabinet 2 PC sur Clé USB) :\n' +
-              '• Médecin : ' +
-              name +
-              '\n' +
-              '• Téléphone : ' +
-              phone +
-              '\n' +
-              '• Wilaya : ' +
-              wilaya +
-              '\n' +
-              '• Livraison : ' +
-              delivery;
+              'Bonjour, je confirme ma commande ' + brand.productName + ' (' + brand.priceFormatted + ' — Pack Cabinet 2 PC sur Clé USB) :\n' +
+              '• Réf : ' + orderId + '\n' +
+              '• Médecin : ' + name + '\n' +
+              '• Téléphone : ' + phone + '\n' +
+              '• Wilaya : ' + wilaya + '\n' +
+              '• Livraison : ' + delivery;
 
             var confWaBtn = document.getElementById('conf-whatsapp-btn');
-            if (confWaBtn) {
-              confWaBtn.setAttribute(
-                'href',
-                brand.whatsappUrl + '?text=' + encodeURIComponent(waText)
-              );
-            }
+            if (confWaBtn) confWaBtn.setAttribute('href', brand.whatsappUrl + '?text=' + encodeURIComponent(waText));
 
             form.setAttribute('hidden', '');
             confirmBox.removeAttribute('hidden');
+
+            // On live HTTPS production, redirect smoothly to anti-return confirmation hub /gyneco/merci.html
+            if (location.protocol === 'https:') {
+              setTimeout(function () {
+                location.href = './merci.html?order_id=' + encodeURIComponent(orderId) +
+                  '&name=' + encodeURIComponent(name) +
+                  '&phone=' + encodeURIComponent(phone) +
+                  '&wilaya=' + encodeURIComponent(wilaya) +
+                  '&delivery=' + encodeURIComponent(delivery);
+              }, 700);
+            }
           });
         });
       }
