@@ -85,4 +85,11 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://clinixospro.com/essai"/>
   </url>
+  <url>
+    <loc>https://clinixospro.com/optique/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://clinixospro.com/optique/"/>
+  </url>
 </urlset>

@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinixOS Optique — Logiciel de Gestion pour Magasin d'Optique en Algérie | 14 900 DA à vie</title>
+<meta content="ClinixOS Optique : logiciel 100% hors-ligne pour opticiens en Algérie. Ordonnances OD/OG, suivi atelier & verrier, stock montures & marges, devis PDF, caisse & acomptes. 14 900 DA licence à vie, paiement à la livraison 58 wilayas." name="description"/>
+<link href="/img/favicon.png" rel="icon" type="image/png"/>
+<link href="/styles.css" rel="stylesheet"/>
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-variant-numeric: tabular-nums; }
+.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+/* Rock-solid logo, header & utility rules (never fall back to HTML height="100") */
+.site-header-inner {
+  height: 70px;
+}
+.brand-logo {
+  height: 32px;
+  width: auto;
+  max-height: 32px;
+  display: block;
+  object-fit: contain;
+}
+.footer-logo {
+  height: 26px;
+  width: auto;
+  max-height: 26px;
+  display: block;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .site-header-inner { height: 62px; }
+  .brand-logo { height: 24px; max-height: 24px; }
+}
+.bg-blue-50 { background-color: #eff6ff; }
+.bg-blue-50\/50 { background-color: rgba(239, 246, 255, 0.55); }
+.border-blue-200 { border-color: #bfdbfe; }
+.bg-emerald-700 { background-color: #047857; }
+.border-slate-600 { border-color: #475569; }
+.bg-white\/95 { background-color: rgba(255, 255, 255, 0.96); }
+.w-1\.5 { width: 0.375rem; }
+.h-1\.5 { height: 0.375rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.mx-1\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
+.text-\[10px\] { font-size: 10px; line-height: 1.2; }
+.text-\[11px\] { font-size: 11px; line-height: 1.3; }
+.text-slate-800 { color: #1e293b; }
+.leading-\[1\.12\] { line-height: 1.12; }
+.whitespace-nowrap { white-space: nowrap; }
+.min-w-0 { min-width: 0; }
+.overflow-x-hidden { overflow-x: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.hover\:bg-blue-800:hover { background-color: #1e40af; }
+.hover\:bg-slate-50:hover { background-color: #f8fafc; }
+.hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+.hover\:bg-slate-800:hover { background-color: #1e293b; }
+.hover\:text-blue-700:hover { color: #1d4ed8; }
+.hover\:underline:hover { text-decoration: underline; }
+.focus\:border-blue-600:focus { border-color: #2563eb; }
+.focus\:outline-none:focus { outline: none; }
+.disabled\:bg-slate-50:disabled { background-color: #f8fafc; }
+.disabled\:text-slate-400:disabled { color: #94a3b8; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+
+.nav-desktop { display: none; }
+@media (min-width: 768px) {
+  .nav-desktop { display: flex; align-items: center; gap: 1.5rem; }
+}
+.btn-demo-hdr { display: none; }
+@media (min-width: 640px) {
+  .btn-demo-hdr { display: inline-flex; }
+}
+.cmd-price-desktop { display: none; }
+@media (min-width: 640px) {
+  .cmd-price-desktop { display: inline; }
+}
+
+/* Rock-solid responsive grid rules (independent of prebuilt Tailwind subset) */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+}
+.trust-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .trust-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .gal-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.sticky-recap { position: static; }
+@media (min-width: 1024px) {
+  .sticky-recap { position: sticky; top: 5.25rem; }
+}
+
+/* Exact ClinixOS Windows 11 App Frame */
+.win11 {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px -12px rgba(15,23,42,.12);
+}
+.win11-bar {
+  height: 36px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.win11-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+.win11-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win11-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.win11-count { font-size: 11px; font-weight: 600; color: #64748b; }
+.win11-btns { display: inline-flex; align-items: center; gap: 4px; color: #64748b; }
+.win11-btn {
+  width: 24px; height: 22px; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.win11-btn.close:hover { background: #ef4444; color: #fff; }
+@media (max-width: 480px) { .win11-btns { display: none; } }
+
+/* Form select chevron */
+.fld-select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.85rem center; background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+/* FAQ Accordion */
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .28s ease; }
+.faq-item.open .faq-a { max-height: 360px; }
+.faq-item.open .faq-icon { transform: rotate(180deg); }
+.faq-icon { transition: transform .2s ease; }
+
+/* Floating WhatsApp */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: #16A34A;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(22,163,74,.32);
+  text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.wa-float:hover { background: #15803D; transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .wa-float span { display: none; }
+  .wa-float { padding: 12px; border-radius: 50%; bottom: 16px; right: 14px; }
+}
+</style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-blue-700 selection:text-white">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="bg-slate-900 text-white text-xs py-2 px-4 text-center">
+  <span class="font-medium">ClinixOS Optique</span>
+  <span class="text-slate-400 mx-1.5">·</span>
+  <span class="text-slate-300">Logiciel 100% hors-ligne pour opticiens en Algérie — Licence à vie 14&nbsp;900&nbsp;DA, paiement à la livraison</span>
+</div>
+
+<!-- HEADER (Exact ClinixOS Style) -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="site-header-inner max-w-6xl mx-auto px-4 md:px-6 flex items-center justify-between gap-2 sm:gap-4">
+    <a href="#" class="flex items-center gap-2 shrink-0 min-w-0">
+      <img src="/optique/logo-trimmed.png" alt="ClinixOS Optique" class="brand-logo"/>
+      <span class="px-1.5 sm:px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-700 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">Optique</span>
+    </a>
+
+    <nav class="nav-desktop text-sm font-medium text-slate-600">
+      <a href="#captures" class="hover:text-blue-700 transition-colors">Captures</a>
+      <a href="#fonctionnalites" class="hover:text-blue-700 transition-colors">Modules</a>
+      <a href="#commander" class="hover:text-blue-700 transition-colors">Tarif</a>
+      <a href="#faq" class="hover:text-blue-700 transition-colors">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="/optique/demo/" class="btn-demo-hdr items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition-colors">
+        <span>Démo interactive</span>
+      </a>
+      <a href="#commander" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+        <span>Commander<span class="cmd-price-desktop"> — 14&nbsp;900&nbsp;DA</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO (Exact ClinixOS 12-Col Conversion Blueprint) -->
+<section class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 pt-10 pb-14 md:pt-14 md:pb-20">
+    <div class="hero-split">
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+          <span>Construit sur la fondation ClinixOS · Magasins d'optique Algérie</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12] mb-5">
+          <span class="text-blue-700">Logiciel de gestion pour magasin d'optique</span> — 14&nbsp;900&nbsp;DA <span class="line-through text-slate-400 text-2xl sm:text-3xl font-semibold">35&nbsp;000&nbsp;DA</span>, à vie.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+          Fini les cahiers d'ordonnances égarés, les verres oubliés chez le verrier et les acomptes mal suivis. <strong class="text-slate-900 font-semibold">ClinixOS Optique</strong> réunit ordonnances OD/OG, atelier, stock montures, devis PDF et caisse dans un logiciel Windows simple — 100% hors-ligne, sans abonnement, prêt en 10 minutes.
+        </p>
+
+        <!-- Reality Box (Proven ClinixOS Conversion Element) -->
+        <div class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6">
+          <div class="flex items-start gap-3">
+            <svg class="lucide text-blue-700 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <p class="text-sm leading-relaxed text-slate-700">
+              <strong class="font-semibold text-slate-900 block mb-0.5">La réalité du comptoir :</strong>
+              1 paire de verres progressifs mal commandée au verrier = 15&nbsp;000&nbsp;DA perdus. 1 solde client oublié sur un cahier = votre marge qui fond. <strong class="font-semibold text-slate-900">Le papier ne pardonne pas.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col gap-3">
+          <a href="#commander" class="flex items-center justify-between px-6 py-4 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white transition-colors">
+            <span class="text-left">
+              <span class="block text-base sm:text-lg font-bold tracking-tight">Commander — 14&nbsp;900&nbsp;DA à vie</span>
+              <span class="block text-xs font-normal text-blue-100">Paiement en espèces à la livraison après inspection du colis</span>
+            </span>
+            <svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="/optique/demo/" class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold transition-colors">
+            <svg class="lucide text-blue-700" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>Tester le logiciel maintenant (démo interactive complète)</span>
+          </a>
+
+          <!-- 4-Icon Trust Strip -->
+          <div class="trust-4 pt-1 text-xs font-medium text-slate-600">
+            <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200">
+              <svg class="lucide text-blue-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+              <span>Paiement livraison</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200">
+              <svg class="lucide text-blue-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              <span>58 wilayas</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200">
+              <svg class="lucide text-blue-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M2 2l20 20"/></svg>
+              <span>100% hors-ligne</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white border border-slate-200">
+              <svg class="lucide text-blue-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+              <span>0 DA / mois</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Windows 11 App Frame (Exact ClinixOS Visual Proof) -->
+      <div>
+        <div class="win11">
+          <div class="win11-bar">
+            <div class="win11-title">
+              <img src="/img/favicon.png" alt="" width="16" height="16"/>
+              <span>ClinixOS Optique — Module optique</span>
+            </div>
+            <div class="win11-right">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                <span>100% hors-ligne</span>
+              </span>
+              <span class="win11-btns" aria-hidden="true">
+                <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 5h8"/></svg></span>
+                <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="8" height="8"/></svg></span>
+                <span class="win11-btn close"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 1l8 8M9 1L1 9"/></svg></span>
+              </span>
+            </div>
+          </div>
+          <div>
+            <img src="/optique/screens/optique-dashboard.png" alt="ClinixOS Optique — tableau de bord complet pour magasin d'optique" class="w-full h-auto block"/>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
+            <svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+            <span>Données clients &amp; caisse stockées localement sur votre PC</span>
+          </span>
+          <a href="/optique/demo/" class="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap">Ouvrir la démo →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. METRICS STRIP -->
+<section class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div class="p-4 rounded-xl bg-white border border-slate-200 text-center">
+        <div class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight num mb-1">15 sec</div>
+        <div class="text-xs md:text-sm font-semibold text-slate-900">Par ordonnance OD/OG</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Sph, Cyl, Axe, EP + bon d'atelier</div>
+      </div>
+      <div class="p-4 rounded-xl bg-white border border-slate-200 text-center">
+        <div class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight num mb-1">100%</div>
+        <div class="text-xs md:text-sm font-semibold text-slate-900">Hors-ligne — Zéro Internet</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Insensible aux coupures ADSL / 4G</div>
+      </div>
+      <div class="p-4 rounded-xl bg-white border border-slate-200 text-center">
+        <div class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight num mb-1">0 DA</div>
+        <div class="text-xs md:text-sm font-semibold text-slate-900">D'abonnement mensuel</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Licence définitive à vie</div>
+      </div>
+      <div class="p-4 rounded-xl bg-white border border-slate-200 text-center">
+        <div class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight num mb-1">2 Postes</div>
+        <div class="text-xs md:text-sm font-semibold text-slate-900">Comptoir + Atelier inclus</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Synchronisés en réseau local LAN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PAIN POINTS -->
+<section id="probleme" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-3">Ça vous parle ?</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Ce que le cahier et Excel vous coûtent chaque mois</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Un magasin d'optique gère des dizaines de paramètres au millimètre près. Un oubli au comptoir ou chez le verrier coûte cher — immédiatement.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Ordonnance introuvable 18 mois plus tard</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Le client revient changer un verre cassé ou renouveler ses lunettes : impossible de retrouver sa correction OD/OG exacte ni son écart pupillaire dans les vieux carnets.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : perte de temps et image amateur.</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Verres oubliés chez le verrier</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Le client passe récupérer ses lunettes… mais les verres attendent encore chez le laboratoire parce que personne n'a suivi le délai de réception.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : un client mécontent qui part ailleurs.</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Acomptes et restes à payer flous</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Un client verse 5&nbsp;000&nbsp;DA d'acompte, revient 4 jours plus tard, le reçu papier est égaré : discussions pénibles au comptoir et caisse jamais juste le soir.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : des milliers de DA perdus en silence.</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M12 22V12"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Stock montures &amp; marges à l'aveugle</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Vous savez combien vous avez vendu, mais pas votre marge réelle par monture ou par paire de verres — ni quelles références sont en rupture.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : trésorerie immobilisée sans visibilité.</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M2 2l20 20"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Logiciels cloud bloqués sans Internet</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Une coupure ADSL ou 4G en pleine heure de pointe, et votre logiciel en ligne ne charge plus. Vos données clients dorment sur des serveurs inconnus.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : magasin paralysé devant les clients.</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 mb-4">
+          <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-900 mb-2">Abonnements lourds et renouvellements</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Payer 3&nbsp;000 à 6&nbsp;000&nbsp;DA chaque mois à vie pour accéder à vos propres fiches clients, ou dépendre d'un technicien à chaque formatage PC.</p>
+        <span class="mt-auto w-fit text-slate-700 font-medium text-xs bg-slate-100 rounded px-2.5 py-1">Coût : 50 000+ DA/an jetés par la fenêtre.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOLUTION (3 STEPS) -->
+<section class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-3">La Solution Autonome</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Votre magasin d'optique en ordre <span class="text-blue-700">en 10 minutes</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Même fondation robuste que ClinixOS Pro. Zéro formation complexe, zéro Internet requis.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-4xl font-bold text-slate-200">01</span>
+          <div class="w-10 h-10 rounded-lg bg-blue-700 flex items-center justify-center text-white">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mb-2">Branchez la clé USB</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Livrée chez vous par Yalidine / Maystro. Double-cliquez sur l'installateur Windows, entrez votre carte licence — tout est prêt sur le PC comptoir et le PC atelier.</p>
+        <span class="mt-auto w-fit text-xs font-medium text-slate-700 bg-slate-100 rounded px-2.5 py-1">Installation en 2 clics</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-4xl font-bold text-slate-200">02</span>
+          <div class="w-10 h-10 rounded-lg bg-blue-700 flex items-center justify-center text-white">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/></svg>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mb-2">Saisissez OD/OG en 15 secondes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Sphère, Cylindre, Axe, Addition, Écart pupillaire, verres et monture du stock : le schéma de centrage, le total et le reste à payer se calculent instantanément.</p>
+        <span class="mt-auto w-fit text-xs font-medium text-slate-700 bg-slate-100 rounded px-2.5 py-1">Zéro erreur de calcul</span>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-4xl font-bold text-slate-200">03</span>
+          <div class="w-10 h-10 rounded-lg bg-blue-700 flex items-center justify-center text-white">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mb-2">Suivez l'atelier &amp; encaissez</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Imprimez le bon d'atelier A5 + reçu client. Suivez chaque commande verrier jusqu'à « Prêt à livrer », puis encaissez le solde en 1 clic.</p>
+        <span class="mt-auto w-fit text-xs font-medium text-slate-700 bg-slate-100 rounded px-2.5 py-1">Caisse toujours juste</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCREEN GALLERY (Exact ClinixOS Win11 Interactive Gallery) -->
+<section id="captures" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-3">Captures réelles du logiciel</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Voyez ClinixOS Optique <span class="text-blue-700">en action</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Cliquez sur un écran ci-dessous pour l'inspecter, ou ouvrez-le directement dans la démo interactive.</p>
+    </div>
+
+    <div class="win11">
+      <div class="win11-bar">
+        <div class="win11-title">
+          <img src="/img/favicon.png" alt="" width="16" height="16"/>
+          <span id="gal-title">Tableau de bord — Module optique</span>
+        </div>
+        <div class="win11-right">
+          <a id="gal-live" href="/optique/demo/?tab=dashboard" class="text-xs font-semibold text-blue-700 hover:underline">Tester cet écran →</a>
+          <span id="gal-count" class="win11-count">1 / 6</span>
+          <span class="win11-btns" aria-hidden="true">
+            <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 5h8"/></svg></span>
+            <span class="win11-btn"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="8" height="8"/></svg></span>
+            <span class="win11-btn close"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 1l8 8M9 1L1 9"/></svg></span>
+          </span>
+        </div>
+      </div>
+      <div>
+        <img id="gal-view" src="/optique/screens/optique-dashboard.png" alt="ClinixOS Optique — Tableau de bord" class="w-full h-auto block"/>
+      </div>
+      <div class="px-4 md:px-5 py-3.5 border-t border-slate-200 bg-slate-50">
+        <p id="gal-caption" class="text-sm text-slate-700 text-center">Montages en cours, prêts à livrer, acomptes encaissés, soldes clients et accès rapides : tout votre magasin en un coup d'œil.</p>
+      </div>
+    </div>
+
+    <div id="gal-thumbs" class="mt-4 gal-grid">
+      <button type="button" data-idx="1" data-tab="dashboard" data-img="/optique/screens/optique-dashboard.png" data-title="Tableau de bord — Module optique" data-caption="Montages en cours, prêts à livrer, acomptes encaissés, soldes clients et accès rapides : tout votre magasin en un coup d'œil." class="gal-thumb rounded-lg overflow-hidden border-2 border-blue-700 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-dashboard.png" alt="Tableau de bord" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Tableau de bord</span>
+      </button>
+      <button type="button" data-idx="2" data-tab="ordonnance" data-img="/optique/screens/optique-ordonnance.png" data-title="Ordonnances OD/OG & schéma de centrage" data-caption="Saisie complète Sphère / Cylindre / Axe / Addition / EP / Hauteur avec schéma visuel OD/OG, calcul d'acompte et bon d'atelier A5." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-ordonnance.png" alt="Ordonnances OD/OG" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Ordonnances OD/OG</span>
+      </button>
+      <button type="button" data-idx="3" data-tab="atelier" data-img="/optique/screens/optique-atelier.png" data-title="Atelier & suivi verrier étape par étape" data-caption="Commandé verrier → Verres reçus → En montage → Prêt à livrer → Livré. Avancez d'une étape et préparez le message client en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-atelier.png" alt="Atelier et verrier" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Atelier &amp; verrier</span>
+      </button>
+      <button type="button" data-idx="4" data-tab="stock" data-img="/optique/screens/optique-stock.png" data-title="Stock montures, lentilles & marges DA" data-caption="Suivi des quantités par catégorie (Montures, Solaires, Lentilles, Verres stock), alertes stock bas et marge nette en dinars." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-stock.png" alt="Stock et marges" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Stock &amp; marges</span>
+      </button>
+      <button type="button" data-idx="5" data-tab="devis" data-img="/optique/screens/optique-devis.png" data-title="Devis & factures optiques" data-caption="Devis numérotés clairs pour le client, conversion en commande atelier en 1 clic et impression directe." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-devis.png" alt="Devis et factures" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Devis &amp; factures</span>
+      </button>
+      <button type="button" data-idx="6" data-tab="caisse" data-img="/optique/screens/optique-caisse.png" data-title="Caisse, acomptes & soldes clients" data-caption="Espèces, CIB, Edahabia : total facturé, acomptes versés et restes à percevoir suivis au dinar près avec encaissement en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-caisse.png" alt="Caisse et acomptes" class="w-full h-auto block"/>
+        <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Caisse &amp; acomptes</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FEATURES GRID (Clean ClinixOS Blue-700 Icons) -->
+<section id="fonctionnalites" class="bg-slate-50 border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-3">Tous les modules inclus</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Un seul outil. <span class="text-blue-700">Tout votre magasin sous contrôle.</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Construit sur l'architecture éprouvée ClinixOS (Windows + SQLite chiffré + réseau local LAN), sans aucun module payant caché.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">Ordonnances OD/OG complètes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Sphère, Cylindre, Axe, Addition, Écart pupillaire droit/gauche, Hauteur, ophtalmologue prescripteur et historique illimité par client.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">Suivi atelier &amp; verriers</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Pipeline 5 étapes du bon verrier jusqu'à la remise client, avec bon de montage A5 imprimable et message « lunettes prêtes » en 1 clic.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M12 22V12"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">Stock montures, lentilles &amp; marges</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Gestion par SKU/code-barres, décrémentation auto à la vente, seuils d'alerte et calcul automatique de votre marge nette en DA.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">Caisse, acomptes &amp; soldes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Chaque versement (Espèces, CIB, Edahabia) est tracé. Vous connaissez au dinar près les acomptes du jour et tous les restes à percevoir.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">Devis &amp; factures PDF</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Éditez des devis clairs avec votre entête de magasin, convertissez-les en commande atelier en 1 clic et imprimez reçus et factures.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 mb-4"><svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4"/></svg></div>
+        <h3 class="text-base font-semibold text-slate-900 mb-1.5">2 postes LAN &amp; sauvegarde chiffrée</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Connectez le PC comptoir et le PC atelier sur votre Wi-Fi local sans Internet, avec sauvegarde automatique locale sur clé USB ou disque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ORDER & PRICING SECTION (Exact ClinixOS 12-Col Direct COD Conversion) -->
+<section id="commander" class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider mb-3">Commande en 60 secondes</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">Recevez votre licence <span class="text-blue-700">sans payer en ligne</span></h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Remplissez ce formulaire. Notre équipe vous confirme la commande par téléphone / WhatsApp, puis la clé USB + carte licence part par Yalidine / Maystro. Vous payez en espèces à la réception.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+        <form id="order-form" novalidate class="space-y-4">
+          <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm font-medium"></div>
+
+          <div class="pb-2 border-b border-slate-200">
+            <span class="text-xs font-semibold text-slate-900 flex items-center gap-2 uppercase">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">1</span>
+              Choisissez votre formule
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer block">
+              <input type="radio" name="tier" value="standard" checked class="sr-only"/>
+              <div class="tier-card p-4 rounded-lg border-2 border-blue-700 bg-blue-50/50 transition">
+                <span class="block text-sm font-bold text-slate-900">Magasin Standard (2 postes)</span>
+                <span class="block text-xs text-slate-500 mb-1.5">Comptoir + Atelier LAN · Licence à vie</span>
+                <span class="block text-xs text-slate-400 line-through">35&nbsp;000 DA</span>
+                <span class="block text-lg font-bold text-slate-900 num">14&nbsp;900 DA <span class="text-xs font-semibold text-blue-700">−57&nbsp;%</span></span>
+              </div>
+            </label>
+            <label class="cursor-pointer block">
+              <input type="radio" name="tier" value="multi" class="sr-only"/>
+              <div class="tier-card p-4 rounded-lg border-2 border-slate-200 bg-white transition">
+                <span class="block text-sm font-bold text-slate-900">Multi-Postes (3 postes)</span>
+                <span class="block text-xs text-slate-500 mb-1.5">2 Comptoirs + Atelier LAN · À vie</span>
+                <span class="block text-xs text-slate-400 line-through">45&nbsp;000 DA</span>
+                <span class="block text-lg font-bold text-slate-900 num">19&nbsp;900 DA</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="pb-2 pt-1 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-900 flex items-center gap-2 uppercase">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">2</span>
+              Coordonnées de votre magasin d'optique
+            </span>
+            <span class="text-[11px] text-slate-500">* Obligatoire</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-semibold text-slate-900 mb-1.5">Nom et Prénom *</label>
+              <input id="name" name="name" type="text" required placeholder="Votre nom complet" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+            </div>
+            <div>
+              <label for="shop" class="block text-xs font-semibold text-slate-900 mb-1.5">Nom du magasin d'optique *</label>
+              <input id="shop" name="shop" type="text" required placeholder="Ex : Optique Lumière" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phone" class="block text-xs font-semibold text-slate-900 mb-1.5">Téléphone mobile *</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="05 / 06 / 07 XX XX XX XX" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+            </div>
+            <div>
+              <label for="phone2" class="block text-xs font-semibold text-slate-900 mb-1.5">2ème Téléphone (Optionnel)</label>
+              <input id="phone2" name="phone2" type="tel" inputmode="tel" placeholder="Fixe magasin ou collaborateur" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+            </div>
+          </div>
+
+          <div class="pt-1 pb-2 border-b border-slate-200">
+            <span class="text-xs font-semibold text-slate-900 flex items-center gap-2 uppercase">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">3</span>
+              Adresse de livraison (58 wilayas)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="wilaya" class="block text-xs font-semibold text-slate-900 mb-1.5">Wilaya *</label>
+              <select id="wilaya" name="wilaya" required class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:border-blue-600 focus:outline-none cursor-pointer">
+                <option disabled selected value="">Sélectionnez votre wilaya (1 à 58)</option>
+              </select>
+            </div>
+            <div>
+              <label for="city" class="block text-xs font-semibold text-slate-900 mb-1.5">Commune / Ville *</label>
+              <select id="city" name="city" required disabled class="fld-select w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:border-blue-600 focus:outline-none cursor-pointer disabled:bg-slate-50 disabled:text-slate-400">
+                <option disabled selected value="">D'abord la wilaya ↑</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="address" class="block text-xs font-semibold text-slate-900 mb-1.5">Adresse exacte du magasin ou repère *</label>
+            <input id="address" name="address" type="text" required placeholder="Rue, quartier, repère..." class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+          </div>
+
+          <button id="submit-btn" type="submit" class="w-full mt-2 py-4 px-6 rounded-lg bg-blue-700 hover:bg-blue-800 border border-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+            <span id="submit-label">VALIDER MA COMMANDE — 14&nbsp;900&nbsp;DA À LA LIVRAISON</span>
+          </button>
+
+          <div id="confirmation-message" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-center">
+            <div class="text-sm font-semibold mb-1">Demande de commande enregistrée !</div>
+            <p class="text-xs mb-2">Notre équipe vous appelle très vite pour confirmer l'expédition Yalidine / Maystro.</p>
+            <a id="wa-confirm-link" href="https://wa.me/213558495780" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Confirmer immédiatement sur WhatsApp →</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- ORDER SUMMARY CARD -->
+      <div class="lg:col-span-5 sticky-recap bg-slate-50 p-6 sm:p-8 rounded-xl border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-1">Récapitulatif de commande</span>
+        <h3 class="text-xl font-bold text-slate-900 mb-4" id="recap-title">ClinixOS Optique — 2 Postes</h3>
+        <div class="border-y border-slate-200 py-4 text-sm mb-4 space-y-2">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Licence définitive à vie (tous modules)</span>
+            <span class="font-semibold text-slate-900 num" id="recap-price"><span class="line-through text-slate-400 font-normal">35&nbsp;000 DA</span> 14&nbsp;900 DA</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Livraison 58 wilayas (Yalidine / Maystro)</span>
+            <span class="text-emerald-700 font-semibold uppercase text-xs">Incluse</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Mode de règlement</span>
+            <span class="font-semibold text-slate-900">Espèces à la réception</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-between mb-5">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Total net à régler</span>
+            <span class="text-[11px] text-slate-500">Après inspection du colis</span>
+          </div>
+          <div class="text-right">
+            <span class="text-3xl sm:text-4xl font-bold text-slate-900 leading-none num" id="recap-total">14&nbsp;900</span>
+            <span class="text-base font-semibold text-slate-500 ml-0.5">DA</span>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-xs text-slate-700">
+          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Clé USB d'installation + carte d'activation officielle</span></li>
+          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Vous ouvrez et vérifiez le colis avant de payer</span></li>
+          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Assistance installation WhatsApp offerte</span></li>
+          <li class="flex items-center gap-2"><svg class="lucide text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg><span>Garantie 7 jours satisfait ou remboursé</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="bg-slate-50 border-t border-slate-200">
+  <div class="max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-20">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium uppercase tracking-wider mb-3">Questions fréquentes</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Tout savoir <span class="text-blue-700">avant de commander</span></h2>
+    </div>
+    <div class="space-y-3">
+      <div class="faq-item open bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-4 cursor-pointer">
+          <span>1. Le logiciel fonctionne-t-il vraiment sans Internet ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui, à 100 %.</strong> Toutes vos ordonnances, montures, commandes verrier et données de caisse sont stockées localement en SQLite chiffré sur votre PC Windows. Aucune coupure ADSL/4G ne bloque votre magasin.</p></div>
+      </div>
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-4 cursor-pointer">
+          <span>2. Puis-je connecter le PC du comptoir et le PC de l'atelier ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui, c'est inclus dans la licence standard.</strong> La licence couvre 2 postes synchronisés en temps réel sur votre réseau Wi-Fi ou câble local (comptoir + atelier).</p></div>
+      </div>
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-4 cursor-pointer">
+          <span>3. La licence est-elle vraiment à vie sans frais annuels ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">Oui.</strong> Vous payez une seule fois 14&nbsp;900&nbsp;DA à la réception du colis. Zéro abonnement mensuel, zéro frais caché, zéro renouvellement annuel.</p></div>
+      </div>
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-4 cursor-pointer">
+          <span>4. Comment se passent la livraison et le paiement ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Expédition par <strong class="text-slate-900">Yalidine Express / Maystro</strong> dans les 58 wilayas. Vous ne payez rien en ligne : vous ouvrez le colis, vérifiez la clé USB et la carte licence, puis payez en espèces au livreur.</p></div>
+      </div>
+      <div class="faq-item bg-white border border-slate-200 rounded-xl">
+        <button type="button" class="faq-q w-full flex items-center justify-between text-left text-sm md:text-base font-semibold text-slate-900 px-5 py-4 cursor-pointer">
+          <span>5. Que se passe-t-il si je formate mon PC plus tard ?</span>
+          <svg class="lucide faq-icon text-slate-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a px-5"><p class="pb-4 text-sm text-slate-600 leading-relaxed">Vous réinstallez depuis votre clé USB et restaurez votre sauvegarde locale en 1 clic. Notre support WhatsApp réactive votre licence gratuitement si vous changez de machine.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL CTA BANNER -->
+<section class="bg-slate-900">
+  <div class="max-w-4xl mx-auto px-4 md:px-6 py-16 text-center">
+    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight mb-4">Un magasin d'optique organisé… <span class="text-blue-300">dès cette semaine.</span></h2>
+    <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">14&nbsp;900&nbsp;DA au lieu de 35&nbsp;000&nbsp;DA, une seule fois — licence à vie sur la fondation ClinixOS. Vérifiez votre colis avant de payer.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="#commander" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg bg-white text-slate-900 font-bold text-sm sm:text-base hover:bg-slate-100 transition-colors">
+        <span>COMMANDER — 14&nbsp;900&nbsp;DA À LA LIVRAISON</span>
+      </a>
+      <a href="/optique/demo/" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg border border-slate-600 text-white font-semibold text-sm sm:text-base hover:bg-slate-800 transition-colors">
+        <span>Tester la démo</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <img src="/optique/logo-trimmed.png" alt="ClinixOS Optique" class="footer-logo"/>
+      <span class="text-xs text-slate-500">ClinixOS Optique — 100% hors-ligne · Algérie</span>
+    </div>
+    <div class="text-xs text-slate-500">Support &amp; commandes : <a href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ClinixOS%20Optique." target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:underline">Écrire sur WhatsApp →</a></div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ClinixOS%20Optique%20(14%20900%20DA%20%C3%A0%20vie)." target="_blank" rel="noopener" aria-label="Contacter ClinixOS Optique sur WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.94 11.94 0 0 0 5.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.89 9.89 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.87-9.91 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="/locations.js"></script>
+<script>
+// 1. Gallery switcher
+document.querySelectorAll('.gal-thumb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('gal-view').src = btn.dataset.img;
+    document.getElementById('gal-title').textContent = btn.dataset.title;
+    document.getElementById('gal-caption').textContent = btn.dataset.caption;
+    document.getElementById('gal-count').textContent = btn.dataset.idx + ' / 6';
+    document.getElementById('gal-live').href = '/optique/demo/?tab=' + btn.dataset.tab;
+    document.querySelectorAll('.gal-thumb').forEach(b => {
+      b.classList.toggle('border-blue-700', b === btn);
+      b.classList.toggle('border-slate-200', b !== btn);
+    });
+  });
+});
+
+// 2. FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  });
+});
+
+// 3. Tier selector
+const TIERS = {
+  standard: { price: 14900, label: '14\u00a0900', old: '35\u00a0000', title: 'ClinixOS Optique — 2 Postes' },
+  multi: { price: 19900, label: '19\u00a0900', old: '45\u00a0000', title: 'ClinixOS Optique — 3 Postes' }
+};
+function selectTier(val) {
+  const t = TIERS[val] || TIERS.standard;
+  document.getElementById('recap-title').textContent = t.title;
+  document.getElementById('recap-price').innerHTML = `<span class="line-through text-slate-400 font-normal">${t.old} DA</span> ${t.label} DA`;
+  document.getElementById('recap-total').textContent = t.label;
+  document.getElementById('submit-label').textContent = `VALIDER MA COMMANDE — ${t.label}\u00a0DA À LA LIVRAISON`;
+  document.querySelectorAll('input[name="tier"]').forEach(r => {
+    const card = r.closest('label').querySelector('.tier-card');
+    if (r.value === val) {
+      card.classList.add('border-blue-700', 'bg-blue-50/50');
+      card.classList.remove('border-slate-200', 'bg-white');
+    } else {
+      card.classList.remove('border-blue-700', 'bg-blue-50/50');
+      card.classList.add('border-slate-200', 'bg-white');
+    }
+  });
+}
+document.querySelectorAll('input[name="tier"]').forEach(r => r.addEventListener('change', () => selectTier(r.value)));
+
+// 4. Populate 58 Wilayas -> Communes from real ClinixOS locations.js
+const wilayaSel = document.getElementById('wilaya');
+const citySel = document.getElementById('city');
+if (typeof LOCATIONS_DATA !== 'undefined') {
+  LOCATIONS_DATA.forEach((loc, idx) => {
+    const opt = document.createElement('option');
+    opt.value = `${String(idx + 1).padStart(2, '0')} - ${loc.w}`;
+    opt.textContent = `${String(idx + 1).padStart(2, '0')} — ${loc.w}`;
+    opt.dataset.idx = idx;
+    wilayaSel.appendChild(opt);
+  });
+  wilayaSel.addEventListener('change', () => {
+    const idx = wilayaSel.options[wilayaSel.selectedIndex].dataset.idx;
+    citySel.innerHTML = '<option disabled selected value="">Sélectionnez la commune…</option>';
+    if (idx !== undefined) {
+      LOCATIONS_DATA[idx].c.forEach(commune => {
+        const o = document.createElement('option');
+        o.value = commune;
+        o.textContent = commune;
+        citySel.appendChild(o);
+      });
+      citySel.disabled = false;
+    }
+  });
+}
+
+// 5. Form validation + WhatsApp confirmation
+document.getElementById('order-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('form-error');
+  const name = document.getElementById('name').value.trim();
+  const shop = document.getElementById('shop').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const wilaya = wilayaSel.value;
+  const city = citySel.value;
+  const addr = document.getElementById('address').value.trim();
+  const tierVal = document.querySelector('input[name="tier"]:checked').value;
+  const t = TIERS[tierVal];
+
+  if (!name || !shop || phone.replace(/\D/g, '').length < 9 || !wilaya || !city || !addr) {
+    err.textContent = 'Merci de renseigner votre nom, le nom du magasin, un numéro valide, votre wilaya, commune et adresse.';
+    err.classList.remove('hidden');
+    return;
+  }
+  err.classList.add('hidden');
+  const msg = encodeURIComponent(`Bonjour ClinixOS, je commande ${t.title} (${t.label} DA COD).\nNom : ${name}\nMagasin : ${shop}\nTél : ${phone}\nWilaya : ${wilaya} (${city})\nAdresse : ${addr}`);
+  document.getElementById('wa-confirm-link').href = `https://wa.me/213558495780?text=${msg}`;
+  document.getElementById('confirmation-message').classList.remove('hidden');
+});
+</script>
+</body>
+</html>

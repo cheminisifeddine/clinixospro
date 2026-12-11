@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinixOS Optique — Logiciel de gestion pour magasin d'optique</title>
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --border: #E2E8F0;
+  --border-soft: #EEF2F6;
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #64748B;
+  --muted: #94A3B8;
+  --blue: #1D4ED8;
+  --blue-hover: #1E40AF;
+  --blue-soft: #EFF6FF;
+  --blue-ring: #BFDBFE;
+  --emerald: #047857;
+  --emerald-bg: #ECFDF5;
+  --emerald-bd: #A7F3D0;
+  --amber: #B45309;
+  --amber-bg: #FFFBEB;
+  --amber-bd: #FDE68A;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --red-bd: #FECACA;
+  --sidebar-w: 248px;
+}
+html.dark {
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-2: #1E293B;
+  --border: #1F2937;
+  --border-soft: #1E293B;
+  --text: #F8FAFC;
+  --text-2: #CBD5E1;
+  --text-3: #94A3B8;
+  --muted: #64748B;
+  --blue: #3B82F6;
+  --blue-hover: #2563EB;
+  --blue-soft: rgba(59,130,246,.14);
+  --blue-ring: rgba(59,130,246,.35);
+  --emerald: #34D399;
+  --emerald-bg: rgba(16,185,129,.12);
+  --emerald-bd: rgba(16,185,129,.28);
+  --amber: #FBBF24;
+  --amber-bg: rgba(245,158,11,.12);
+  --amber-bd: rgba(245,158,11,.28);
+  --red: #F87171;
+  --red-bg: rgba(239,68,68,.12);
+  --red-bd: rgba(239,68,68,.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* SHELL — Exact ClinixOS Foundation */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 30;
+}
+.sb-brand {
+  padding: 18px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sb-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-logo-row img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+html.dark .sb-logo-row img { filter: brightness(1.15); }
+.sb-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--blue);
+  text-transform: uppercase;
+  padding-left: 2px;
+}
+
+.sb-search-wrap {
+  padding: 4px 14px 12px;
+}
+.sb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.sb-search svg { width: 14px; height: 14px; color: var(--muted); flex-shrink: 0; }
+.sb-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  width: 100%;
+  min-width: 0;
+}
+.sb-search input::placeholder { color: var(--muted); }
+.sb-kbd {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.sb-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 10px 10px;
+}
+.sb-sec {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 10px 5px;
+}
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8.5px 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s, color .12s;
+}
+.nav-btn svg { width: 17px; height: 17px; stroke-width: 1.8; color: var(--text-3); flex-shrink: 0; }
+.nav-btn:hover { background: var(--surface-2); color: var(--text); }
+.nav-btn.active {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+.nav-btn.active svg { color: var(--blue); }
+.nav-badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+.nav-btn.active .nav-badge {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.sb-bottom {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.btn-call {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--red-bd);
+  background: var(--red-bg);
+  color: var(--red);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+.btn-call:hover { background: #FEE2E2; }
+.btn-call svg { width: 15px; height: 15px; }
+.sb-util {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6.5px 9px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.sb-util:hover { background: var(--surface-2); color: var(--text); }
+.sb-util svg { width: 15px; height: 15px; color: var(--text-3); }
+.notif-dot {
+  margin-left: auto;
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sb-profile {
+  margin-top: 4px;
+  padding: 8px 9px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.avatar-sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.prof-name { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.2; }
+.prof-role { font-size: 11px; color: var(--text-3); }
+
+/* MAIN CANVAS */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px 36px;
+}
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.page-sub {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-bd);
+  color: var(--emerald);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.offline-dot { width: 6px; height: 6px; border-radius: 99px; background: var(--emerald); }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background .12s, border-color .12s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); border-color: #CBD5E1; }
+.btn svg { width: 15px; height: 15px; }
+.btn-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+.btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+.btn-emerald {
+  background: var(--emerald-bg);
+  border-color: var(--emerald-bd);
+  color: var(--emerald);
+}
+.btn-emerald:hover { background: #D1FAE5; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.card-sub { font-size: 12px; color: var(--text-3); }
+
+/* 6 KPI ROW — Exact ClinixOS Dental/Pro signature */
+.kpi-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kpi-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kpi-ico svg { width: 17px; height: 17px; }
+.kpi-ico.em { background: var(--emerald-bg); color: var(--emerald); }
+.kpi-ico.am { background: var(--amber-bg); color: var(--amber); }
+.kpi-ico.rd { background: var(--red-bg); color: var(--red); }
+.kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+}
+.kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+/* 10-TILE QUICK ACCESS — Exact ClinixOS Dental Signature */
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.qa-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  transition: border-color .14s, background .14s;
+}
+.qa-tile:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.qa-tile-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.qa-tile-ico svg { width: 17px; height: 17px; }
+.qa-tile-title { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.25; }
+.qa-tile-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+
+/* GRIDS */
+.grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 16px; }
+.grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-rx { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 16px; align-items: start; }
+
+/* BAR CHART — Clean ClinixOS Pro Style */
+.chart-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 165px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar-val { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
+.bar-fill {
+  width: 100%;
+  max-width: 38px;
+  background: var(--blue);
+  border-radius: 6px 6px 0 0;
+  transition: height .2s;
+}
+.bar-fill.soft { background: #93C5FD; }
+.bar-lbl { font-size: 11px; color: var(--text-3); padding: 6px 0 2px; }
+
+/* LISTS & TABLES */
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.list-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.list-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.list-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.list-meta { font-size: 11.5px; color: var(--text-3); }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-3);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+  color: var(--text);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface-2); }
+
+/* BADGES */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-blue { background: var(--blue-soft); color: var(--blue); }
+.pill-em { background: var(--emerald-bg); color: var(--emerald); }
+.pill-am { background: var(--amber-bg); color: var(--amber); }
+.pill-rd { background: var(--red-bg); color: var(--red); }
+.pill-sl { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+
+/* FORMS */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+.field input, .field select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-ring);
+}
+.rx-table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.rx-table th { text-align: center; padding: 8px 6px; font-size: 11px; }
+.rx-table td { padding: 6px; text-align: center; }
+.rx-table input {
+  width: 100%;
+  height: 34px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rx-table input:focus { border-color: var(--blue); outline: none; }
+
+/* OPTICAL DIAGRAM */
+.lens-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.summary-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.sum-total {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* FILTER BAR */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.f-chip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.f-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* PIPELINE STRIP */
+.pipe-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.pipe-card.active { border-color: var(--blue); background: var(--blue-soft); }
+.pipe-num { font-size: 20px; font-weight: 700; color: var(--text); }
+.pipe-lbl { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+
+/* MODAL & TOAST */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.22);
+}
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #0F172A;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: .2s;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+.view { display: none; }
+.view.active { display: block; }
+
+@media (max-width: 1240px) {
+  .kpi-6 { grid-template-columns: repeat(3, 1fr); }
+  .qa-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-rx, .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .app { flex-direction: column; }
+  .main { margin-left: 0; padding: 16px; }
+  .kpi-6 { grid-template-columns: repeat(2, 1fr); }
+  .qa-grid { grid-template-columns: repeat(2, 1fr); }
+  .pipe-5 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- CLINIXOS SIDEBAR FOUNDATION -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo-row">
+        <img src="/optique/logo-trimmed.png" alt="ClinixOS">
+      </div>
+      <div class="sb-sub">OPTIQUE</div>
+    </div>
+
+    <div class="sb-search-wrap">
+      <div class="sb-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search" type="text" placeholder="Recherche rapide">
+        <span class="sb-kbd">Ctrl K</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav" aria-label="Navigation principale">
+      <button class="nav-btn active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Tableau de bord</span>
+      </button>
+      <button class="nav-btn" data-view="clients">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Clients &amp; dossiers</span>
+        <span class="nav-badge num" id="badge-clients">8</span>
+      </button>
+      <button class="nav-btn" data-view="ordonnance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-7h2M22 14l-2-7h-2"/></svg>
+        <span>Ordonnances OD/OG</span>
+      </button>
+      <button class="nav-btn" data-view="atelier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Atelier &amp; verrier</span>
+        <span class="nav-badge num" id="badge-atelier">6</span>
+      </button>
+      <button class="nav-btn" data-view="stock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <span>Stock &amp; montures</span>
+      </button>
+      <button class="nav-btn" data-view="devis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span>Devis &amp; factures</span>
+      </button>
+      <button class="nav-btn" data-view="caisse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span>Caisse &amp; acomptes</span>
+      </button>
+      <button class="nav-btn" data-view="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>Statistiques</span>
+      </button>
+
+      <div class="sb-sec">Aide</div>
+      <button class="nav-btn" onclick="toast('Guide rapide ClinixOS Optique inclus sur la clé USB')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span>Tutoriels</span>
+      </button>
+      <button class="nav-btn" onclick="toast('Support WhatsApp ClinixOS : 0558 49 57 80')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Support</span>
+      </button>
+    </nav>
+
+    <div class="sb-bottom">
+      <button class="btn-call" onclick="toast('Alerte envoyée au poste Atelier (réseau local LAN)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Appeler l'atelier</span>
+      </button>
+      <button class="sb-util" onclick="switchView('atelier')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notifications</span>
+        <span class="notif-dot num" id="notif-cnt">2</span>
+      </button>
+      <button class="sb-util" id="theme-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="theme-lbl">Thème sombre</span>
+      </button>
+      <button class="sb-util" onclick="toast('Base SQLite locale chiffrée · Sauvegarde auto quotidienne active')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Réglages</span>
+      </button>
+      <div class="sb-profile">
+        <div class="avatar">OP</div>
+        <div>
+          <div class="prof-name">Opticien Principal</div>
+          <div class="prof-role">Optique Démo · Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main">
+
+    <!-- 1. DASHBOARD VIEW (Exact ClinixOS Dental/Pro Blueprint) -->
+    <section class="view active" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Module optique</h1>
+          <p class="page-sub">Vue d'ensemble de l'activité du magasin · Vendredi 11 Décembre 2026</p>
+        </div>
+        <div class="head-actions">
+          <span class="offline-pill"><span class="offline-dot"></span>100% hors-ligne · SQLite local</span>
+          <a href="/optique/" class="btn">Retour au site</a>
+          <button class="btn btn-primary" onclick="switchView('ordonnance')">+ Nouvelle ordonnance</button>
+        </div>
+      </div>
+
+      <div class="kpi-6" id="dash-kpis"></div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <div class="card-title">Accès rapides</div>
+            <div class="card-sub">Tous les modules du magasin d'optique en un clic</div>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <button class="qa-tile" onclick="switchView('ordonnance')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/></svg></div>
+            <div><div class="qa-tile-title">Ordonnances OD/OG</div><div class="qa-tile-sub">Sph, Cyl, Axe, EP</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('atelier')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <div><div class="qa-tile-title">Suivi atelier</div><div class="qa-tile-sub">Montage &amp; contrôle</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('atelier','Commandé verrier')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+            <div><div class="qa-tile-title">Commandes verrier</div><div class="qa-tile-sub">Délais &amp; réceptions</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('stock')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M12 22V12"/></svg></div>
+            <div><div class="qa-tile-title">Stock montures</div><div class="qa-tile-sub">SKU &amp; marges DA</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('stock','Lentilles')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <div><div class="qa-tile-title">Lentilles contact</div><div class="qa-tile-sub">Sphériques &amp; toriques</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('devis')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div><div class="qa-tile-title">Devis &amp; factures</div><div class="qa-tile-sub">PDF en 1 clic</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('caisse')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+            <div><div class="qa-tile-title">Caisse &amp; acomptes</div><div class="qa-tile-sub">Espèces · CIB · Soldes</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('clients')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div><div class="qa-tile-title">Clients &amp; dossiers</div><div class="qa-tile-sub">Historique complet</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('clients')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div><div class="qa-tile-title">Renouvellements</div><div class="qa-tile-sub">Rappels 12 / 24 mois</div></div>
+          </button>
+          <button class="qa-tile" onclick="switchView('stats')">
+            <div class="qa-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div>
+            <div><div class="qa-tile-title">Statistiques</div><div class="qa-tile-sub">CA &amp; marges nettes</div></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <div class="card-title">Chiffre d'affaires — 7 derniers jours</div>
+              <div class="card-sub">Encaissements validés (acomptes + soldes livrés)</div>
+            </div>
+            <span class="pill pill-blue num">186 500 DA</span>
+          </div>
+          <div class="chart-wrap" id="dash-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <div class="card-title">Montages récents</div>
+              <div class="card-sub">Dossiers actifs comptoir &amp; atelier</div>
+            </div>
+            <button class="btn btn-sm" onclick="switchView('atelier')">Tout voir</button>
+          </div>
+          <div id="dash-recent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CLIENTS VIEW -->
+    <section class="view" id="view-clients">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Clients &amp; dossiers optiques</h1>
+          <p class="page-sub">Historique complet des corrections OD/OG, équipements livrés et soldes clients</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary" onclick="switchView('ordonnance')">+ Nouveau dossier</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Téléphone</th>
+              <th>Dernière correction OD / OG</th>
+              <th>Équipement</th>
+              <th>Solde dû</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ORDONNANCES OD/OG VIEW -->
+    <section class="view" id="view-ordonnance">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Saisie d'ordonnance &amp; équipement</h1>
+          <p class="page-sub">Enregistrement OD / OG, centrage pupillaire, verres, monture et bon d'atelier en 15 secondes</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn" onclick="openPrintBon()">Aperçu Bon d'atelier</button>
+          <button class="btn btn-primary" onclick="saveOrdonnance()">Enregistrer le dossier</button>
+        </div>
+      </div>
+
+      <div class="grid-rx">
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">1. Client &amp; correction optique (OD / OG)</div>
+            <span class="pill pill-sl num" id="rx-num">OPT-2026-0049</span>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label>Nom du client</label>
+              <input id="rx-client" type="text" value="Client Test 09">
+            </div>
+            <div class="field">
+              <label>Téléphone mobile</label>
+              <input id="rx-phone" type="text" value="0550 00 00 09">
+            </div>
+            <div class="field">
+              <label>Ophtalmologue prescripteur</label>
+              <input id="rx-doc" type="text" value="Dr. Ophtalmo Démo">
+            </div>
+            <div class="field">
+              <label>Type de vision</label>
+              <select id="rx-vision" onchange="updateRxPreview()">
+                <option value="Vision de loin (VL)">Vision de loin (VL)</option>
+                <option value="Progressif (VL + VP)">Progressif (VL + VP)</option>
+                <option value="Vision de près (VP)">Vision de près (VP)</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="rx-table">
+            <thead>
+              <tr>
+                <th style="width:54px;">Œil</th>
+                <th>Sphère</th>
+                <th>Cylindre</th>
+                <th>Axe (°)</th>
+                <th>Addition</th>
+                <th>EP (mm)</th>
+                <th>Hauteur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--blue)">OD</strong></td>
+                <td><input id="od-sph" value="-2.25" oninput="updateRxPreview()"></td>
+                <td><input id="od-cyl" value="-0.75" oninput="updateRxPreview()"></td>
+                <td><input id="od-axe" value="95" oninput="updateRxPreview()"></td>
+                <td><input id="od-add" value="—" oninput="updateRxPreview()"></td>
+                <td><input id="od-ep" value="31.5" oninput="updateRxPreview()"></td>
+                <td><input id="od-ht" value="19" oninput="updateRxPreview()"></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--blue)">OG</strong></td>
+                <td><input id="og-sph" value="-1.75" oninput="updateRxPreview()"></td>
+                <td><input id="og-cyl" value="-0.50" oninput="updateRxPreview()"></td>
+                <td><input id="og-axe" value="80" oninput="updateRxPreview()"></td>
+                <td><input id="og-add" value="—" oninput="updateRxPreview()"></td>
+                <td><input id="og-ep" value="31.0" oninput="updateRxPreview()"></td>
+                <td><input id="og-ht" value="19" oninput="updateRxPreview()"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="card-hd" style="margin-top:16px; margin-bottom:10px;">
+            <div class="card-title">2. Verres, traitements &amp; monture</div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Verres &amp; indice</label>
+              <select id="rx-verre" onchange="updateRxPrice()">
+                <option value="Organique 1.56 HMC Anti-Bleu|6500">Organique 1.56 HMC Anti-Bleu — 6 500 DA</option>
+                <option value="Aminci 1.61 HMC Super Hydrophobe|11500" selected>Aminci 1.61 HMC Super Hydrophobe — 11 500 DA</option>
+                <option value="Photochromique 1.56 Transition|14500">Photochromique 1.56 Transition — 14 500 DA</option>
+                <option value="Progressif Freeform 1.67 HMC|24000">Progressif Freeform 1.67 HMC — 24 000 DA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fournisseur verrier</label>
+              <select id="rx-verrier">
+                <option>Verrier Labo Alger</option>
+                <option>OptiGlass Distribution</option>
+                <option>Stock Magasin (immédiat)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Monture sélectionnée (stock)</label>
+              <select id="rx-monture" onchange="updateRxPrice()">
+                <option value="Monture Titane Slim — Noir Mat|9500" selected>Monture Titane Slim — Noir Mat (9 500 DA)</option>
+                <option value="Monture Acétate Classic — Écaille|7200">Monture Acétate Classic — Écaille (7 200 DA)</option>
+                <option value="Monture Enfant Flexible TR90|4800">Monture Enfant Flexible TR90 (4 800 DA)</option>
+                <option value="Monture client (verres seuls)|0">Monture client — Verres seuls (0 DA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Acompte versé au comptoir (DA)</label>
+              <input id="rx-acompte" type="number" value="10000" step="500" oninput="updateRxPrice()">
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE CENTERING SCHEMATIC + SUMMARY -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">Schéma de centrage &amp; récapitulatif</div>
+            <span class="pill pill-em">Calcul temps réel</span>
+          </div>
+          <div class="lens-box">
+            <svg viewBox="0 0 360 128" width="100%" height="128" style="display:block;">
+              <!-- Bridge -->
+              <path d="M156 56 Q180 42 204 56" fill="none" stroke="#64748B" stroke-width="2.5"/>
+              <!-- OD Lens -->
+              <rect x="34" y="24" width="122" height="72" rx="28" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+              <line x1="95" y1="34" x2="95" y2="86" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+              <line x1="48" y1="60" x2="142" y2="60" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+              <circle cx="95" cy="60" r="4" fill="#1D4ED8"/>
+              <text x="95" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">OD (Œil Droit)</text>
+              <text id="svg-od" x="95" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">-2.25 (-0.75) 95°</text>
+              <!-- OG Lens -->
+              <rect x="204" y="24" width="122" height="72" rx="28" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+              <line x1="265" y1="34" x2="265" y2="86" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+              <line x1="218" y1="60" x2="312" y2="60" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+              <circle cx="265" cy="60" r="4" fill="#1D4ED8"/>
+              <text x="265" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">OG (Œil Gauche)</text>
+              <text id="svg-og" x="265" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">-1.75 (-0.50) 80°</text>
+              <!-- PD indicator -->
+              <text id="svg-ep" x="180" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">EP 62.5 mm</text>
+            </svg>
+          </div>
+
+          <div class="summary-box">
+            <div class="sum-row"><span>Paire de verres</span><strong class="num" id="sum-verre">11 500 DA</strong></div>
+            <div class="sum-row"><span>Monture</span><strong class="num" id="sum-monture">9 500 DA</strong></div>
+            <div class="sum-row sum-total"><span>Total équipement</span><span class="num" id="sum-total">21 000 DA</span></div>
+            <div class="sum-row" style="color:var(--emerald);"><span>Acompte encaissé</span><strong class="num" id="sum-ac">− 10 000 DA</strong></div>
+            <div class="sum-row" style="font-size:15px; font-weight:700; color:var(--blue); padding-top:6px;">
+              <span>Reste à payer à la livraison</span><span class="num" id="sum-reste">11 000 DA</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="saveOrdonnance()">Valider &amp; envoyer à l'atelier</button>
+            <button class="btn" onclick="openPrintBon()">Imprimer A5</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ATELIER & VERRIER VIEW -->
+    <section class="view" id="view-atelier">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Atelier &amp; suivi verrier</h1>
+          <p class="page-sub">Chaque montage suivi étape par étape — zéro verre oublié chez le fournisseur</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary" onclick="switchView('ordonnance')">+ Nouveau montage</button>
+        </div>
+      </div>
+
+      <div class="pipe-5" id="atelier-pipe"></div>
+
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dossier</th>
+              <th>Client</th>
+              <th>Correction OD / OG</th>
+              <th>Verres &amp; Verrier</th>
+              <th>Étape</th>
+              <th>Reste dû</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="atelier-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. STOCK & MONTURES VIEW -->
+    <section class="view" id="view-stock">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Stock montures, lentilles &amp; marges</h1>
+          <p class="page-sub">Quantités réelles, alertes de réapprovisionnement et marge nette par référence</p>
+        </div>
+        <div class="head-actions">
+          <span class="pill pill-am" id="stock-alert-pill">2 références en stock bas</span>
+        </div>
+      </div>
+
+      <div class="filters" id="stock-filters"></div>
+
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Réf / SKU</th>
+              <th>Désignation</th>
+              <th>Catégorie</th>
+              <th>Prix d'achat</th>
+              <th>Prix vente</th>
+              <th>Marge nette</th>
+              <th>Stock</th>
+              <th>Ajuster</th>
+            </tr>
+          </thead>
+          <tbody id="stock-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. DEVIS & FACTURES VIEW -->
+    <section class="view" id="view-devis">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Devis &amp; factures optiques</h1>
+          <p class="page-sub">Devis chiffrés numérotés, conversion en commande atelier en 1 clic et impression PDF</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary" onclick="switchView('ordonnance')">+ Créer un devis</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>N° Devis</th>
+              <th>Date</th>
+              <th>Client</th>
+              <th>Détail équipement</th>
+              <th>Montant</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="devis-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. CAISSE & ACOMPTES VIEW -->
+    <section class="view" id="view-caisse">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Caisse &amp; acomptes</h1>
+          <p class="page-sub">Suivi exact des acomptes encaissés et des soldes à percevoir à la remise des lunettes</p>
+        </div>
+      </div>
+      <div class="kpi-6" style="grid-template-columns: repeat(4, 1fr);" id="caisse-kpis"></div>
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dossier</th>
+              <th>Client</th>
+              <th>Total</th>
+              <th>Acompte</th>
+              <th>Reste à payer</th>
+              <th>Mode</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="caisse-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. STATISTIQUES VIEW -->
+    <section class="view" id="view-stats">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Statistiques &amp; rentabilité</h1>
+          <p class="page-sub">Répartition du chiffre d'affaires et de la marge nette par famille de produits</p>
+        </div>
+      </div>
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Marge par catégorie (mois en cours)</div></div>
+          <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+            <div>
+              <div class="sum-row"><strong>Verres correcteurs (HMC / Progressifs)</strong><span class="num">248 000 DA · 56 %</span></div>
+              <div style="height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden;"><div style="width:56%; height:100%; background:var(--blue);"></div></div>
+            </div>
+            <div>
+              <div class="sum-row"><strong>Montures optiques &amp; solaires</strong><span class="num">139 500 DA · 32 %</span></div>
+              <div style="height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden;"><div style="width:32%; height:100%; background:#3B82F6;"></div></div>
+            </div>
+            <div>
+              <div class="sum-row"><strong>Lentilles de contact &amp; solutions</strong><span class="num">52 500 DA · 12 %</span></div>
+              <div style="height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden;"><div style="width:12%; height:100%; background:#93C5FD;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Indicateurs clés du magasin</div></div>
+          <div class="list-row"><span class="list-meta">Panier moyen équipement complet</span><strong class="num">21 400 DA</strong></div>
+          <div class="list-row"><span class="list-meta">Délai moyen réception verrier</span><strong class="num">3,2 jours</strong></div>
+          <div class="list-row"><span class="list-meta">Taux de conversion devis → commande</span><strong class="num" style="color:var(--emerald)">78 %</strong></div>
+          <div class="list-row"><span class="list-meta">Clients à rappeler pour renouvellement (24 mois)</span><strong class="num" style="color:var(--blue)">14 dossiers</strong></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- PRINT / MESSAGE MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="card-hd" style="margin-bottom:12px;">
+      <div class="card-title" id="modal-title">Bon de Montage Atelier</div>
+      <button class="btn btn-sm" onclick="closeModal()">Fermer</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STAGES = ['Commandé verrier', 'Verres reçus', 'En montage', 'Prêt à livrer', 'Livré'];
+
+const ORDERS = [
+  { id: 'OPT-2026-0048', client: 'Client Test 01', initials: 'C1', phone: '0550 00 00 01', od: '-2.50 (-0.75) 90°', og: '-2.00 (-0.50) 85°', verre: 'Aminci 1.61 HMC Anti-Bleu', verrier: 'Verrier Labo Alger', monture: 'Titane Slim Noir', stage: 'Prêt à livrer', total: 21500, acompte: 10000, mode: 'Espèces' },
+  { id: 'OPT-2026-0047', client: 'Client Test 02', initials: 'C2', phone: '0550 00 00 02', od: '+1.25 Add +2.00', og: '+1.50 Add +2.00', verre: 'Progressif Freeform 1.67', verrier: 'OptiGlass Distribution', monture: 'Acétate Classic Écaille', stage: 'En montage', total: 31200, acompte: 15000, mode: 'CIB' },
+  { id: 'OPT-2026-0046', client: 'Client Test 03', initials: 'C3', phone: '0550 00 00 03', od: '-4.25 (-1.25) 170°', og: '-3.75 (-1.00) 10°', verre: 'Aminci 1.67 Super HMC', verrier: 'Verrier Labo Alger', monture: 'Titane Demi-Cerclée', stage: 'Commandé verrier', total: 26800, acompte: 12000, mode: 'Espèces' },
+  { id: 'OPT-2026-0045', client: 'Client Test 04', initials: 'C4', phone: '0550 00 00 04', od: '-1.00', og: '-1.25', verre: 'Photochromique 1.56', verrier: 'Stock Magasin', monture: 'Solaire Polarisée Noir', stage: 'Verres reçus', total: 19500, acompte: 10000, mode: 'Edahabia' },
+  { id: 'OPT-2026-0044', client: 'Client Test 05', initials: 'C5', phone: '0550 00 00 05', od: '-0.75 (-0.50) 180°', og: '-0.75 (-0.25) 175°', verre: 'Organique 1.56 Anti-Bleu', verrier: 'Stock Magasin', monture: 'Enfant TR90 Bleu', stage: 'Prêt à livrer', total: 11300, acompte: 5000, mode: 'Espèces' },
+  { id: 'OPT-2026-0043', client: 'Client Test 06', initials: 'C6', phone: '0550 00 00 06', od: '+2.00', og: '+2.25', verre: 'Organique 1.56 HMC', verrier: 'Stock Magasin', monture: 'Acétate Classique', stage: 'Livré', total: 13700, acompte: 13700, mode: 'Espèces' },
+  { id: 'OPT-2026-0042', client: 'Client Test 07', initials: 'C7', phone: '0550 00 00 07', od: '-3.00 (-0.50) 45°', og: '-2.75 (-0.50) 135°', verre: 'Aminci 1.61 Anti-Bleu', verrier: 'OptiGlass Distribution', monture: 'Monture client', stage: 'Commandé verrier', total: 11500, acompte: 6000, mode: 'Espèces' },
+  { id: 'OPT-2026-0041', client: 'Client Test 08', initials: 'C8', phone: '0550 00 00 08', od: '-1.50', og: '-1.50', verre: 'Lentilles Mensuelles Boîte 6', verrier: 'Stock Magasin', monture: '—', stage: 'Livré', total: 6400, acompte: 6400, mode: 'Espèces' }
+];
+
+const STOCK = [
+  { sku: 'MON-TI-01', name: 'Monture Titane Slim — Noir Mat', cat: 'Montures', buy: 4200, sell: 9500, qty: 14 },
+  { sku: 'MON-AC-04', name: 'Monture Acétate Classic — Écaille', cat: 'Montures', buy: 3100, sell: 7200, qty: 9 },
+  { sku: 'MON-EN-02', name: 'Monture Enfant Flexible TR90', cat: 'Montures', buy: 1900, sell: 4800, qty: 2 },
+  { sku: 'SOL-PL-07', name: 'Solaire Polarisée UV400 — Métal', cat: 'Solaires', buy: 3600, sell: 8900, qty: 7 },
+  { sku: 'LEN-MS-03', name: 'Lentilles Hydrogel Mensuelles (Boîte 6)', cat: 'Lentilles', buy: 2400, sell: 4800, qty: 16 },
+  { sku: 'LEN-TR-08', name: 'Lentilles Toriques Astigmates (Boîte 6)', cat: 'Lentilles', buy: 3800, sell: 6900, qty: 3 },
+  { sku: 'VER-156-BL', name: 'Verre Stock 1.56 HMC Anti-Bleu (Paire)', cat: 'Verres Stock', buy: 1800, sell: 6500, qty: 28 },
+  { sku: 'VER-161-SH', name: 'Verre Stock 1.61 Super Hydrophobe (Paire)', cat: 'Verres Stock', buy: 4100, sell: 11500, qty: 11 }
+];
+
+const DEVIS = [
+  { id: 'DEV-2026-019', date: '11/12/2026', client: 'Client Test 09', detail: 'Progressif Freeform 1.67 + Monture Titane Slim', total: 33500, status: 'En attente' },
+  { id: 'DEV-2026-018', date: '10/12/2026', client: 'Client Test 02', detail: 'Progressif Freeform 1.67 + Acétate Classic', total: 31200, status: 'Accepté' },
+  { id: 'DEV-2026-017', date: '09/12/2026', client: 'Client Test 10', detail: 'Photochromique 1.56 + Solaire Clip-On', total: 22400, status: 'En attente' },
+  { id: 'DEV-2026-016', date: '08/12/2026', client: 'Client Test 01', detail: 'Aminci 1.61 HMC Anti-Bleu + Titane Slim', total: 21500, status: 'Accepté' }
+];
+
+const CA_7D = [
+  { d: 'Sam', v: 24500 },
+  { d: 'Dim', v: 31200 },
+  { d: 'Lun', v: 19800 },
+  { d: 'Mar', v: 28400 },
+  { d: 'Mer', v: 22100 },
+  { d: 'Jeu', v: 34000 },
+  { d: 'Ven', v: 26500 }
+];
+
+let atelierFilter = 'Tous';
+let stockFilter = 'Tous';
+let searchTerm = '';
+
+function fmtDA(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DA'; }
+
+function stagePill(s) {
+  if (s === 'Prêt à livrer') return `<span class="pill pill-em">${s}</span>`;
+  if (s === 'En montage' || s === 'Verres reçus') return `<span class="pill pill-blue">${s}</span>`;
+  if (s === 'Commandé verrier') return `<span class="pill pill-am">${s}</span>`;
+  return `<span class="pill pill-sl">${s}</span>`;
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function switchView(view, subFilter) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + view);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+  if (view === 'atelier' && subFilter) atelierFilter = subFilter;
+  if (view === 'stock' && subFilter) stockFilter = subFilter;
+  renderAll();
+}
+
+function renderAll() {
+  const activeOrders = ORDERS.filter(o => o.stage !== 'Livré');
+  const readyCount = ORDERS.filter(o => o.stage === 'Prêt à livrer').length;
+  const pendingDevis = DEVIS.filter(d => d.status === 'En attente');
+  const totalAc = ORDERS.reduce((s, o) => s + o.acompte, 0);
+  const totalReste = ORDERS.reduce((s, o) => s + Math.max(0, o.total - o.acompte), 0);
+  const lowStock = STOCK.filter(s => s.qty <= 3).length;
+
+  document.getElementById('badge-clients').textContent = ORDERS.length;
+  document.getElementById('badge-atelier').textContent = activeOrders.length;
+  document.getElementById('notif-cnt').textContent = readyCount;
+
+  // 1. Dashboard KPIs (6 cards)
+  document.getElementById('dash-kpis').innerHTML = `
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Montages en cours</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/></svg></span></div><div class="kpi-val num">${activeOrders.length}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Prêts à livrer</span><span class="kpi-ico em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5"/></svg></span></div><div class="kpi-val num">${readyCount}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Devis en attente</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span></div><div class="kpi-val num">${pendingDevis.length}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Acomptes encaissés</span><span class="kpi-ico em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span></div><div class="kpi-val num">${fmtDA(totalAc)}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Soldes à percevoir</span><span class="kpi-ico am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="kpi-val num">${fmtDA(totalReste)}</div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-lbl">Alertes stock bas</span><span class="kpi-ico rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span></div><div class="kpi-val num">${lowStock}</div></div>
+  `;
+
+  // Chart
+  const maxV = Math.max(...CA_7D.map(x => x.v));
+  document.getElementById('dash-chart').innerHTML = CA_7D.map((x, i) => `
+    <div class="bar-col">
+      <div class="bar-val num">${(x.v/1000).toFixed(1)}k</div>
+      <div class="bar-fill ${i < 5 ? 'soft' : ''}" style="height:${Math.round((x.v / maxV) * 110)}px;"></div>
+      <div class="bar-lbl">${x.d}</div>
+    </div>
+  `).join('');
+
+  // Recent list
+  document.getElementById('dash-recent').innerHTML = ORDERS.slice(0, 5).map(o => `
+    <div class="list-row">
+      <div class="list-left">
+        <div class="avatar-sm">${o.initials}</div>
+        <div>
+          <div class="list-name">${o.client} <span class="num" style="font-weight:500;color:var(--text-3);">· ${o.id}</span></div>
+          <div class="list-meta">${o.verre} · ${o.monture}</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        ${stagePill(o.stage)}
+        <div class="list-meta num" style="margin-top:3px;font-weight:600;color:var(--text);">${fmtDA(o.total)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Filter helper
+  const q = searchTerm.trim().toLowerCase();
+  const match = o => !q || o.client.toLowerCase().includes(q) || o.id.toLowerCase().includes(q) || o.phone.includes(q);
+
+  // 2. Clients table
+  document.getElementById('clients-tbody').innerHTML = ORDERS.filter(match).map(o => {
+    const reste = Math.max(0, o.total - o.acompte);
+    return `<tr>
+      <td><div class="list-left"><div class="avatar-sm">${o.initials}</div><div><div class="list-name">${o.client}</div><div class="list-meta num">${o.id}</div></div></div></td>
+      <td class="num">${o.phone}</td>
+      <td class="num" style="font-size:12px;"><strong>OD</strong> ${o.od}<br><strong>OG</strong> ${o.og}</td>
+      <td>${o.verre}<br><span class="list-meta">${o.monture}</span></td>
+      <td class="num" style="font-weight:700;color:${reste > 0 ? 'var(--amber)' : 'var(--emerald)'}">${reste > 0 ? fmtDA(reste) : 'Soldé'}</td>
+      <td><button class="btn btn-sm" onclick="loadClientToRx('${o.id}')">Nouvelle ordonnance</button></td>
+    </tr>`;
+  }).join('');
+
+  // 4. Atelier Pipeline
+  document.getElementById('atelier-pipe').innerHTML = STAGES.map(st => {
+    const cnt = ORDERS.filter(o => o.stage === st).length;
+    return `<div class="pipe-card ${atelierFilter === st ? 'active' : ''}" onclick="atelierFilter = atelierFilter === '${st}' ? 'Tous' : '${st}'; renderAll();">
+      <div class="pipe-num num">${cnt}</div>
+      <div class="pipe-lbl">${st}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('atelier-tbody').innerHTML = ORDERS.filter(o => match(o) && (atelierFilter === 'Tous' || o.stage === atelierFilter)).map(o => {
+    const idx = STAGES.indexOf(o.stage);
+    const next = STAGES[idx + 1];
+    const reste = Math.max(0, o.total - o.acompte);
+    return `<tr>
+      <td class="num" style="font-weight:600;">${o.id}</td>
+      <td><strong>${o.client}</strong><br><span class="list-meta num">${o.phone}</span></td>
+      <td class="num" style="font-size:12px;">OD ${o.od}<br>OG ${o.og}</td>
+      <td>${o.verre}<br><span class="list-meta">${o.verrier}</span></td>
+      <td>${stagePill(o.stage)}</td>
+      <td class="num" style="font-weight:600;">${reste > 0 ? fmtDA(reste) : '<span style="color:var(--emerald)">Soldé</span>'}</td>
+      <td style="white-space:nowrap;">
+        ${next ? `<button class="btn btn-sm btn-primary" onclick="advanceStage('${o.id}')">→ ${next}</button>` : '<span class="pill pill-em">Terminé</span>'}
+        ${o.stage === 'Prêt à livrer' ? `<button class="btn btn-sm btn-emerald" style="margin-left:4px;" onclick="openReadyMsg('${o.id}')">Notifier</button>` : ''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  // 5. Stock
+  const cats = ['Tous', 'Montures', 'Solaires', 'Lentilles', 'Verres Stock'];
+  document.getElementById('stock-filters').innerHTML = cats.map(c => `<button class="f-chip ${stockFilter === c ? 'active' : ''}" onclick="stockFilter='${c}'; renderAll();">${c}</button>`).join('');
+  document.getElementById('stock-alert-pill').textContent = lowStock + ' référence(s) en stock bas';
+  document.getElementById('stock-tbody').innerHTML = STOCK.filter(s => stockFilter === 'Tous' || s.cat === stockFilter).map((s, i) => `
+    <tr>
+      <td class="num" style="font-weight:600;">${s.sku}</td>
+      <td><strong>${s.name}</strong></td>
+      <td><span class="pill pill-sl">${s.cat}</span></td>
+      <td class="num">${fmtDA(s.buy)}</td>
+      <td class="num" style="font-weight:600;">${fmtDA(s.sell)}</td>
+      <td class="num" style="font-weight:700;color:var(--emerald);">+ ${fmtDA(s.sell - s.buy)}</td>
+      <td class="num">${s.qty <= 3 ? `<span class="pill pill-rd">${s.qty} (Bas)</span>` : `<span class="pill pill-em">${s.qty}</span>`}</td>
+      <td>
+        <button class="btn btn-sm" onclick="adjStock('${s.sku}', -1)">−</button>
+        <button class="btn btn-sm" onclick="adjStock('${s.sku}', 1)">+</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // 6. Devis
+  document.getElementById('devis-tbody').innerHTML = DEVIS.map(d => `
+    <tr>
+      <td class="num" style="font-weight:600;">${d.id}</td>
+      <td class="num">${d.date}</td>
+      <td><strong>${d.client}</strong></td>
+      <td>${d.detail}</td>
+      <td class="num" style="font-weight:700;">${fmtDA(d.total)}</td>
+      <td>${d.status === 'Accepté' ? '<span class="pill pill-em">Accepté</span>' : '<span class="pill pill-am">En attente</span>'}</td>
+      <td>
+        ${d.status === 'En attente' ? `<button class="btn btn-sm btn-primary" onclick="acceptDevis('${d.id}')">Convertir en montage</button>` : '<span class="list-meta">Transféré atelier</span>'}
+      </td>
+    </tr>
+  `).join('');
+
+  // 7. Caisse
+  const totalCA = ORDERS.reduce((s, o) => s + o.total, 0);
+  document.getElementById('caisse-kpis').innerHTML = `
+    <div class="kpi-card"><span class="kpi-lbl">Total facturé</span><div class="kpi-val num">${fmtDA(totalCA)}</div></div>
+    <div class="kpi-card"><span class="kpi-lbl">Encaissé (acomptes + soldes)</span><div class="kpi-val num" style="color:var(--emerald)">${fmtDA(totalAc)}</div></div>
+    <div class="kpi-card"><span class="kpi-lbl">Restes à percevoir</span><div class="kpi-val num" style="color:var(--amber)">${fmtDA(totalReste)}</div></div>
+    <div class="kpi-card"><span class="kpi-lbl">Dossiers non soldés</span><div class="kpi-val num">${ORDERS.filter(o => o.total > o.acompte).length}</div></div>
+  `;
+  document.getElementById('caisse-tbody').innerHTML = ORDERS.map(o => {
+    const reste = Math.max(0, o.total - o.acompte);
+    return `<tr>
+      <td class="num" style="font-weight:600;">${o.id}</td>
+      <td><strong>${o.client}</strong></td>
+      <td class="num">${fmtDA(o.total)}</td>
+      <td class="num" style="color:var(--emerald);font-weight:600;">${fmtDA(o.acompte)}</td>
+      <td class="num" style="font-weight:700;color:${reste > 0 ? 'var(--amber)' : 'var(--emerald)'}">${reste > 0 ? fmtDA(reste) : '0 DA'}</td>
+      <td><span class="pill pill-sl">${o.mode}</span></td>
+      <td>${reste > 0 ? `<button class="btn btn-sm btn-primary" onclick="encaisserSolde('${o.id}')">Encaisser solde</button>` : '<span class="pill pill-em">Soldé</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function updateRxPreview() {
+  const odS = document.getElementById('od-sph').value || '0.00';
+  const odC = document.getElementById('od-cyl').value || '0.00';
+  const odA = document.getElementById('od-axe').value || '0';
+  const ogS = document.getElementById('og-sph').value || '0.00';
+  const ogC = document.getElementById('og-cyl').value || '0.00';
+  const ogA = document.getElementById('og-axe').value || '0';
+  const epD = parseFloat(document.getElementById('od-ep').value) || 0;
+  const epG = parseFloat(document.getElementById('og-ep').value) || 0;
+  document.getElementById('svg-od').textContent = `${odS} (${odC}) ${odA}°`;
+  document.getElementById('svg-og').textContent = `${ogS} (${ogC}) ${ogA}°`;
+  document.getElementById('svg-ep').textContent = `EP ${(epD + epG).toFixed(1)} mm`;
+}
+
+function updateRxPrice() {
+  const vPrice = parseInt(document.getElementById('rx-verre').value.split('|')[1], 10) || 0;
+  const mPrice = parseInt(document.getElementById('rx-monture').value.split('|')[1], 10) || 0;
+  const ac = parseInt(document.getElementById('rx-acompte').value, 10) || 0;
+  const tot = vPrice + mPrice;
+  const reste = Math.max(0, tot - ac);
+  document.getElementById('sum-verre').textContent = fmtDA(vPrice);
+  document.getElementById('sum-monture').textContent = fmtDA(mPrice);
+  document.getElementById('sum-total').textContent = fmtDA(tot);
+  document.getElementById('sum-ac').textContent = '− ' + fmtDA(ac);
+  document.getElementById('sum-reste').textContent = fmtDA(reste);
+}
+
+function saveOrdonnance() {
+  const num = 'OPT-2026-00' + (49 + ORDERS.length - 8);
+  const client = document.getElementById('rx-client').value.trim() || 'Client Test';
+  const phone = document.getElementById('rx-phone').value.trim() || '0550 00 00 99';
+  const [verre, vP] = document.getElementById('rx-verre').value.split('|');
+  const [monture, mP] = document.getElementById('rx-monture').value.split('|');
+  const ac = parseInt(document.getElementById('rx-acompte').value, 10) || 0;
+  const tot = parseInt(vP, 10) + parseInt(mP, 10);
+  ORDERS.unshift({
+    id: num,
+    client,
+    initials: 'CT',
+    phone,
+    od: `${document.getElementById('od-sph').value} (${document.getElementById('od-cyl').value}) ${document.getElementById('od-axe').value}°`,
+    og: `${document.getElementById('og-sph').value} (${document.getElementById('og-cyl').value}) ${document.getElementById('og-axe').value}°`,
+    verre,
+    verrier: document.getElementById('rx-verrier').value,
+    monture,
+    stage: 'Commandé verrier',
+    total: tot,
+    acompte: ac,
+    mode: 'Espèces'
+  });
+  toast(`Dossier ${num} enregistré et envoyé à l'atelier`);
+  switchView('atelier');
+}
+
+function loadClientToRx(id) {
+  const o = ORDERS.find(x => x.id === id);
+  if (!o) return;
+  document.getElementById('rx-client').value = o.client;
+  document.getElementById('rx-phone').value = o.phone;
+  switchView('ordonnance');
+  toast(`Fiche ${o.client} chargée dans l'ordonnance`);
+}
+
+function advanceStage(id) {
+  const o = ORDERS.find(x => x.id === id);
+  if (!o) return;
+  const i = STAGES.indexOf(o.stage);
+  if (i < STAGES.length - 1) {
+    o.stage = STAGES[i + 1];
+    renderAll();
+    toast(`${o.id} passé à : ${o.stage}`);
+  }
+}
+
+function adjStock(sku, delta) {
+  const s = STOCK.find(x => x.sku === sku);
+  if (!s) return;
+  s.qty = Math.max(0, s.qty + delta);
+  renderAll();
+  toast(`Stock ${s.sku} mis à jour : ${s.qty} unités`);
+}
+
+function acceptDevis(id) {
+  const d = DEVIS.find(x => x.id === id);
+  if (!d) return;
+  d.status = 'Accepté';
+  renderAll();
+  toast(`${d.id} converti en commande atelier`);
+}
+
+function encaisserSolde(id) {
+  const o = ORDERS.find(x => x.id === id);
+  if (!o) return;
+  o.acompte = o.total;
+  renderAll();
+  toast(`Solde encaissé pour ${o.client} (${o.id}) — Reçu prêt`);
+}
+
+function openPrintBon() {
+  const client = document.getElementById('rx-client').value;
+  const verre = document.getElementById('rx-verre').value.split('|')[0];
+  const monture = document.getElementById('rx-monture').value.split('|')[0];
+  document.getElementById('modal-title').textContent = 'Bon de Montage Atelier · Format A5';
+  document.getElementById('modal-body').innerHTML = `
+    <div style="border:1px solid var(--border); border-radius:10px; padding:16px; background:var(--surface-2); font-size:13px;">
+      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px;">
+        <div><strong>OPTIQUE DÉMO — ClinixOS Optique</strong><div class="list-meta">Bon de montage atelier &amp; reçu client</div></div>
+        <div class="num" style="text-align:right;"><strong>${document.getElementById('rx-num').textContent}</strong><div class="list-meta">11/12/2026</div></div>
+      </div>
+      <div style="margin-bottom:10px;"><strong>Client :</strong> ${client} (${document.getElementById('rx-phone').value})</div>
+      <div class="num" style="margin-bottom:10px;">
+        <div><strong>OD :</strong> Sph ${document.getElementById('od-sph').value} · Cyl ${document.getElementById('od-cyl').value} · Axe ${document.getElementById('od-axe').value}° · EP ${document.getElementById('od-ep').value} mm</div>
+        <div><strong>OG :</strong> Sph ${document.getElementById('og-sph').value} · Cyl ${document.getElementById('og-cyl').value} · Axe ${document.getElementById('og-axe').value}° · EP ${document.getElementById('og-ep').value} mm</div>
+      </div>
+      <div style="margin-bottom:10px;"><strong>Verres :</strong> ${verre}<br><strong>Monture :</strong> ${monture}</div>
+      <div style="border-top:1px solid var(--border); padding-top:8px; display:flex; justify-content:space-between;">
+        <span>Total : <strong class="num">${document.getElementById('sum-total').textContent}</strong></span>
+        <span>Acompte : <strong class="num">${document.getElementById('sum-ac').textContent}</strong></span>
+        <span style="color:var(--blue)">Reste : <strong class="num">${document.getElementById('sum-reste').textContent}</strong></span>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn" onclick="closeModal()">Fermer</button>
+      <button class="btn btn-primary" onclick="window.print()">Imprimer</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function openReadyMsg(id) {
+  const o = ORDERS.find(x => x.id === id);
+  if (!o) return;
+  const reste = Math.max(0, o.total - o.acompte);
+  document.getElementById('modal-title').textContent = 'Message prêt à livrer — ' + o.client;
+  document.getElementById('modal-body').innerHTML = `
+    <p class="list-meta" style="margin-bottom:10px;">Message prêt à copier / envoyer au client (${o.phone}) :</p>
+    <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:13px; line-height:1.6;">
+      Bonjour ${o.client}, vos lunettes (dossier <strong>${o.id}</strong>) sont prêtes et contrôlées à l'atelier Optique Démo. Reste à régler à la remise : <strong>${fmtDA(reste)}</strong>. Nous vous accueillons de 9h à 18h.
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-primary" onclick="closeModal(); toast('Message copié dans le presse-papiers')">Copier le message</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+
+document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+document.getElementById('global-search').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  renderAll();
+});
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  document.getElementById('theme-lbl').textContent = dark ? 'Thème clair' : 'Thème sombre';
+});
+
+// Deep link ?tab=...
+const params = new URLSearchParams(location.search);
+const initTab = params.get('tab');
+updateRxPreview();
+updateRxPrice();
+renderAll();
+if (initTab && document.getElementById('view-' + initTab)) switchView(initTab);
+</script>
+</body>
+</html>
