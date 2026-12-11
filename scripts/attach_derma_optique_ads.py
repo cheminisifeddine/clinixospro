@@ -23,20 +23,24 @@ ADS = [
         "ad_name": "Derma_Photo01_SecretMedical_29900DA",
         "image_hash": "b49d4d9719df8c05b9a0efb8d81d17e7",
         "link": "https://clinixospro.com/derma/?utm_source=facebook&utm_medium=paid_social&utm_campaign=derma_photo_launch_29900&utm_content=photo01_secret_medical_4x5",
-        "headline": "29 900 DA à vie · 3 PC · 100 % Hors-Ligne",
-        "description": "Photos AES-256 · Livraison 48h COD · Garantie 15j",
+        "headline": "ClinixOS Derma & Laser : 29 900 DA Licence à vie",
+        "description": "100% Hors-ligne | 3 PC inclus | Paiement à la livraison",
         "cta": "ORDER_NOW",
         "message": (
-            "Vous gardez encore les photos Avant/Après de vos patientes dans la galerie de votre téléphone ?\n\n"
-            "Un cahier laser raturé, une photo égarée ou un seul versement de forfait oublié à l’accueil (30 000 DA) coûte déjà plus cher qu’un logiciel complet.\n\n"
-            "Avec ClinixOS Derma & Laser (100 % hors-ligne · Conforme Loi 18-07) :\n"
-            "✓ Photos Avant/Après par QR Wi-Fi local (sans Internet) : chiffrées AES-256 sur votre PC Médecin, strictement invisibles à la Réception.\n"
-            "✓ Fluences Laser Candela / Alma / Deka & lots Botox retrouvés en 1 clic (sécurité Phototype IV–VI).\n"
-            "✓ Zéro tranche de forfait oubliée : alerte « Séance 4/6 · Reste à payer » au check-in + reçu bilingue A5.\n"
-            "✓ Ordonnances A5 FR/AR en 15 secondes : base ANPP, Trio de Kligman 1-clic & 78 dermocosmétiques Algérie.\n\n"
-            "🎁 Offre Lancement (10 premiers cabinets) : 29 900 DA une seule fois à vie (au lieu de 50 000 DA · 0 DA/mois · 3 PC inclus : Médecin + Cabine + Réception).\n"
-            "📦 Coffret Clé USB livré en 48h (58 wilayas) · Paiement à la livraison · Installation AnyDesk offerte · Garantie 15j BaridiMob.\n\n"
-            "👇 Voir la démo en ligne ou commander sans avance :"
+            "Docteur, gérez votre cabinet de dermatologie & laser sans abonnement et sans dépendre d'Internet.\n\n"
+            "ClinixOS Derma & Laser — 29 900 DA seulement, licence à vie (au lieu de 50 000 DA).\n\n"
+            "Un logiciel pensé pour le quotidien des dermatologues et centres laser en Algérie :\n\n"
+            "• 100% hors-ligne — aucune connexion Internet nécessaire, conforme Loi 18-07\n"
+            "• Photos Avant/Après par QR Wi-Fi local — chiffrées AES-256 sur votre PC Médecin, invisibles à la réception\n"
+            "• Séances Laser & Injectables — rappel des fluences Candela / Alma / Deka, Phototype IV–VI et lots Botox en 1 clic\n"
+            "• Forfaits & Caisse — alerte « Séance 4/6 · Reste à payer » au check-in + reçu A5 bilingue\n"
+            "• Ordonnances A5 FR/AR en 15 sec — base ANPP, Trio de Kligman 1-clic, 78 dermocosmétiques & sécurité Roaccutane\n"
+            "• 3 postes inclus — Bureau Médecin + Cabine Laser + Réception synchronisés en réseau local\n\n"
+            "Une seule fois : 29 900 DA. Aucun abonnement mensuel.\n\n"
+            "📦 Coffret Clé USB + installation à distance AnyDesk offerte + garantie 15 jours BaridiMob.\n\n"
+            "🚚 Livraison 48h au cabinet (58 wilayas)\n"
+            "💵 Paiement à la livraison\n\n"
+            "👉 Commandez ClinixOS Derma & Laser : clinixospro.com/derma"
         ),
     },
     {
@@ -46,20 +50,24 @@ ADS = [
         "ad_name": "Optique_Photo01_ODOG_Atelier_14900DA",
         "image_hash": "fb26f093ad3a3dedb7fc4871fbaa07f5",
         "link": "https://clinixospro.com/optique/?utm_source=facebook&utm_medium=paid_social&utm_campaign=optique_photo_launch_14900&utm_content=photo01_odog_atelier_4x5",
-        "headline": "14 900 DA à vie · Logiciel Optique Hors-Ligne",
-        "description": "2 Postes LAN · Livraison 58 wilayas COD · 0 DA/mois",
+        "headline": "ClinixOS Optique : 14 900 DA Licence à vie",
+        "description": "100% Hors-ligne | 2 Postes LAN | Paiement à la livraison",
         "cta": "ORDER_NOW",
         "message": (
-            "Vous gérez un magasin d'optique en Algérie ? 👓\n\n"
-            "Une seule paire de verres progressifs mal commandée chez le verrier = 15 000 DA perdus. Un solde client oublié sur un cahier = votre marge qui fond.\n\n"
-            "Avec ClinixOS Optique (100 % hors-ligne · 0 DA/mois) :\n"
-            "✓ Ordonnances OD/OG complètes en 15 sec (Sphère, Cylindre, Axe, Add, EP, Hauteur + schéma de centrage & bon d'atelier A5).\n"
-            "✓ Suivi atelier & verriers en 5 étapes : Commandé → Verres reçus → En montage → Prêt à livrer → Livré.\n"
-            "✓ Stock montures, solaires, lentilles & marge nette réelle en DA.\n"
-            "✓ Devis PDF, factures, caisse (Espèces, CIB, Edahabia), acomptes & restes à percevoir au dinar près.\n\n"
-            "💰 Offre Lancement : 14 900 DA licence définitive à vie (au lieu de 35 000 DA · 2 postes LAN inclus : Comptoir + Atelier).\n"
-            "📦 Livraison Clé USB 58 wilayas (Yalidine / Maystro) · Paiement à la livraison après vérification du colis · Garantie 7 jours.\n\n"
-            "👇 Testez la démo interactive ou commandez sans avance :"
+            "Opticien, gérez votre magasin d'optique sans abonnement et sans dépendre d'Internet.\n\n"
+            "ClinixOS Optique — 14 900 DA seulement, licence à vie (au lieu de 35 000 DA).\n\n"
+            "Un logiciel pensé pour le quotidien des magasins d'optique en Algérie :\n\n"
+            "• 100% hors-ligne — aucune connexion Internet nécessaire, vos données restent sur votre PC\n"
+            "• Ordonnances OD/OG en 15 sec — Sphère, Cylindre, Axe, Addition, EP, Hauteur & schéma de centrage\n"
+            "• Suivi atelier & verriers — Commandé → Verres reçus → En montage → Prêt à livrer + bon d'atelier A5\n"
+            "• Stock montures, solaires & lentilles — alertes stock bas et marge nette réelle en DA\n"
+            "• Devis PDF, factures & caisse — acomptes et restes à percevoir suivis au dinar près (Espèces, CIB, Edahabia)\n"
+            "• 2 postes inclus — Comptoir + Atelier synchronisés en réseau local LAN\n\n"
+            "Une seule fois : 14 900 DA. Aucun abonnement mensuel.\n\n"
+            "📦 Clé USB d'installation + carte licence + assistance WhatsApp offerte + garantie 7 jours.\n\n"
+            "🚚 Livraison au magasin (58 wilayas · Yalidine / Maystro)\n"
+            "💵 Paiement à la livraison après vérification du colis\n\n"
+            "👉 Commandez ClinixOS Optique : clinixospro.com/optique"
         ),
     },
 ]
