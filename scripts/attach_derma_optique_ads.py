@@ -50,6 +50,22 @@ OPTIQUE_MSG = (
     "👉 Commandez ClinixOS Optique : clinixospro.com/optique"
 )
 
+GYNECO_MSG = (
+    "Docteur, gérez votre cabinet de Gynécologie-Obstétrique sans abonnement et sans dépendre d'Internet.\n\n"
+    "ClinixOS Gynéco — 24 900 DA seulement, licence à vie 2 PC (au lieu de 45 000 DA).\n\n"
+    "Un logiciel conçu pour le rythme réel des gynécologues-obstétriciens en Algérie :\n\n"
+    "• 100% hors-ligne — dossiers patientes et clichés d'échographie restent sur votre PC (conforme Loi 18-07)\n"
+    "• Suivi de grossesse intelligent — DDR → Terme exact (SA + Jours), DPA 40/41 SA, alerte rouge Rhésus Négatif (Anti-D / RAI) & bilan prénatal DZ\n"
+    "• Comptes-rendus d'échographie en 30 sec — modèles T1, T2 Morphologique, T3 Croissance & Pelvien avec calcul auto EPF Hadlock + grille 2 ou 4 clichés A4\n"
+    "• Ordonnances A5 bilingues FR/AR — favoris gynéco 1-clic, marges réglables au mm pour vos pré-imprimés & N° de série optionnel\n"
+    "• 2 postes inclus — Poste Secrétaire (accueil 10 sec & Caisse) ↔ Poste Médecin synchronisés en réseau local sans Wi-Fi internet, compatible Windows 7/8/10/11\n\n"
+    "Une seule fois : 24 900 DA. Aucun abonnement mensuel (0 DA/mois).\n\n"
+    "📦 Clé USB d'installation + personnalisation en-tête FR/AR + mise en service AnyDesk offerte + garantie 15 jours BaridiMob.\n\n"
+    "🚚 Livraison Express 48h au cabinet ou Stop-Desk (58 wilayas)\n"
+    "💵 Paiement à la livraison — Support & Démo : 0558 495 780\n\n"
+    "👉 Testez la démo 15 sec & commandez : clinixospro.com/gyneco"
+)
+
 ADS = [
     {
         "key": "derma_photo",
@@ -104,6 +120,33 @@ ADS = [
         "description": "Démo 34s · 2 Postes LAN · 100% Hors-ligne · COD 58 wilayas",
         "cta": "ORDER_NOW",
         "message": OPTIQUE_MSG,
+    },
+    {
+        "key": "gyneco_photo",
+        "kind": "photo",
+        "campaign_id": "52624610984197",
+        "adset_id": "52624610986597",
+        "ad_name": "Gyneco_Photo01_Echo30s_Hadlock_24900DA",
+        "image_hash": "78996e0dfaef5098095adf87d7a6daa7",
+        "link": "https://clinixospro.com/gyneco/?utm_source=facebook&utm_medium=paid_social&utm_campaign=gyneco_launch_24900&utm_content=photo01_echo30s_4x5",
+        "headline": "ClinixOS Gynéco : 24 900 DA Licence à vie (2 PC)",
+        "description": "Écho 30s Hadlock · 100% Hors-ligne · Clé USB 48h COD",
+        "cta": "ORDER_NOW",
+        "message": GYNECO_MSG,
+    },
+    {
+        "key": "gyneco_video",
+        "kind": "video",
+        "campaign_id": "52624610984197",
+        "adset_id": "52624610986597",
+        "ad_name": "Gyneco_Video01_Demo31s_24900DA",
+        "video_id": "1727902538853644",
+        "image_hash": "78996e0dfaef5098095adf87d7a6daa7",
+        "link": "https://clinixospro.com/gyneco/?utm_source=facebook&utm_medium=paid_social&utm_campaign=gyneco_launch_24900&utm_content=video01_demo31s_9x16",
+        "headline": "ClinixOS Gynéco : 24 900 DA Licence à vie (2 PC)",
+        "description": "Démo 31s · Suivi SA/DPA & Écho Hadlock · COD 58 wilayas",
+        "cta": "ORDER_NOW",
+        "message": GYNECO_MSG,
     },
 ]
 

@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démo Interactive — ClinixOS Gynéco (5 Cas Cliniques Algériens en Direct)</title>
+  <meta name="description" content="Testez ClinixOS Gynéco en 15 secondes sans installation : suivi de grossesse SA/DPA, alertes Rh-, biométrie Écho Hadlock EPF, ordonnances A5 bilingues et vue Secrétaire.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23BE185D'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-slate: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --rose: #BE185D;
+      --rose-dark: #9D174D;
+      --rose-soft: #FDF2F8;
+      --rose-border: #FBCFE8;
+      --alert-red: #DC2626;
+      --alert-bg: #FEF2F2;
+      --alert-border: #FECACA;
+      --warn-amber: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --ok-green: #15803D;
+      --ok-bg: #F0FDF4;
+      --ok-border: #BBF7D0;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 112px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-slate);
+      line-height: 1.48;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* All inputs >= 16px so mobile iOS never auto-zooms */
+    input, select, textarea {
+      font-size: 16px;
+      color: var(--text-main);
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-height: 42px;
+      max-width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.14);
+    }
+
+    /* ── Top Clinical App Header ── */
+    .demo-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--rose);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .live-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-green);
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 880px) {
+      .header-controls {
+        width: auto;
+      }
+    }
+
+    /* Role Switcher Pill */
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 880px) {
+      .role-switcher {
+        display: inline-flex;
+        flex: initial;
+      }
+    }
+
+    .role-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .role-btn.active {
+      background: var(--bg-white);
+      color: var(--rose);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .header-back {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-slate);
+    }
+
+    .header-back:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* ── Main App Layout ── */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .app-shell {
+        grid-template-columns: 320px minmax(0, 1fr);
+        padding: 20px;
+      }
+    }
+
+    /* ── Sidebar: 5 Algerian Clinical Cases + 10s Add ── */
+    .sidebar-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-new-patient {
+      appearance: none;
+      border: 1px solid var(--rose);
+      background: var(--rose);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-new-patient:hover {
+      background: var(--rose-dark);
+    }
+
+    .patient-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .patient-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+      min-width: 0;
+    }
+
+    .patient-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .patient-item.active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      box-shadow: 0 0 0 1px var(--rose);
+    }
+
+    .patient-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .patient-item-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .patient-row-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .badge-red {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+      color: var(--alert-red);
+    }
+
+    .badge-green {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-green);
+    }
+
+    .badge-amber {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-amber);
+    }
+
+    /* ── Workspace Area ── */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .patient-banner {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .banner-name {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .banner-meta {
+      font-size: 13px;
+      color: var(--text-body);
+      margin: 3px 0 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rh-banner-alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      color: var(--alert-red);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rh-banner-alert[hidden] {
+      display: none;
+    }
+
+    /* Module Tabs */
+    .module-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 680px) {
+      .module-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .mod-tab-btn {
+      appearance: none;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .mod-tab-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mod-tab-btn.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+
+    /* Clinical Panels */
+    .clinical-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .clinical-card[hidden] {
+      display: none;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-controls.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-controls.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .grid-controls.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-tile {
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .kpi-tile.rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .kpi-tile.rose .kpi-value {
+      color: var(--rose);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .toggle-opt {
+      appearance: none;
+      border: 0;
+      background: var(--bg-white);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .toggle-opt.active {
+      background: var(--rose);
+      color: #FFFFFF;
+    }
+
+    /* Bilan Prénatal 7-Item Checklist */
+    .bilan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .bilan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .bilan-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bilan-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Prenatal Consultation Cards/Rows */
+    .visits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .visit-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--bg-slate);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 720px) {
+      .visit-row {
+        grid-template-columns: 1fr 1fr 1.1fr 0.9fr 1.6fr;
+      }
+    }
+
+    .visit-row.hta-alert {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+    }
+
+    /* Buttons */
+    .btn-action {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-white);
+      color: var(--text-main);
+    }
+
+    .btn-action:hover {
+      background: var(--bg-slate);
+    }
+
+    .btn-action.primary {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .btn-action.primary:hover {
+      background: var(--rose-dark);
+    }
+
+    /* Echo Template Pills */
+    .tpl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tpl-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-slate);
+      color: var(--text-body);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tpl-pill.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .morpho-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    @media (min-width: 720px) {
+      .morpho-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .morpho-item {
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+    }
+
+    .cliches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 560px) {
+      .cliches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Ordonnance Favorites & List */
+    .fav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .fav-btn {
+      appearance: none;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fav-btn:hover {
+      background: #FCE7F3;
+    }
+
+    .rx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .rx-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+    }
+
+    .rx-remove {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--alert-red);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Secretary Lock Banner */
+    .privacy-lock-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: #FFF1F2;
+      border: 1px dashed var(--rose);
+      color: var(--text-main);
+    }
+
+    /* ── Modals (10s New Patient & Bilingual Print Preview) ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 12px 90px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-top: 12px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-box.small {
+      max-width: 440px;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Bilingual Printable Paper Sheet */
+    .print-sheet {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 20px 18px;
+      color: #0F172A;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .print-sheet.a5-mode {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .sheet-bilingual-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #0F172A;
+    }
+
+    .sheet-fr {
+      font-size: 12.5px;
+    }
+
+    .sheet-ar {
+      text-align: right;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .sheet-doc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Sticky Bottom CTA Bar ── */
+    .sticky-cta-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.97);
+      color: #FFFFFF;
+      border-top: 1px solid #334155;
+      padding: 10px 14px;
+    }
+
+    .sticky-cta-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .sticky-cta-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F8FAFC;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rose);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #F43F5E;
+      width: 100%;
+      text-align: center;
+    }
+
+    .sticky-cta-btn:hover {
+      background: var(--rose-dark);
+    }
+
+    @media (min-width: 680px) {
+      .sticky-cta-btn {
+        width: auto;
+      }
+      .sticky-cta-text {
+        font-size: 14px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .demo-header,
+      .app-shell,
+      .sticky-cta-bar,
+      .modal-toolbar,
+      #new-patient-modal {
+        display: none !important;
+      }
+      #print-preview-modal {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      .modal-box {
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-sheet {
+        border: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Clinical Header -->
+  <header class="demo-header">
+    <div class="demo-header-inner">
+      <div class="demo-brand">
+        <a href="../" class="brand-icon" title="Retour à la présentation ClinixOS Gynéco">+</a>
+        <span class="brand-title" data-brand="productName">ClinixOS Gynéco</span>
+        <span class="live-badge">● Démo Interactive Hors-Ligne</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="role-switcher" role="group" aria-label="Basculer entre Poste Médecin et Poste Secrétaire">
+          <button type="button" id="role-medecin-btn" class="role-btn active">
+            Vue Médecin
+          </button>
+          <button type="button" id="role-secretaire-btn" class="role-btn">
+            Vue Secrétaire (Notes privées verrouillées)
+          </button>
+        </div>
+        <a href="tel:+213558495780" data-brand-tel class="header-back tabular">
+          ☎ <span data-brand="supportPhone">0558 495 780</span>
+        </a>
+        <a href="../" class="header-back">← Offre &amp; Tarif</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar: 5 Preloaded Algerian Clinical Cases -->
+    <aside class="sidebar-card" aria-label="Salle d'attente et dossiers patientes">
+      <div class="sidebar-top">
+        <h2 class="sidebar-heading">Patientes (<span id="patients-count">5</span>)</h2>
+        <button type="button" id="btn-open-new-patient" class="btn-new-patient">
+          + Nouvelle Patiente (10s)
+        </button>
+      </div>
+      <div id="patient-list" class="patient-list"></div>
+    </aside>
+
+    <!-- Right Clinical Workspace -->
+    <main class="workspace">
+      <!-- Active Patient Clinical Banner -->
+      <section class="patient-banner" aria-label="Identité et alertes patiente">
+        <div class="banner-top">
+          <div>
+            <h1 id="active-patient-name" class="banner-name">Mme Amrani Meriem</h1>
+            <p id="active-patient-meta" class="banner-meta">28 ans · 0551 42 88 19 · Alger</p>
+          </div>
+          <div id="active-patient-pills" class="banner-pills"></div>
+        </div>
+
+        <!-- Automatic Red Rh- Alert Banner -->
+        <div id="rh-alert-banner" class="rh-banner-alert" role="status">
+          <span id="rh-alert-text">⚠ Alerte Rh- (Groupe O-) : Prophylaxie Anti-D / RAI à vérifier</span>
+          <span class="badge badge-red">Protocole Anti-D 28 SA &amp; Post-Partum</span>
+        </div>
+      </section>
+
+      <!-- 4 Clinical Module Tabs -->
+      <nav class="module-tabs" aria-label="Modules du dossier patiente">
+        <button type="button" class="mod-tab-btn active" data-mod-tab="grossesse">
+          1. Suivi de Grossesse
+        </button>
+        <button type="button" class="mod-tab-btn" data-mod-tab="echo">
+          2. Échographie 30s
+        </button>
+        <button type="button" class="mod-tab-btn" data-mod-tab="ordonnance">
+          3. Ordonnance A5 &amp; Certificats
+        </button>
+        <button type="button" class="mod-tab-btn" data-mod-tab="caisse">
+          4. Gynéco, Caisse &amp; Notes
+        </button>
+      </nav>
+
+      <!-- Secretary Mode Info Banner (shown when Vue Secrétaire active) -->
+      <div id="secretary-mode-notice" class="privacy-lock-box" hidden>
+        <strong>🔒 Poste Secrétaire Actif (Synchronisation LAN 2 PC)</strong> — Accueil patiente en 10 secondes, salle d'attente et encaissement Caisse autorisés. <strong>Les notes cliniques privées, la biométrie et les prescriptions médicales sont verrouillées par le médecin.</strong>
+      </div>
+
+      <!-- TAB 1: SUIVI DE GROSSESSE -->
+      <section id="panel-grossesse" class="clinical-card" aria-label="Suivi de Grossesse">
+        <div class="card-title-row">
+          <h2 class="card-title">Suivi de Grossesse Intelligent (DDR / DDG → SA + DPA)</h2>
+          <span id="pregnancy-formula-badge" class="badge badge-rose">G2 P1 A0 C0</span>
+        </div>
+
+        <div class="grid-controls cols-4">
+          <div class="field-box">
+            <label class="field-label" for="input-ddr">DDR (Dernières Règles)</label>
+            <input type="date" id="input-ddr" class="tabular">
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="input-ddg">DDG (Début Grossesse)</label>
+            <input type="date" id="input-ddg" class="tabular">
+          </div>
+          <div class="field-box">
+            <span class="field-label">Mode Calcul DPA</span>
+            <div class="toggle-group">
+              <button type="button" id="btn-dpa-40" class="toggle-opt active">40 SA (DZ)</button>
+              <button type="button" id="btn-dpa-41" class="toggle-opt">41 SA (FR)</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="select-blood-group">Groupe Sanguin / Rh</label>
+            <select id="select-blood-group">
+              <option value="O-">O- (Rhésus Négatif)</option>
+              <option value="A-">A- (Rhésus Négatif)</option>
+              <option value="B-">B- (Rhésus Négatif)</option>
+              <option value="AB-">AB- (Rhésus Négatif)</option>
+              <option value="O+">O+ (Rhésus Positif)</option>
+              <option value="A+">A+ (Rhésus Positif)</option>
+              <option value="B+">B+ (Rhésus Positif)</option>
+              <option value="AB+">AB+ (Rhésus Positif)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Computed Obstetric KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-tile rose">
+            <span class="kpi-label">Terme Exact</span>
+            <span id="kpi-terme" class="kpi-value">22 SA + 3 j</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">DPA Prévue</span>
+            <span id="kpi-dpa" class="kpi-value">—</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Trimestre Actif</span>
+            <span id="kpi-trimestre" class="kpi-value">T2</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Dernière EPF Hadlock</span>
+            <span id="kpi-epf-summary" class="kpi-value">506 g</span>
+          </div>
+        </div>
+
+        <!-- Specific Gynéco / Fertilité Context if non-pregnant case -->
+        <div id="non-pregnancy-context" style="margin-bottom:16px;" hidden></div>
+
+        <!-- 7 Algerian Bilan Prénatal Checklist -->
+        <div class="card-title-row" style="margin-top:8px;">
+          <h3 class="card-title" style="font-size:14.5px;">Checklist Bilan Prénatal Algérie (Cliquez pour changer le statut)</h3>
+          <span class="badge">7 examens standards</span>
+        </div>
+        <div id="bilan-checklist" class="bilan-grid"></div>
+
+        <!-- Prenatal Visits Table + Live HTA Alert Add -->
+        <div class="card-title-row">
+          <h3 class="card-title" style="font-size:14.5px;">Consultations Prénatales (Alerte rouge si TA ≥ 140/90 mmHg)</h3>
+        </div>
+        <div id="prenatal-visits-list" class="visits-list"></div>
+
+        <form id="add-visit-form" class="grid-controls cols-4" style="background:var(--bg-slate);padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:0;">
+          <div class="field-box">
+            <label class="field-label" for="visit-poids">Poids (kg)</label>
+            <input type="number" id="visit-poids" step="0.1" value="67.0">
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="visit-sys">TA Systolique (mmHg)</label>
+            <input type="number" id="visit-sys" value="142">
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="visit-dia">TA Diastolique (mmHg)</label>
+            <input type="number" id="visit-dia" value="92">
+          </div>
+          <div class="field-box" style="justify-content:flex-end;">
+            <button type="submit" class="btn-action primary" style="width:100%;">
+              + Ajouter Visite Prénatale
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 2: ÉCHOGRAPHIE 30 SECONDES -->
+      <section id="panel-echo" class="clinical-card" aria-label="Compte-Rendu Échographie 30s" hidden>
+        <div class="card-title-row">
+          <h2 class="card-title">Compte-Rendu d'Échographie en 30 Secondes</h2>
+          <button type="button" id="btn-preview-echo-a4" class="btn-action primary">
+            Aperçu Compte-Rendu A4 Bilingue →
+          </button>
+        </div>
+
+        <div class="tpl-bar" role="group" aria-label="Modèles d'échographie">
+          <button type="button" class="tpl-pill" data-echo-tpl="T1">Écho T1 (11–14 SA)</button>
+          <button type="button" class="tpl-pill active" data-echo-tpl="T2">Écho T2 Morpho</button>
+          <button type="button" class="tpl-pill" data-echo-tpl="T3">Écho T3 Croissance</button>
+          <button type="button" class="tpl-pill" data-echo-tpl="PELVIENNE">Écho Pelvienne</button>
+        </div>
+
+        <!-- Obstetrical Biometry (T1 / T2 / T3) -->
+        <div id="echo-obs-fields">
+          <div class="grid-controls cols-4">
+            <div class="field-box">
+              <label class="field-label" for="echo-bip">BIP (mm)</label>
+              <input type="number" id="echo-bip" step="1" value="54">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="echo-pc">PC (mm)</label>
+              <input type="number" id="echo-pc" step="1" value="198">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="echo-pa">PA (mm)</label>
+              <input type="number" id="echo-pa" step="1" value="176">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="echo-lf">LF (mm)</label>
+              <input type="number" id="echo-lf" step="1" value="39">
+            </div>
+          </div>
+
+          <div id="echo-t1-extra" class="grid-controls cols-3" hidden>
+            <div class="field-box">
+              <label class="field-label" for="echo-lcc">LCC (mm)</label>
+              <input type="number" id="echo-lcc" step="1" value="61">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="echo-cn">Clarté Nucale (mm)</label>
+              <input type="number" id="echo-cn" step="0.1" value="1.3">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="echo-bpm">Activité Cardiaque (bpm)</label>
+              <input type="number" id="echo-bpm" step="1" value="146">
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile rose">
+              <span class="kpi-label">EPF Hadlock (Auto)</span>
+              <span id="hadlock-epf-value" class="kpi-value">506 g</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Marge ±10 %</span>
+              <span id="hadlock-epf-range" class="kpi-value">455 – 557 g</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Présentation</span>
+              <span id="echo-pres-label" class="kpi-value">Céphalique</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Rythme Cardiaque</span>
+              <span id="echo-bpm-label" class="kpi-value">146 bpm</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+            <button type="button" id="btn-toggle-morpho" class="btn-action">
+              ✓ Morphologie Fœtale Normale (1-Clic : Activée)
+            </button>
+            <button type="button" id="btn-toggle-cliches" class="btn-action">
+              ✓ Grille 2 Clichés Écho sur A4 : Incluse
+            </button>
+          </div>
+
+          <div id="morpho-checklist-box" class="morpho-grid"></div>
+        </div>
+
+        <!-- Pelvic Ultrasound Fields -->
+        <div id="echo-pelv-fields" hidden>
+          <div class="grid-controls cols-3">
+            <div class="field-box">
+              <label class="field-label" for="pelv-voie">Voie d'examen</label>
+              <input type="text" id="pelv-voie" value="Sus-pubienne + Endovaginale">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="pelv-uterus">Dimensions Utérus</label>
+              <input type="text" id="pelv-uterus" value="74 × 42 × 36 mm">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="pelv-endo">Endomètre (mm)</label>
+              <input type="number" id="pelv-endo" step="0.1" value="7.5">
+            </div>
+          </div>
+          <div class="grid-controls cols-2">
+            <div class="field-box">
+              <label class="field-label" for="pelv-od">Ovaire Droit (OD)</label>
+              <input type="text" id="pelv-od" value="31 × 19 mm, normal">
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="pelv-og">Ovaire Gauche (OG)</label>
+              <input type="text" id="pelv-og" value="29 × 18 mm, normal">
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated Local SVG Ultrasound Frames -->
+        <div id="echo-svg-grid" class="cliches-grid"></div>
+
+        <div class="field-box" style="margin-top:10px;">
+          <label class="field-label" for="echo-conclusion">Conclusion du Compte-Rendu (modifiable)</label>
+          <textarea id="echo-conclusion" rows="3"></textarea>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDONNANCE A5 & CERTIFICATS -->
+      <section id="panel-ordonnance" class="clinical-card" aria-label="Ordonnance A5 et Certificats" hidden>
+        <div class="card-title-row">
+          <h2 class="card-title">Ordonnance A5 Compacte &amp; Certificats en 1 Clic</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btn-open-a5-preview" class="btn-action primary">
+              Aperçu Ordonnance A5 →
+            </button>
+            <button type="button" id="btn-open-cert-preview" class="btn-action">
+              Certificat de Grossesse →
+            </button>
+          </div>
+        </div>
+
+        <p style="font-size:13px;color:var(--text-body);margin:0 0 8px;font-weight:700;">
+          Favoris Gynécologie-Obstétrique Algérie (ajout en 1 clic) :
+        </p>
+        <div id="rx-favorites-bar" class="fav-pills"></div>
+
+        <div id="rx-items-list" class="rx-list"></div>
+
+        <div class="grid-controls cols-2" style="background:var(--bg-slate);padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:0;">
+          <div class="field-box">
+            <label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="chk-serial-enabled" checked style="width:20px;height:20px;min-height:20px;">
+              <span>Numéro de série sur ordonnance (<strong id="serial-badge-preview" class="tabular">N° 0001/2026</strong>)</span>
+            </label>
+            <span style="font-size:12px;color:var(--text-muted);">Auto-incrémenté dans SQLite (désactivable à tout moment).</span>
+          </div>
+
+          <div class="field-box">
+            <label class="field-label" for="slider-margin-top">
+              Calibrage marge haute papier pré-imprimé : <strong id="margin-top-val" class="tabular">10 mm</strong>
+            </label>
+            <input type="range" id="slider-margin-top" min="0" max="45" step="1" value="10" style="padding:0;min-height:32px;">
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DOSSIER GYNÉCO, CAISSE & NOTES PRIVÉES -->
+      <section id="panel-caisse" class="clinical-card" aria-label="Dossier Gynéco, Caisse et Notes Privées" hidden>
+        <div class="card-title-row">
+          <h2 class="card-title">Suivi Gynécologique, Caisse Cabinet &amp; Notes Privées</h2>
+          <span class="badge badge-green">Synchronisé Médecin ↔ Secrétaire</span>
+        </div>
+
+        <div class="grid-controls cols-2">
+          <!-- Caisse & Actes DA -->
+          <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--bg-slate);">
+            <h3 style="margin:0 0 10px;font-size:14.5px;">Caisse &amp; Actes Rapides (DA)</h3>
+            <div id="quick-actes-bar" class="fav-pills"></div>
+            <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px;">
+              <div class="kpi-tile">
+                <span class="kpi-label">Montant Acte</span>
+                <span id="caisse-total-val" class="kpi-value">4 500 DA</span>
+              </div>
+              <div class="kpi-tile rose">
+                <span class="kpi-label">Reste à Payer</span>
+                <span id="caisse-reste-val" class="kpi-value">0 DA</span>
+              </div>
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="input-caisse-paye">Versement encaissé (DA)</label>
+              <input type="number" id="input-caisse-paye" step="500" value="4500" class="tabular">
+            </div>
+          </div>
+
+          <!-- Dossier Gynéco & Notes Privées (Verrouillées en Vue Secrétaire) -->
+          <div id="private-clinical-box" style="border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--bg-white);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:14.5px;">Dossier Gynéco &amp; Notes Confidentielles</h3>
+              <span class="badge badge-rose">Accès Médecin</span>
+            </div>
+            <div id="gyneco-summary-details" style="font-size:13px;color:var(--text-body);margin-bottom:10px;"></div>
+            <div class="field-box">
+              <label class="field-label" for="textarea-private-notes">Notes privées du médecin (invisibles côté secrétaire)</label>
+              <textarea id="textarea-private-notes" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div id="private-locked-placeholder" class="privacy-lock-box" hidden>
+            <h3 style="margin:0 0 6px;font-size:15px;color:var(--rose);">🔒 Notes Gynécologiques Privées Verrouillées</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-body);">
+              Vous consultez cet écran en <strong>Vue Poste Secrétaire</strong>. Les antécédents intimes, résultats FCV/fertilité et notes privées du médecin sont masqués conformément au secret médical. Cliquez sur <strong>Vue Médecin</strong> en haut pour les déverrouiller.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: + NOUVELLE PATIENTE EN 10 SECONDES -->
+  <div id="new-patient-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="new-pt-title" hidden>
+    <div class="modal-box small">
+      <div class="modal-toolbar">
+        <h3 id="new-pt-title" style="margin:0;font-size:17px;">+ Nouvelle Patiente (Accueil 10 secondes)</h3>
+        <button type="button" id="btn-close-new-patient" class="btn-action">Fermer</button>
+      </div>
+      <form id="new-patient-form">
+        <div class="field-box" style="margin-bottom:12px;">
+          <label class="field-label" for="np-name">Nom &amp; Prénom *</label>
+          <input type="text" id="np-name" placeholder="Ex : Mme Zerrouki Imène" required>
+        </div>
+        <div class="field-box" style="margin-bottom:12px;">
+          <label class="field-label" for="np-phone">Téléphone *</label>
+          <input type="tel" id="np-phone" placeholder="Ex : 0552 81 34 90" required>
+        </div>
+        <div class="field-box" style="margin-bottom:16px;">
+          <label class="field-label" for="np-blood">Groupe Sanguin / Rhésus (optionnel)</label>
+          <select id="np-blood">
+            <option value="O-">O- (Déclenche Alerte Rh-)</option>
+            <option value="A+">A+</option>
+            <option value="O+">O+</option>
+            <option value="B+">B+</option>
+            <option value="A-">A- (Déclenche Alerte Rh-)</option>
+            <option value="AB-">AB- (Déclenche Alerte Rh-)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-action primary" style="width:100%;">
+          Créer et ouvrir le dossier immédiatement
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BILINGUAL PRINT PREVIEW (A5 ORDONNANCE / A4 ECHO / CERTIFICAT) -->
+  <div id="print-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Aperçu avant impression bilingue" hidden>
+    <div class="modal-box">
+      <div class="modal-toolbar">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-action" data-preview-doc="ordonnance" id="tab-doc-ord">Ordonnance A5</button>
+          <button type="button" class="btn-action" data-preview-doc="echo" id="tab-doc-echo">Compte-Rendu Écho A4</button>
+          <button type="button" class="btn-action" data-preview-doc="certificat" id="tab-doc-cert">Certificat de Grossesse</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btn-window-print" class="btn-action primary">Imprimer / PDF</button>
+          <button type="button" id="btn-close-preview" class="btn-action">Fermer</button>
+        </div>
+      </div>
+
+      <div id="print-sheet-container" class="print-sheet"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Subtle Bottom CTA Bar -->
+  <div class="sticky-cta-bar" role="region" aria-label="Offre licence à vie ClinixOS Gynéco">
+    <div class="sticky-cta-inner">
+      <span class="sticky-cta-text">
+        <span data-brand="productName">ClinixOS Gynéco</span> · Licence à vie 2 PC (<span data-brand="priceFormatted">24 900 DA</span>)
+      </span>
+      <a href="../#commander" id="sticky-order-cta" class="sticky-cta-btn">
+        Commander la licence à vie (2 PC) →
+      </a>
+    </div>
+  </div>
+
+  <script src="../brand-config.js"></script>
+  <script src="./gyneco-clinical.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var brand = window.CLINIX_GYNECO_BRAND;
+      var clinical = window.CLINIX_GYNECO_CLINICAL;
+
+      if (brand && typeof brand.hydrateDom === 'function') {
+        brand.hydrateDom(document);
+      }
+
+      var state = {
+        role: 'medecin', // 'medecin' | 'secretaire'
+        activeTab: 'grossesse', // 'grossesse' | 'echo' | 'ordonnance' | 'caisse'
+        patients: clinical.createInitialPatients(),
+        selectedPatientId: 1,
+        serialEnabled: true,
+        serialPrefix: 'N°',
+        serialNext: 1,
+        topMarginMm: 10,
+        activePreviewDoc: 'ordonnance', // 'ordonnance' | 'echo' | 'certificat'
+      };
+
+      function getActivePatient() {
+        for (var i = 0; i < state.patients.length; i++) {
+          if (state.patients[i].id === state.selectedPatientId) {
+            return state.patients[i];
+          }
+        }
+        return state.patients[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDa(val) {
+        if (brand && typeof brand.formatPriceDA === 'function') {
+          return brand.formatPriceDA(val);
+        }
+        return Math.round(Number(val) || 0) + ' DA';
+      }
+
+      function computePatientTerms(pt) {
+        return clinical.calculatePregnancyTerms({
+          ddr: pt.pregnancy.ddr,
+          dpaWeeks: pt.pregnancy.dpaWeeks,
+        });
+      }
+
+      function computePatientEpf(pt) {
+        return clinical.calculateHadlockEpfGrams({
+          bipMm: pt.echo.bipMm,
+          pcMm: pt.echo.pcMm,
+          paMm: pt.echo.paMm,
+          lfMm: pt.echo.lfMm,
+        });
+      }
+
+      // ── Render Left Patient List ──
+      function renderPatientList() {
+        var listEl = document.getElementById('patient-list');
+        var countEl = document.getElementById('patients-count');
+        if (countEl) countEl.textContent = String(state.patients.length);
+        if (!listEl) return;
+
+        var html = '';
+        for (var i = 0; i < state.patients.length; i++) {
+          var pt = state.patients[i];
+          var isSelected = pt.id === state.selectedPatientId;
+          var rhNeg = clinical.isRhesusNegatif(pt.groupeSanguin);
+          var terms = pt.hasPregnancy ? computePatientTerms(pt) : null;
+          var badgeLabel = pt.hasPregnancy && terms ? terms.termeLabel : pt.motifBadge;
+
+          html +=
+            '<button type="button" class="patient-item' +
+            (isSelected ? ' active' : '') +
+            '" data-patient-id="' +
+            pt.id +
+            '">' +
+            '<div class="patient-row-top">' +
+            '<span class="patient-item-name">' +
+            escapeHtml(pt.nom) +
+            '</span>' +
+            (rhNeg
+              ? '<span class="badge badge-red">Rh- (' +
+                escapeHtml(pt.groupeSanguin) +
+                ')</span>'
+              : '<span class="badge">' + escapeHtml(pt.groupeSanguin) + '</span>') +
+            '</div>' +
+            '<div class="patient-row-sub">' +
+            '<span>' +
+            escapeHtml(pt.age + ' ans · ' + pt.wilaya) +
+            '</span>' +
+            '<span style="font-weight:700;color:var(--rose);">' +
+            escapeHtml(badgeLabel) +
+            '</span>' +
+            '</div>' +
+            '</button>';
+        }
+
+        listEl.innerHTML = html;
+
+        var btns = listEl.querySelectorAll('[data-patient-id]');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener('click', function () {
+            var id = Number(this.getAttribute('data-patient-id'));
+            state.selectedPatientId = id;
+            renderAll();
+          });
+        }
+      }
+
+      // ── Render Patient Banner & Rh- Alert ──
+      function renderBanner(pt) {
+        var terms = computePatientTerms(pt);
+        var epf = computePatientEpf(pt);
+        var rhNeg = clinical.isRhesusNegatif(pt.groupeSanguin);
+        var formula = clinical.formatObstetricFormula(
+          pt.pregnancy.gestite,
+          pt.pregnancy.parite,
+          pt.pregnancy.avortements,
+          pt.pregnancy.cesariennes
+        );
+
+        document.getElementById('active-patient-name').textContent = pt.nom;
+        document.getElementById('active-patient-meta').textContent =
+          pt.age + ' ans · ' + pt.telephone + ' · ' + pt.wilaya;
+
+        var pillsHtml =
+          '<span class="badge badge-rose">' + escapeHtml(formula) + '</span>';
+        if (pt.hasPregnancy && terms) {
+          pillsHtml +=
+            '<span class="badge badge-rose">' +
+            escapeHtml(terms.termeLabel) +
+            ' · DPA ' +
+            escapeHtml(clinical.formatDateFr(terms.dpa)) +
+            '</span>';
+        } else {
+          pillsHtml +=
+            '<span class="badge badge-rose">' +
+            escapeHtml(pt.motifBadge) +
+            '</span>';
+        }
+        if (epf) {
+          pillsHtml +=
+            '<span class="badge badge-green">EPF Hadlock : ' +
+            epf +
+            ' g</span>';
+        }
+        pillsHtml +=
+          '<span class="badge ' +
+          (rhNeg ? 'badge-red' : '') +
+          '">Groupe ' +
+          escapeHtml(pt.groupeSanguin) +
+          '</span>';
+
+        document.getElementById('active-patient-pills').innerHTML = pillsHtml;
+
+        var rhBanner = document.getElementById('rh-alert-banner');
+        var rhText = document.getElementById('rh-alert-text');
+        if (rhNeg) {
+          rhText.textContent =
+            '⚠ Alerte Rh- (Groupe ' +
+            pt.groupeSanguin +
+            ') : Prophylaxie Anti-D / RAI à vérifier';
+          rhBanner.removeAttribute('hidden');
+        } else {
+          rhBanner.setAttribute('hidden', '');
+        }
+      }
+
+      // ── Render Tab 1: Suivi de Grossesse ──
+      function renderPregnancyTab(pt) {
+        var terms = computePatientTerms(pt);
+        var epf = computePatientEpf(pt);
+        var formula = clinical.formatObstetricFormula(
+          pt.pregnancy.gestite,
+          pt.pregnancy.parite,
+          pt.pregnancy.avortements,
+          pt.pregnancy.cesariennes
+        );
+
+        document.getElementById('pregnancy-formula-badge').textContent = formula;
+
+        var ddrInput = document.getElementById('input-ddr');
+        var ddgInput = document.getElementById('input-ddg');
+        if (terms) {
+          ddrInput.value = terms.ddr;
+          ddgInput.value = terms.ddg;
+          document.getElementById('kpi-terme').textContent = terms.termeLabel;
+          document.getElementById('kpi-dpa').textContent = clinical.formatDateFr(
+            terms.dpa
+          );
+          document.getElementById('kpi-trimestre').textContent = terms.trimestre;
+        }
+        document.getElementById('kpi-epf-summary').textContent = epf
+          ? epf + ' g'
+          : pt.echo.templateType === 'PELVIENNE'
+          ? 'Écho Pelvienne'
+          : '—';
+
+        document
+          .getElementById('btn-dpa-40')
+          .classList.toggle('active', pt.pregnancy.dpaWeeks === 40);
+        document
+          .getElementById('btn-dpa-41')
+          .classList.toggle('active', pt.pregnancy.dpaWeeks === 41);
+
+        document.getElementById('select-blood-group').value = pt.groupeSanguin;
+
+        // Non-pregnancy gyneco / follicular context banner
+        var nonPregBox = document.getElementById('non-pregnancy-context');
+        if (!pt.hasPregnancy) {
+          var extraHtml =
+            '<div style="padding:12px;border-radius:8px;background:var(--rose-soft);border:1px solid var(--rose-border);font-size:13.5px;">';
+          if (pt.gyneco && pt.gyneco.follicular) {
+            var fol = pt.gyneco.follicular;
+            extraHtml +=
+              '<strong>Suivi Folliculaire ' +
+              escapeHtml(fol.cycleDay) +
+              ' :</strong> Endomètre <strong>' +
+              escapeHtml(fol.endometre) +
+              '</strong> · OD : <strong>' +
+              escapeHtml(fol.od) +
+              '</strong> · OG : ' +
+              escapeHtml(fol.og) +
+              '<br><span style="color:var(--text-body);">CAT : ' +
+              escapeHtml(fol.cat) +
+              '</span>';
+          } else {
+            extraHtml +=
+              '<strong>Suivi Gynécologique :</strong> Contraception <strong>' +
+              escapeHtml(pt.gyneco.contraceptionMode) +
+              '</strong> (Pose : ' +
+              escapeHtml(pt.gyneco.diuPoseDate) +
+              ') · Frottis FCV Bethesda : <strong>' +
+              escapeHtml(pt.gyneco.fcvBethesda) +
+              '</strong>. <em>(Modifiez la DDR ci-dessus pour simuler instantanément un début de grossesse).</em>';
+          }
+          extraHtml += '</div>';
+          nonPregBox.innerHTML = extraHtml;
+          nonPregBox.removeAttribute('hidden');
+        } else {
+          nonPregBox.setAttribute('hidden', '');
+        }
+
+        // 7 Bilan Prénatal items
+        var bilanEl = document.getElementById('bilan-checklist');
+        var bilanHtml = '';
+        for (var i = 0; i < clinical.BILAN_PRENATAL_ITEMS.length; i++) {
+          var item = clinical.BILAN_PRENATAL_ITEMS[i];
+          var st = pt.pregnancy.bilan[item.key] || 'a_faire';
+          var stBadge =
+            st === 'normal'
+              ? '<span class="badge badge-green">✓ Normal</span>'
+              : st === 'a_surveiller'
+              ? '<span class="badge badge-red">⚠ À surveiller</span>'
+              : '<span class="badge badge-amber">À faire</span>';
+
+          bilanHtml +=
+            '<button type="button" class="bilan-btn" data-bilan-key="' +
+            item.key +
+            '">' +
+            '<span><strong style="font-size:13px;">' +
+            escapeHtml(item.label) +
+            '</strong><br><span style="font-size:11.5px;color:var(--text-muted);">' +
+            escapeHtml(item.hint) +
+            '</span></span>' +
+            stBadge +
+            '</button>';
+        }
+        bilanEl.innerHTML = bilanHtml;
+
+        var bilanBtns = bilanEl.querySelectorAll('[data-bilan-key]');
+        for (var b = 0; b < bilanBtns.length; b++) {
+          bilanBtns[b].addEventListener('click', function () {
+            var key = this.getAttribute('data-bilan-key');
+            var cur = pt.pregnancy.bilan[key] || 'a_faire';
+            var next =
+              cur === 'a_faire'
+                ? 'normal'
+                : cur === 'normal'
+                ? 'a_surveiller'
+                : 'a_faire';
+            pt.pregnancy.bilan[key] = next;
+            renderPregnancyTab(pt);
+          });
+        }
+
+        // Prenatal Visits Rows
+        var visitsEl = document.getElementById('prenatal-visits-list');
+        if (!pt.pregnancy.visits || pt.pregnancy.visits.length === 0) {
+          visitsEl.innerHTML =
+            '<div style="font-size:13px;color:var(--text-muted);padding:8px;">Aucune visite prénatale enregistrée pour ce dossier. Utilisez le formulaire ci-dessous pour tester l’alerte HTA.</div>';
+        } else {
+          var vHtml = '';
+          for (var v = 0; v < pt.pregnancy.visits.length; v++) {
+            var row = pt.pregnancy.visits[v];
+            var hta = clinical.isHypertensionAlert(row.taSys, row.taDia);
+            vHtml +=
+              '<div class="visit-row' +
+              (hta ? ' hta-alert' : '') +
+              '">' +
+              '<span><strong>' +
+              escapeHtml(row.date) +
+              '</strong> (' +
+              escapeHtml(row.sa) +
+              ')</span>' +
+              '<span>Poids : <strong>' +
+              escapeHtml(row.poidsKg) +
+              ' kg</strong></span>' +
+              '<span style="' +
+              (hta ? 'color:var(--alert-red);font-weight:800;' : '') +
+              '">TA : ' +
+              escapeHtml(row.taSys + '/' + row.taDia + ' mmHg') +
+              (hta ? ' ⚠ HTA' : '') +
+              '</span>' +
+              '<span>BCF : ' +
+              escapeHtml(row.bcfBpm || '—') +
+              ' bpm</span>' +
+              '<span style="color:var(--text-body);">' +
+              escapeHtml(row.notes) +
+              '</span>' +
+              '</div>';
+          }
+          visitsEl.innerHTML = vHtml;
+        }
+      }
+
+      // ── Render Tab 2: Échographie 30s ──
+      function renderEchoTab(pt) {
+        var tpl = pt.echo.templateType;
+        var tplPills = document.querySelectorAll('[data-echo-tpl]');
+        for (var i = 0; i < tplPills.length; i++) {
+          tplPills[i].classList.toggle(
+            'active',
+            tplPills[i].getAttribute('data-echo-tpl') === tpl
+          );
+        }
+
+        var obsFields = document.getElementById('echo-obs-fields');
+        var pelvFields = document.getElementById('echo-pelv-fields');
+        var t1Extra = document.getElementById('echo-t1-extra');
+
+        if (tpl === 'PELVIENNE') {
+          obsFields.setAttribute('hidden', '');
+          pelvFields.removeAttribute('hidden');
+          document.getElementById('pelv-voie').value = pt.echo.voie || 'Endovaginale';
+          document.getElementById('pelv-uterus').value =
+            pt.echo.uterusDimensionsMm || '74 × 42 × 36 mm';
+          document.getElementById('pelv-endo').value =
+            pt.echo.endometreMm != null ? pt.echo.endometreMm : 7.5;
+          document.getElementById('pelv-od').value = pt.echo.ovaireDroit || '';
+          document.getElementById('pelv-og').value = pt.echo.ovaireGauche || '';
+        } else {
+          pelvFields.setAttribute('hidden', '');
+          obsFields.removeAttribute('hidden');
+          if (tpl === 'T1') {
+            t1Extra.removeAttribute('hidden');
+          } else {
+            t1Extra.setAttribute('hidden', '');
+          }
+
+          document.getElementById('echo-bip').value =
+            pt.echo.bipMm != null ? pt.echo.bipMm : '';
+          document.getElementById('echo-pc').value =
+            pt.echo.pcMm != null ? pt.echo.pcMm : '';
+          document.getElementById('echo-pa').value =
+            pt.echo.paMm != null ? pt.echo.paMm : '';
+          document.getElementById('echo-lf').value =
+            pt.echo.lfMm != null ? pt.echo.lfMm : '';
+          document.getElementById('echo-lcc').value =
+            pt.echo.lccMm != null ? pt.echo.lccMm : 61;
+          document.getElementById('echo-cn').value =
+            pt.echo.clarteNucaleMm != null ? pt.echo.clarteNucaleMm : 1.3;
+          document.getElementById('echo-bpm').value =
+            pt.echo.activiteCardiaqueBpm != null
+              ? pt.echo.activiteCardiaqueBpm
+              : 146;
+
+          var epf = computePatientEpf(pt);
+          document.getElementById('hadlock-epf-value').textContent = epf
+            ? epf + ' g'
+            : 'Saisir PA & LF';
+          document.getElementById('hadlock-epf-range').textContent = epf
+            ? Math.round(epf * 0.9) + ' – ' + Math.round(epf * 1.1) + ' g'
+            : '—';
+          document.getElementById('echo-pres-label').textContent =
+            pt.echo.presentation || 'Céphalique';
+          document.getElementById('echo-bpm-label').textContent =
+            (pt.echo.activiteCardiaqueBpm || 146) + ' bpm';
+
+          var morphoBtn = document.getElementById('btn-toggle-morpho');
+          var morphoBox = document.getElementById('morpho-checklist-box');
+          morphoBtn.textContent = pt.echo.morphoNormal
+            ? '✓ Morphologie Fœtale Normale (1-Clic : Activée)'
+            : '+ Insérer Morphologie Fœtale Normale (1-Clic)';
+
+          if (pt.echo.morphoNormal) {
+            var m = clinical.DEFAULT_MORPHOLOGY_NORMAL;
+            morphoBox.innerHTML =
+              '<div class="morpho-item"><strong>Crâne :</strong> ' +
+              escapeHtml(m.crane) +
+              '</div>' +
+              '<div class="morpho-item"><strong>Cœur 4 cavités :</strong> ' +
+              escapeHtml(m.coeur4Cavites) +
+              '</div>' +
+              '<div class="morpho-item"><strong>Rachis :</strong> ' +
+              escapeHtml(m.rachis) +
+              '</div>' +
+              '<div class="morpho-item"><strong>Abdomen / Estomac :</strong> ' +
+              escapeHtml(m.estomac) +
+              '</div>' +
+              '<div class="morpho-item"><strong>Reins &amp; Vessie :</strong> ' +
+              escapeHtml(m.reins) +
+              '</div>' +
+              '<div class="morpho-item"><strong>Membres :</strong> ' +
+              escapeHtml(m.membres) +
+              '</div>';
+            morphoBox.removeAttribute('hidden');
+          } else {
+            morphoBox.setAttribute('hidden', '');
+          }
+        }
+
+        var clichesBtn = document.getElementById('btn-toggle-cliches');
+        clichesBtn.textContent = pt.echo.showImagesGrid
+          ? '✓ Grille 2 Clichés Écho sur A4 : Incluse'
+          : '+ Joindre Grille 2 Clichés Écho sur A4';
+
+        var svgGrid = document.getElementById('echo-svg-grid');
+        if (pt.echo.showImagesGrid) {
+          var epfNow = computePatientEpf(pt);
+          var c1Measure =
+            tpl === 'PELVIENNE'
+              ? 'Utérus ' +
+                (pt.echo.uterusDimensionsMm || '74x42 mm') +
+                ' · Endo ' +
+                (pt.echo.endometreMm || 7.5) +
+                ' mm'
+              : tpl === 'T1'
+              ? 'LCC ' +
+                (pt.echo.lccMm || 61) +
+                ' mm · CN ' +
+                (pt.echo.clarteNucaleMm || 1.3) +
+                ' mm'
+              : 'BIP ' +
+                (pt.echo.bipMm || 54) +
+                ' mm · PC ' +
+                (pt.echo.pcMm || 198) +
+                ' mm';
+          var c2Measure =
+            tpl === 'PELVIENNE'
+              ? 'OD : ' + (pt.echo.ovaireDroit || 'Normal')
+              : 'PA ' +
+                (pt.echo.paMm || 176) +
+                ' mm · LF ' +
+                (pt.echo.lfMm || 39) +
+                ' mm' +
+                (epfNow ? ' → ' + epfNow + 'g' : '');
+
+          svgGrid.innerHTML =
+            clinical.renderUltrasoundSvg(
+              'CLICHÉ 01 · ' + tpl,
+              pt.nom.toUpperCase(),
+              c1Measure,
+              'biometry'
+            ) +
+            clinical.renderUltrasoundSvg(
+              'CLICHÉ 02 · DOPPLER / FÉMUR',
+              (pt.echo.activiteCardiaqueBpm || 146) + ' BPM',
+              c2Measure,
+              tpl === 'T1' ? 'heart' : 'femur'
+            );
+          svgGrid.removeAttribute('hidden');
+        } else {
+          svgGrid.setAttribute('hidden', '');
+        }
+
+        document.getElementById('echo-conclusion').value =
+          pt.echo.conclusion || '';
+      }
+
+      // ── Render Tab 3: Ordonnance A5 & Certificats ──
+      function renderOrdonnanceTab(pt) {
+        var favBar = document.getElementById('rx-favorites-bar');
+        var favHtml = '';
+        for (var i = 0; i < clinical.GYNECO_FAVORITE_PRESCRIPTIONS.length; i++) {
+          var fav = clinical.GYNECO_FAVORITE_PRESCRIPTIONS[i];
+          favHtml +=
+            '<button type="button" class="fav-btn" data-fav-idx="' +
+            i +
+            '">' +
+            escapeHtml(fav.shortLabel) +
+            '</button>';
+        }
+        favBar.innerHTML = favHtml;
+
+        var favBtns = favBar.querySelectorAll('[data-fav-idx]');
+        for (var f = 0; f < favBtns.length; f++) {
+          favBtns[f].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-fav-idx'));
+            var item = clinical.GYNECO_FAVORITE_PRESCRIPTIONS[idx];
+            if (item) {
+              pt.ordonnance.push({
+                nom: item.nom,
+                posologie: item.posologie,
+                duree: item.duree,
+              });
+              renderOrdonnanceTab(pt);
+            }
+          });
+        }
+
+        var listEl = document.getElementById('rx-items-list');
+        if (!pt.ordonnance || pt.ordonnance.length === 0) {
+          listEl.innerHTML =
+            '<div style="font-size:13px;color:var(--text-muted);padding:10px;">Cliquez sur un favori ci-dessus pour prescrire en 1 seconde.</div>';
+        } else {
+          var rxHtml = '';
+          for (var r = 0; r < pt.ordonnance.length; r++) {
+            var med = pt.ordonnance[r];
+            rxHtml +=
+              '<div class="rx-item">' +
+              '<div><strong>' +
+              (r + 1) +
+              '. ' +
+              escapeHtml(med.nom) +
+              '</strong><br><span style="color:var(--text-body);font-size:12.5px;">' +
+              escapeHtml(med.posologie) +
+              ' — <em>Durée : ' +
+              escapeHtml(med.duree) +
+              '</em></span></div>' +
+              '<button type="button" class="rx-remove" data-rx-del="' +
+              r +
+              '">Retirer</button>' +
+              '</div>';
+          }
+          listEl.innerHTML = rxHtml;
+
+          var delBtns = listEl.querySelectorAll('[data-rx-del]');
+          for (var d = 0; d < delBtns.length; d++) {
+            delBtns[d].addEventListener('click', function () {
+              var idx = Number(this.getAttribute('data-rx-del'));
+              pt.ordonnance.splice(idx, 1);
+              renderOrdonnanceTab(pt);
+            });
+          }
+        }
+
+        var serialStr = clinical.formatOrdonnanceSerial(
+          state.serialPrefix,
+          state.serialNext,
+          2026
+        );
+        document.getElementById('chk-serial-enabled').checked =
+          state.serialEnabled;
+        document.getElementById('serial-badge-preview').textContent =
+          state.serialEnabled ? serialStr : 'Désactivé';
+        document.getElementById('slider-margin-top').value = state.topMarginMm;
+        document.getElementById('margin-top-val').textContent =
+          state.topMarginMm + ' mm';
+      }
+
+      // ── Render Tab 4: Gynéco, Caisse & Notes Privées ──
+      function renderCaisseTab(pt) {
+        var actesBar = document.getElementById('quick-actes-bar');
+        var actesHtml = '';
+        for (var i = 0; i < clinical.GYNECO_QUICK_ACTES.length; i++) {
+          var act = clinical.GYNECO_QUICK_ACTES[i];
+          actesHtml +=
+            '<button type="button" class="fav-btn" data-acte-idx="' +
+            i +
+            '">' +
+            escapeHtml(act.label) +
+            ' (' +
+            formatDa(act.defaultPriceDa) +
+            ')</button>';
+        }
+        actesBar.innerHTML = actesHtml;
+
+        var acteBtns = actesBar.querySelectorAll('[data-acte-idx]');
+        for (var a = 0; a < acteBtns.length; a++) {
+          acteBtns[a].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-acte-idx'));
+            var chosen = clinical.GYNECO_QUICK_ACTES[idx];
+            if (chosen) {
+              pt.caisse.acte = chosen.label;
+              pt.caisse.totalDa = chosen.defaultPriceDa;
+              pt.caisse.payeDa = chosen.defaultPriceDa;
+              renderCaisseTab(pt);
+            }
+          });
+        }
+
+        var reste = Math.max(0, (pt.caisse.totalDa || 0) - (pt.caisse.payeDa || 0));
+        document.getElementById('caisse-total-val').textContent = formatDa(
+          pt.caisse.totalDa
+        );
+        document.getElementById('caisse-reste-val').textContent = formatDa(reste);
+        document.getElementById('input-caisse-paye').value = pt.caisse.payeDa;
+
+        var detailsEl = document.getElementById('gyneco-summary-details');
+        var detHtml =
+          '<div><strong>Contraception / Motif :</strong> ' +
+          escapeHtml(pt.gyneco.contraceptionMode) +
+          '</div>' +
+          '<div><strong>Dernier FCV (Bethesda) :</strong> ' +
+          escapeHtml(pt.gyneco.fcvBethesda) +
+          ' (' +
+          escapeHtml(pt.gyneco.fcvLastDate) +
+          ')</div>';
+        if (pt.gyneco.diuPoseDate && pt.gyneco.diuPoseDate !== '—') {
+          detHtml +=
+            '<div><strong>Suivi DIU :</strong> Pose ' +
+            escapeHtml(pt.gyneco.diuPoseDate) +
+            ' · Retrait prévu ' +
+            escapeHtml(pt.gyneco.diuRetraitDate) +
+            '</div>';
+        }
+        if (pt.gyneco.follicular) {
+          detHtml +=
+            '<div><strong>Fertilité ' +
+            escapeHtml(pt.gyneco.follicular.cycleDay) +
+            ' :</strong> Endomètre ' +
+            escapeHtml(pt.gyneco.follicular.endometre) +
+            ' · OD ' +
+            escapeHtml(pt.gyneco.follicular.od) +
+            '</div>';
+        }
+        detailsEl.innerHTML = detHtml;
+
+        document.getElementById('textarea-private-notes').value =
+          pt.privateNotes || '';
+
+        var privBox = document.getElementById('private-clinical-box');
+        var lockPlaceholder = document.getElementById(
+          'private-locked-placeholder'
+        );
+        if (state.role === 'secretaire') {
+          privBox.setAttribute('hidden', '');
+          lockPlaceholder.removeAttribute('hidden');
+        } else {
+          lockPlaceholder.setAttribute('hidden', '');
+          privBox.removeAttribute('hidden');
+        }
+      }
+
+      // ── Render Bilingual Print Preview Modal (Zero ClinixOS Ads) ──
+      function renderPrintSheet() {
+        var pt = getActivePatient();
+        var terms = computePatientTerms(pt);
+        var epf = computePatientEpf(pt);
+        var todayFr = clinical.formatDateFr(clinical.formatIsoUtc(Date.now()));
+        var serialStr = clinical.formatOrdonnanceSerial(
+          state.serialPrefix,
+          state.serialNext,
+          2026
+        );
+        var container = document.getElementById('print-sheet-container');
+
+        var docTabs = document.querySelectorAll('[data-preview-doc]');
+        for (var i = 0; i < docTabs.length; i++) {
+          docTabs[i].classList.toggle(
+            'primary',
+            docTabs[i].getAttribute('data-preview-doc') ===
+              state.activePreviewDoc
+          );
+        }
+
+        container.classList.toggle(
+          'a5-mode',
+          state.activePreviewDoc === 'ordonnance'
+        );
+        container.style.paddingTop = 14 + state.topMarginMm + 'px';
+
+        var headerHtml =
+          '<div class="sheet-bilingual-header">' +
+          '<div class="sheet-fr">' +
+          '<strong>CABINET MÉDICAL DE GYNÉCOLOGIE-OBSTÉTRIQUE</strong><br>' +
+          'Dr. Spécialiste en Gynécologie-Obstétrique &amp; Échographie<br>' +
+          '<span style="color:#475569;">Suivi de Grossesse · Échographie 2D/3D · Sénologie · Fertilité<br>N° d’Ordre : CNO-16/4829 — Algérie</span>' +
+          '</div>' +
+          '<div class="sheet-ar" dir="rtl" lang="ar">' +
+          '<strong>عيادة طب أمراض النساء والتوليد</strong><br>' +
+          '<strong>أخصائية في أمراض النساء والتوليد</strong><br>' +
+          '<span style="color:#475569;">متابعة الحمل والتصوير بالصدى والعقم</span>' +
+          '</div>' +
+          '</div>';
+
+        var bodyHtml = '';
+        if (state.activePreviewDoc === 'ordonnance') {
+          bodyHtml +=
+            '<div class="sheet-doc-head">' +
+            '<div><strong>ORDONNANCE MÉDICALE (A5)</strong>' +
+            (state.serialEnabled
+              ? ' · <span style="color:#BE185D;font-weight:800;">' +
+                escapeHtml(serialStr) +
+                '</span>'
+              : '') +
+            '</div>' +
+            '<div>Le ' +
+            escapeHtml(todayFr) +
+            '</div>' +
+            '</div>' +
+            '<p style="margin:0 0 14px;"><strong>Patiente :</strong> ' +
+            escapeHtml(pt.nom) +
+            ' (' +
+            escapeHtml(pt.age) +
+            ' ans)' +
+            (pt.hasPregnancy && terms
+              ? ' · <strong>Terme :</strong> ' + escapeHtml(terms.termeLabel)
+              : '') +
+            '</p><ol style="padding-left:20px;margin:0 0 24px;">';
+
+          for (var r = 0; r < pt.ordonnance.length; r++) {
+            var med = pt.ordonnance[r];
+            bodyHtml +=
+              '<li style="margin-bottom:12px;"><strong>' +
+              escapeHtml(med.nom) +
+              '</strong><br>' +
+              '<span>' +
+              escapeHtml(med.posologie) +
+              '</span> — <em>(' +
+              escapeHtml(med.duree) +
+              ')</em></li>';
+          }
+          bodyHtml += '</ol>';
+        } else if (state.activePreviewDoc === 'echo') {
+          var tpl = pt.echo.templateType;
+          bodyHtml +=
+            '<div class="sheet-doc-head">' +
+            '<div><strong>COMPTE-RENDU D’ÉCHOGRAPHIE ' +
+            escapeHtml(tpl) +
+            ' (A4)</strong></div>' +
+            '<div>Date : ' +
+            escapeHtml(todayFr) +
+            '</div>' +
+            '</div>' +
+            '<p style="margin:0 0 10px;"><strong>Patiente :</strong> ' +
+            escapeHtml(pt.nom) +
+            ' (' +
+            escapeHtml(pt.age) +
+            ' ans) · <strong>Groupe :</strong> ' +
+            escapeHtml(pt.groupeSanguin) +
+            (terms && pt.hasPregnancy
+              ? ' · <strong>DDR :</strong> ' +
+                escapeHtml(clinical.formatDateFr(terms.ddr)) +
+                ' · <strong>Terme :</strong> ' +
+                escapeHtml(terms.termeLabel) +
+                ' · <strong>DPA :</strong> ' +
+                escapeHtml(clinical.formatDateFr(terms.dpa))
+              : '') +
+            '</p>';
+
+          if (tpl === 'PELVIENNE') {
+            bodyHtml +=
+              '<div style="border:1px solid #CBD5E1;border-radius:6px;padding:10px;margin-bottom:12px;">' +
+              '<div><strong>Voie d’abord :</strong> ' +
+              escapeHtml(pt.echo.voie) +
+              '</div>' +
+              '<div><strong>Utérus :</strong> ' +
+              escapeHtml(pt.echo.uterusPosition) +
+              ' (' +
+              escapeHtml(pt.echo.uterusDimensionsMm) +
+              ')</div>' +
+              '<div><strong>Endomètre :</strong> ' +
+              escapeHtml(pt.echo.endometreMm) +
+              ' mm</div>' +
+              '<div><strong>Ovaire Droit :</strong> ' +
+              escapeHtml(pt.echo.ovaireDroit) +
+              ' · <strong>Ovaire Gauche :</strong> ' +
+              escapeHtml(pt.echo.ovaireGauche) +
+              '</div>' +
+              '<div><strong>Cul-de-sac de Douglas :</strong> ' +
+              escapeHtml(pt.echo.culDeSacDouglas) +
+              '</div></div>';
+          } else {
+            bodyHtml +=
+              '<div style="border:1px solid #CBD5E1;border-radius:6px;padding:10px;margin-bottom:12px;font-variant-numeric:tabular-nums;">' +
+              '<strong>Biométrie Fœtale &amp; Vitalité :</strong><br>' +
+              '• Activité cardiaque : ' +
+              escapeHtml(pt.echo.activiteCardiaqueBpm || 146) +
+              ' bpm · Présentation : ' +
+              escapeHtml(pt.echo.presentation || 'Céphalique') +
+              '<br>' +
+              (tpl === 'T1'
+                ? '• LCC : ' +
+                  escapeHtml(pt.echo.lccMm || 61) +
+                  ' mm · Clarté Nucale (CN) : ' +
+                  escapeHtml(pt.echo.clarteNucaleMm || 1.3) +
+                  ' mm<br>'
+                : '') +
+              '• BIP : ' +
+              escapeHtml(pt.echo.bipMm || '—') +
+              ' mm · PC : ' +
+              escapeHtml(pt.echo.pcMm || '—') +
+              ' mm · PA : ' +
+              escapeHtml(pt.echo.paMm || '—') +
+              ' mm · LF : ' +
+              escapeHtml(pt.echo.lfMm || '—') +
+              ' mm<br>' +
+              (epf
+                ? '• <strong>Estimation du Poids Fœtal (EPF Hadlock) : ' +
+                  epf +
+                  ' g (± 10 %)</strong>'
+                : '') +
+              '</div>';
+          }
+
+          bodyHtml +=
+            '<div style="padding:10px;background:#F8FAFC;border-left:3px solid #0F172A;margin-bottom:12px;">' +
+            '<strong>CONCLUSION :</strong> ' +
+            escapeHtml(pt.echo.conclusion) +
+            '</div>';
+
+          if (pt.echo.showImagesGrid) {
+            bodyHtml +=
+              '<div class="cliches-grid">' +
+              document.getElementById('echo-svg-grid').innerHTML +
+              '</div>';
+          }
+        } else {
+          // Certificat de Grossesse
+          var termeCert = terms ? terms.termeLabel : '22 SA + 3 j';
+          var dpaCert = terms ? clinical.formatDateFr(terms.dpa) : '—';
+          bodyHtml +=
+            '<div class="sheet-doc-head">' +
+            '<div><strong>CERTIFICAT MÉDICAL DE GROSSESSE</strong></div>' +
+            '<div>Le ' +
+            escapeHtml(todayFr) +
+            '</div>' +
+            '</div>' +
+            '<p style="margin:12px 0;">Je soussigné(e), Docteur en Médecine, Spécialiste en Gynécologie-Obstétrique, certifie avoir examiné ce jour la patiente <strong>' +
+            escapeHtml(pt.nom) +
+            '</strong>, âgée de <strong>' +
+            escapeHtml(pt.age) +
+            ' ans</strong>.</p>' +
+            '<p style="margin:12px 0;">L’examen clinique et échographique met en évidence une grossesse évolutive estimée à <strong>' +
+            escapeHtml(termeCert) +
+            '</strong>, avec une date présumée d’accouchement (DPA) fixée au <strong>' +
+            escapeHtml(dpaCert) +
+            '</strong>.</p>' +
+            '<p style="margin:12px 0;">Certificat délivré à l’intéressée pour servir et valoir ce que de droit.</p>';
+        }
+
+        var footerHtml =
+          '<div style="margin-top:22px;display:flex;justify-content:flex-end;font-size:12.5px;">' +
+          '<div style="text-align:center;min-width:180px;border-top:1px solid #94A3B8;padding-top:6px;">Signature &amp; Cachet du Médecin</div>' +
+          '</div>';
+
+        container.innerHTML = headerHtml + bodyHtml + footerHtml;
+      }
+
+      function openPrintModal(docType) {
+        state.activePreviewDoc = docType || 'ordonnance';
+        renderEchoTab(getActivePatient());
+        renderPrintSheet();
+        document.getElementById('print-preview-modal').removeAttribute('hidden');
+      }
+
+      // ── Render Role & Active Tab Visibility ──
+      function renderLayoutState() {
+        var isSec = state.role === 'secretaire';
+        document
+          .getElementById('role-medecin-btn')
+          .classList.toggle('active', !isSec);
+        document
+          .getElementById('role-secretaire-btn')
+          .classList.toggle('active', isSec);
+
+        var secNotice = document.getElementById('secretary-mode-notice');
+        if (isSec) {
+          secNotice.removeAttribute('hidden');
+        } else {
+          secNotice.setAttribute('hidden', '');
+        }
+
+        var modBtns = document.querySelectorAll('[data-mod-tab]');
+        for (var i = 0; i < modBtns.length; i++) {
+          var key = modBtns[i].getAttribute('data-mod-tab');
+          modBtns[i].classList.toggle('active', key === state.activeTab);
+        }
+
+        var panels = ['grossesse', 'echo', 'ordonnance', 'caisse'];
+        for (var p = 0; p < panels.length; p++) {
+          var el = document.getElementById('panel-' + panels[p]);
+          if (panels[p] === state.activeTab) {
+            el.removeAttribute('hidden');
+          } else {
+            el.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      function renderAll() {
+        var pt = getActivePatient();
+        renderPatientList();
+        renderBanner(pt);
+        renderLayoutState();
+        renderPregnancyTab(pt);
+        renderEchoTab(pt);
+        renderOrdonnanceTab(pt);
+        renderCaisseTab(pt);
+      }
+
+      // ── Wire All Interactive Events ──
+      // Module tabs
+      var modTabBtns = document.querySelectorAll('[data-mod-tab]');
+      for (var m = 0; m < modTabBtns.length; m++) {
+        modTabBtns[m].addEventListener('click', function () {
+          state.activeTab = this.getAttribute('data-mod-tab');
+          renderLayoutState();
+        });
+      }
+
+      // Role Switcher
+      document
+        .getElementById('role-medecin-btn')
+        .addEventListener('click', function () {
+          state.role = 'medecin';
+          renderAll();
+        });
+      document
+        .getElementById('role-secretaire-btn')
+        .addEventListener('click', function () {
+          state.role = 'secretaire';
+          state.activeTab = 'caisse';
+          renderAll();
+        });
+
+      // DDR / DDG / DPA 40-41 / Blood Group live updates
+      document
+        .getElementById('input-ddr')
+        .addEventListener('input', function () {
+          var pt = getActivePatient();
+          if (clinical.parseIsoUtc(this.value) !== null) {
+            pt.pregnancy.ddr = this.value;
+            pt.hasPregnancy = true;
+            renderAll();
+          }
+        });
+
+      document
+        .getElementById('input-ddg')
+        .addEventListener('input', function () {
+          var pt = getActivePatient();
+          if (clinical.parseIsoUtc(this.value) !== null) {
+            var calc = clinical.calculatePregnancyTerms({
+              ddg: this.value,
+              dpaWeeks: pt.pregnancy.dpaWeeks,
+            });
+            if (calc) {
+              pt.pregnancy.ddr = calc.ddr;
+              pt.hasPregnancy = true;
+              renderAll();
+            }
+          }
+        });
+
+      document
+        .getElementById('btn-dpa-40')
+        .addEventListener('click', function () {
+          getActivePatient().pregnancy.dpaWeeks = 40;
+          renderAll();
+        });
+      document
+        .getElementById('btn-dpa-41')
+        .addEventListener('click', function () {
+          getActivePatient().pregnancy.dpaWeeks = 41;
+          renderAll();
+        });
+
+      document
+        .getElementById('select-blood-group')
+        .addEventListener('change', function () {
+          getActivePatient().groupeSanguin = this.value;
+          renderAll();
+        });
+
+      // Add Prenatal Visit row (live HTA red alert)
+      document
+        .getElementById('add-visit-form')
+        .addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pt = getActivePatient();
+          var terms = computePatientTerms(pt);
+          var poids = Number(document.getElementById('visit-poids').value) || 68;
+          var sys = Number(document.getElementById('visit-sys').value) || 120;
+          var dia = Number(document.getElementById('visit-dia').value) || 75;
+          var hta = clinical.isHypertensionAlert(sys, dia);
+
+          pt.pregnancy.visits.push({
+            date: clinical.formatDateFr(clinical.formatIsoUtc(Date.now())),
+            sa: terms ? terms.termeLabel : '—',
+            poidsKg: poids,
+            taSys: sys,
+            taDia: dia,
+            huCm: 24,
+            bcfBpm: 144,
+            albuminurie: hta ? 'À contrôler' : 'Négative',
+            notes: hta
+              ? 'Alerte TA ≥ 140/90 mmHg · Surveillance HTA / Bilan pré-éclampsie'
+              : 'Visite prénatale normale',
+          });
+          renderPregnancyTab(pt);
+        });
+
+      // Echo Template Switcher & Biometry Live Hadlock EPF
+      var tplBtns = document.querySelectorAll('[data-echo-tpl]');
+      for (var t = 0; t < tplBtns.length; t++) {
+        tplBtns[t].addEventListener('click', function () {
+          var nextTpl = this.getAttribute('data-echo-tpl');
+          var pt = getActivePatient();
+          pt.echo.templateType = nextTpl;
+          if (nextTpl !== 'PELVIENNE' && !pt.echo.paMm) {
+            pt.echo.bipMm = 54;
+            pt.echo.pcMm = 198;
+            pt.echo.paMm = 176;
+            pt.echo.lfMm = 39;
+          }
+          renderAll();
+        });
+      }
+
+      function bindEchoNumber(id, prop) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          var pt = getActivePatient();
+          pt.echo[prop] = this.value === '' ? null : Number(this.value);
+          renderBanner(pt);
+          renderPregnancyTab(pt);
+          renderEchoTab(pt);
+        });
+      }
+
+      bindEchoNumber('echo-bip', 'bipMm');
+      bindEchoNumber('echo-pc', 'pcMm');
+      bindEchoNumber('echo-pa', 'paMm');
+      bindEchoNumber('echo-lf', 'lfMm');
+      bindEchoNumber('echo-lcc', 'lccMm');
+      bindEchoNumber('echo-cn', 'clarteNucaleMm');
+      bindEchoNumber('echo-bpm', 'activiteCardiaqueBpm');
+      bindEchoNumber('pelv-endo', 'endometreMm');
+
+      ['pelv-voie', 'pelv-uterus', 'pelv-od', 'pelv-og'].forEach(function (id) {
+        var map = {
+          'pelv-voie': 'voie',
+          'pelv-uterus': 'uterusDimensionsMm',
+          'pelv-od': 'ovaireDroit',
+          'pelv-og': 'ovaireGauche',
+        };
+        document.getElementById(id).addEventListener('input', function () {
+          var pt = getActivePatient();
+          pt.echo[map[id]] = this.value;
+        });
+      });
+
+      document
+        .getElementById('echo-conclusion')
+        .addEventListener('input', function () {
+          getActivePatient().echo.conclusion = this.value;
+        });
+
+      document
+        .getElementById('btn-toggle-morpho')
+        .addEventListener('click', function () {
+          var pt = getActivePatient();
+          pt.echo.morphoNormal = !pt.echo.morphoNormal;
+          renderEchoTab(pt);
+        });
+
+      document
+        .getElementById('btn-toggle-cliches')
+        .addEventListener('click', function () {
+          var pt = getActivePatient();
+          pt.echo.showImagesGrid = !pt.echo.showImagesGrid;
+          renderEchoTab(pt);
+        });
+
+      // Ordonnance Serial & Margin Controls
+      document
+        .getElementById('chk-serial-enabled')
+        .addEventListener('change', function () {
+          state.serialEnabled = this.checked;
+          renderOrdonnanceTab(getActivePatient());
+        });
+
+      document
+        .getElementById('slider-margin-top')
+        .addEventListener('input', function () {
+          state.topMarginMm = Number(this.value) || 0;
+          document.getElementById('margin-top-val').textContent =
+            state.topMarginMm + ' mm';
+        });
+
+      // Caisse & Private Notes inputs
+      document
+        .getElementById('input-caisse-paye')
+        .addEventListener('input', function () {
+          var pt = getActivePatient();
+          pt.caisse.payeDa = Number(this.value) || 0;
+          var reste = Math.max(0, (pt.caisse.totalDa || 0) - pt.caisse.payeDa);
+          document.getElementById('caisse-reste-val').textContent =
+            formatDa(reste);
+        });
+
+      document
+        .getElementById('textarea-private-notes')
+        .addEventListener('input', function () {
+          getActivePatient().privateNotes = this.value;
+        });
+
+      // + Nouvelle Patiente (10s) Modal
+      var newPtModal = document.getElementById('new-patient-modal');
+      document
+        .getElementById('btn-open-new-patient')
+        .addEventListener('click', function () {
+          newPtModal.removeAttribute('hidden');
+          document.getElementById('np-name').focus();
+        });
+      document
+        .getElementById('btn-close-new-patient')
+        .addEventListener('click', function () {
+          newPtModal.setAttribute('hidden', '');
+        });
+
+      document
+        .getElementById('new-patient-form')
+        .addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nom = document.getElementById('np-name').value.trim();
+          var tel = document.getElementById('np-phone').value.trim();
+          var grp = document.getElementById('np-blood').value;
+          if (!nom || !tel) return;
+
+          var todayIso = clinical.formatIsoUtc(Date.now());
+          var newId = state.patients.length + 1;
+          var newPatient = {
+            id: newId,
+            nom: nom,
+            age: 27,
+            telephone: tel,
+            wilaya: 'Alger',
+            groupeSanguin: grp,
+            motifBadge: '18 SA + 0 j · Nouvelle',
+            defaultTab: 'grossesse',
+            hasPregnancy: true,
+            pregnancy: {
+              ddr: clinical.addDaysUtc(todayIso, -(18 * 7)),
+              dpaWeeks: 40,
+              gestite: 1,
+              parite: 0,
+              avortements: 0,
+              cesariennes: 0,
+              bilan: {
+                groupage_rh: clinical.isRhesusNegatif(grp)
+                  ? 'a_surveiller'
+                  : 'normal',
+                fns_ferritine: 'a_faire',
+                glycemie_hgpo: 'a_faire',
+                toxoplasmose: 'a_faire',
+                rubeole: 'a_faire',
+                serologies: 'a_faire',
+                ecbu: 'a_faire',
+              },
+              visits: [],
+            },
+            echo: {
+              templateType: 'T2',
+              bipMm: 42,
+              pcMm: 154,
+              paMm: 132,
+              lfMm: 27,
+              lccMm: 60,
+              clarteNucaleMm: 1.2,
+              activiteCardiaqueBpm: 148,
+              presentation: 'Mobile',
+              placenta: 'Antérieur normal',
+              liquideAmniotique: 'Normal',
+              colUterinMm: 40,
+              morphoNormal: true,
+              showImagesGrid: true,
+              voie: 'Sus-pubienne',
+              uterusPosition: 'Gravide',
+              uterusDimensionsMm: '—',
+              endometreMm: null,
+              ovaireDroit: '—',
+              ovaireGauche: '—',
+              culDeSacDouglas: 'Libre',
+              conclusion:
+                'Grossesse monofœtale évolutive de 18 SA. Biométrie conforme au terme.',
+            },
+            gyneco: {
+              contraceptionMode: 'Aucune (Grossesse)',
+              diuPoseDate: '—',
+              diuRetraitDate: '—',
+              fcvBethesda: 'Non fait',
+              fcvLastDate: '—',
+              follicular: null,
+            },
+            ordonnance: [
+              {
+                nom: 'ACIDE FOLIQUE 5 mg (Zanitra / Folacine)',
+                posologie: '1 comprimé par jour le matin',
+                duree: '3 mois',
+              },
+            ],
+            caisse: {
+              acte: 'Consultation + Écho',
+              totalDa: 4000,
+              payeDa: 4000,
+            },
+            privateNotes: 'Patiente ajoutée en 10 secondes à l’accueil.',
+          };
+
+          state.patients.unshift(newPatient);
+          state.selectedPatientId = newId;
+          document.getElementById('np-name').value = '';
+          document.getElementById('np-phone').value = '';
+          newPtModal.setAttribute('hidden', '');
+          renderAll();
+        });
+
+      // Bilingual Print Preview Modal triggers
+      document
+        .getElementById('btn-preview-echo-a4')
+        .addEventListener('click', function () {
+          openPrintModal('echo');
+        });
+      document
+        .getElementById('btn-open-a5-preview')
+        .addEventListener('click', function () {
+          openPrintModal('ordonnance');
+        });
+      document
+        .getElementById('btn-open-cert-preview')
+        .addEventListener('click', function () {
+          openPrintModal('certificat');
+        });
+
+      var previewDocBtns = document.querySelectorAll('[data-preview-doc]');
+      for (var p = 0; p < previewDocBtns.length; p++) {
+        previewDocBtns[p].addEventListener('click', function () {
+          state.activePreviewDoc = this.getAttribute('data-preview-doc');
+          renderPrintSheet();
+        });
+      }
+
+      document
+        .getElementById('btn-close-preview')
+        .addEventListener('click', function () {
+          document
+            .getElementById('print-preview-modal')
+            .setAttribute('hidden', '');
+        });
+
+      document
+        .getElementById('btn-window-print')
+        .addEventListener('click', function () {
+          window.print();
+        });
+
+      // Boot initial state
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

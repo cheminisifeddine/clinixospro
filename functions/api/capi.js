@@ -148,6 +148,7 @@ export async function onRequestPost(context) {
   const isDental = site === 'dental';
   const isDerma = site === 'derma';
   const isOptique = site === 'optique';
+  const isGyneco = site === 'gyneco';
 
   const token = isDental
     ? ((env && (env.META_DENTAL_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
@@ -155,7 +156,9 @@ export async function onRequestPost(context) {
       ? ((env && (env.META_DERMA_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
       : isOptique
         ? ((env && (env.META_OPTIQUE_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
-        : (env && env.META_CAPI_TOKEN);
+        : isGyneco
+          ? ((env && (env.META_GYNECO_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
+          : (env && env.META_CAPI_TOKEN);
   if (!token) {
     console.warn('[CAPI] token not configured; skipping', eventName, eventId);
     return jsonRes({ ok: true, skipped: 'missing_token', event_id: eventId }, 200);
@@ -167,7 +170,9 @@ export async function onRequestPost(context) {
       ? ((env && (env.META_DERMA_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
       : isOptique
         ? ((env && (env.META_OPTIQUE_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
-        : ((env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID);
+        : isGyneco
+          ? ((env && (env.META_GYNECO_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
+          : ((env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID);
   const cookies = parseCookies(request.headers.get('Cookie') || '');
   const clientIp = request.headers.get('CF-Connecting-IP') || '';
   const clientUa = request.headers.get('User-Agent') || '';
@@ -206,19 +211,37 @@ export async function onRequestPost(context) {
   if (countryHash) userData.country = [countryHash];
 
   const rawVal = Number(body.value);
-  const defaultValue = isDerma ? 29900 : (isDental || isOptique) ? 14900 : 9900;
+  const defaultValue = isDerma ? 29900 : isGyneco ? 24900 : (isDental || isOptique) ? 14900 : 9900;
   const value = Number.isFinite(rawVal) && rawVal > 0 && rawVal <= 1000000 ? Math.round(rawVal) : defaultValue;
   const eventSourceUrl = String(body.event_source_url || 'https://clinixospro.com/').slice(0, 512);
 
-  const brandName = isDental ? 'ClinixOS Dental' : isDerma ? 'ClinixOS Derma & Laser' : isOptique ? 'ClinixOS Optique' : 'ClinixOS Pro';
-  const contentId = isDental ? 'clinixos-dental-usb' : isDerma ? 'clinixos-derma-v360' : isOptique ? 'clinixos-optique-2pc' : 'clinixos-pro-usb';
+  const brandName = isDental
+    ? 'ClinixOS Dental'
+    : isDerma
+      ? 'ClinixOS Derma & Laser'
+      : isOptique
+        ? 'ClinixOS Optique'
+        : isGyneco
+          ? 'ClinixOS Gynéco'
+          : 'ClinixOS Pro';
+  const contentId = isDental
+    ? 'clinixos-dental-usb'
+    : isDerma
+      ? 'clinixos-derma-v360'
+      : isOptique
+        ? 'clinixos-optique-2pc'
+        : isGyneco
+          ? 'clinixos-gyneco-2pc'
+          : 'clinixos-pro-usb';
   const contentCategory = isDental
     ? 'Dental Practice Software'
     : isDerma
       ? 'Dermatology & Laser Clinic Software'
       : isOptique
         ? 'Optical Store Management Software'
-        : 'Medical Practice Software';
+        : isGyneco
+          ? 'Gynecology & Obstetrics Clinic Software'
+          : 'Medical Practice Software';
   const customContentName = typeof body.content_name === 'string' && body.content_name.trim()
     ? body.content_name.trim().slice(0, 128)
     : (eventName === 'ViewContent' ? brandName : `${brandName} - Cle USB`);

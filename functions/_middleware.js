@@ -19,12 +19,14 @@ const TRIAL_REDIRECTS = {
 };
 // END TRIAL_REDIRECTS
 
-// Pure lifetime (activation-required, non-trial) installers hosted on R2
+// Pure lifetime & specialty edition installers hosted on isolated R2 prefixes
 const LIFETIME_REDIRECTS = {
   '/lifetime': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
   '/pro-win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
   '/win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
   '/lifetime-win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
+  '/gyneco-win': 'https://dl.clinixospro.com/gyneco/ClinixOS-Gyneco-3.6.0-Windows.exe',
+  '/gyneco-essai': 'https://dl.clinixospro.com/gyneco/ClinixOS-Gyneco-Trial-3.6.0-Windows.exe',
 };
 
 export async function onRequest(context) {
