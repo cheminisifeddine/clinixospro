@@ -6,10 +6,9 @@
 <title>Commande enregistrée ! | ClinixOS Derma &amp; Laser</title>
 <meta name="description" content="Votre commande ClinixOS Derma &amp; Laser (Offre Lancement 29 900 DA à vie, 3 PC LAN) est enregistrée."/>
 <meta name="robots" content="noindex, nofollow"/>
-<meta name="theme-color" content="#1D4ED8"/>
+<meta name="theme-color" content="#0E2420"/>
 <link rel="canonical" href="https://clinixospro.com/derma/merci.html"/>
 <link rel="icon" type="image/png" href="/img/favicon.png"/>
-<link rel="stylesheet" href="/styles.css"/>
 <style>
   @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
     src:url('/fonts/inter-latin-ext.woff2') format('woff2');
@@ -17,35 +16,96 @@
   @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
     src:url('/fonts/inter-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
-  .wa-btn{background:#25d366}
-  .wa-btn:hover{background:#1fb857}
-  .cx-edition-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-  .bg-amber-50{background-color:#fffbeb}
-  .bg-blue-50{background-color:#eff6ff}
-  .border-amber-200{border-color:#fde68a}
-  .border-blue-200{border-color:#bfdbfe}
-  .flex-none{flex:none}
-  .font-extrabold{font-weight:800}
-  .gap-1{gap:.25rem}
-  .h-16{height:4rem}.w-16{width:4rem}
-  .h-7{height:1.75rem}.w-7{width:1.75rem}
-  .mt-6{margin-top:1.5rem}
-  .opacity-95{opacity:.95}
-  .p-5{padding:1.25rem}
-  .rounded-2xl{border-radius:1rem}
-  .shadow-sm{box-shadow:0 1px 2px 0 rgb(0 0 0/.05)}
-  .whitespace-nowrap{white-space:nowrap}
-  .space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}
-  .space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}
-  .merci-main{padding-top:2.5rem;padding-bottom:2.5rem}
-  .merci-h1{font-size:1.5rem;line-height:2rem}
-  .backbtn:hover{border-color:#1d4ed8;color:#1d4ed8}
-  @media (min-width:768px){
-    .merci-main{padding-top:3.5rem;padding-bottom:3.5rem}
-    .merci-h1{font-size:1.875rem;line-height:2.25rem}
+  :root{
+    --obs:#0e2420;
+    --teal:#0f5c52;
+    --teal-soft:#ecf6f3;
+    --teal-border:#b7dbd2;
+    --champ:#a8764c;
+    --champ-dark:#885b36;
+    --champ-light:#d2a880;
+    --champ-soft:#faf3eb;
+    --champ-border:#e6d3be;
+    --porcelain:#faf8f5;
+    --ink:#111c1a;
+    --muted:#4b5a56;
+    --line:#e3dcd3;
+    --line-soft:#eee8e0;
   }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--porcelain);color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .tabular{font-variant-numeric:tabular-nums}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px}
+  .hdr{
+    position:sticky;top:0;z-index:40;
+    background:rgba(250,248,245,.94);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .hdr-in{max-width:1120px;margin:0 auto;padding:0 16px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand img{height:28px;width:auto}
+  .ed-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    background:var(--champ-soft);border:1px solid var(--champ-border);color:var(--champ-dark);
+    font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  }
+  .ed-pill::before{content:'';width:5px;height:5px;border-radius:999px;background:var(--champ)}
+  .backbtn{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:700;
+    transition:border-color .15s,background .15s;
+  }
+  .backbtn:hover{border-color:var(--champ-border);background:var(--porcelain)}
+  main{padding:36px 0 56px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;
+    box-shadow:0 12px 32px -14px rgba(14,36,32,.1);
+  }
+  .card + .card{margin-top:20px}
+  .ok-ring{
+    width:64px;height:64px;border-radius:999px;margin:0 auto 14px;
+    background:var(--obs);border:2px solid var(--champ-light);
+    display:flex;align-items:center;justify-content:center;
+  }
+  h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.025em;color:var(--obs)}
+  .sum-box{
+    margin-top:22px;background:var(--porcelain);border:1px solid var(--champ-border);
+    border-radius:14px;padding:18px 20px;text-align:left;
+  }
+  .sum-line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .steps{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:14px}
+  .steps li{display:flex;gap:12px;align-items:flex-start}
+  .step-n{
+    flex:none;width:28px;height:28px;border-radius:999px;
+    background:var(--obs);color:var(--champ-light);
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .wa-btn{
+    margin-top:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:var(--obs);color:#fff;border:1px solid rgba(210,168,128,.35);
+    border-radius:12px;padding:16px 20px;text-align:center;
+    box-shadow:0 12px 26px -10px rgba(14,36,32,.4);transition:background .15s,transform .12s;
+  }
+  .wa-btn:hover{background:#081714;transform:translateY(-1px)}
+  .note-box{
+    margin-top:16px;padding:13px 16px;border-radius:11px;
+    background:var(--champ-soft);border:1px solid var(--champ-border);
+    font-size:13.5px;color:var(--muted);
+  }
+  .demo-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;
+    background:var(--teal);color:#fff;font-size:13.5px;font-weight:700;
+  }
+  .demo-btn:hover{background:#0c4d44}
+  footer{background:var(--obs);color:rgba(255,255,255,.72);padding:26px 0;font-size:12px}
+  .ftr-in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -58,16 +118,15 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3184145215124032&ev=PageView&noscript=1"/></noscript>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body>
 
-<!-- HEADER (EXACT PRO MERCI HEADER) -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 h-[72px] flex items-center justify-between gap-4">
-    <a href="/derma/" class="flex items-center gap-2.5" aria-label="ClinixOS Derma &amp; Laser — Accueil">
-      <img src="/img/logo-v2.webp" alt="ClinixOS" width="400" height="100" fetchpriority="high" decoding="async" class="h-9 md:h-10 w-auto object-contain" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none'}"/>
-      <span class="cx-edition-badge">Derma &amp; Laser</span>
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="/derma/" class="brand" aria-label="ClinixOS Derma &amp; Laser — Accueil">
+      <img src="/img/logo-v2.webp" alt="ClinixOS" width="400" height="100" fetchpriority="high" decoding="async" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/logo-v2.png'}else{this.style.display='none'}"/>
+      <span class="ed-pill">Derma &amp; Laser</span>
     </a>
-    <a href="/derma/" class="backbtn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold text-sm transition-colors">
+    <a href="/derma/" class="backbtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
       <span>Retour à l'offre</span>
     </a>
@@ -75,78 +134,71 @@ fbq('track','PageView');
 </header>
 
 <main>
-  <div class="max-w-3xl mx-auto px-4 md:px-6 merci-main">
-
-    <!-- Confirmation card -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm text-center">
-      <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center mx-auto mb-4">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+  <div class="wrap">
+    <section class="card" style="text-align:center">
+      <div class="ok-ring">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d2a880" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
       </div>
-      <h1 class="merci-h1 font-extrabold tracking-tight">Commande enregistrée&nbsp;!</h1>
-      <p class="text-slate-600 mt-2">Merci Docteur — votre commande ClinixOS Derma &amp; Laser a bien été prise en compte.</p>
-      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-left">
-        <div class="font-bold mb-2">Récapitulatif de votre commande</div>
-        <div class="flex items-center justify-between gap-4">
+      <h1>Commande enregistrée&nbsp;!</h1>
+      <p style="color:var(--muted);margin:8px 0 0">Merci Docteur — votre commande ClinixOS Derma &amp; Laser a bien été prise en compte.</p>
+
+      <div class="sum-box">
+        <div style="font-weight:800;font-size:14px;color:var(--obs);margin-bottom:10px">Récapitulatif de votre commande</div>
+        <div class="sum-line">
           <div>
-            <div class="font-semibold">Pack ClinixOS Derma &amp; Laser v3.6.0 — Clé USB</div>
-            <div class="text-sm text-slate-500">Licence à vie · 3 PC LAN inclus · Installation VIP AnyDesk offerte</div>
+            <div style="font-weight:700;font-size:14.5px">Pack ClinixOS Derma &amp; Laser v3.6.0 — Clé USB</div>
+            <div style="font-size:13px;color:var(--muted)">Licence à vie · 3 PC LAN inclus · Installation VIP AnyDesk offerte</div>
           </div>
-          <div class="font-bold whitespace-nowrap"><s style="color:#94a3b8;font-weight:500;margin-right:6px">50&nbsp;000&nbsp;DA</s> 29&nbsp;900&nbsp;DA</div>
+          <div class="tabular" style="font-weight:800;white-space:nowrap"><s style="color:#9aa6a2;font-weight:500;margin-right:6px">50&nbsp;000&nbsp;DA</s>29&nbsp;900&nbsp;DA</div>
         </div>
-        <div class="flex items-center justify-between gap-4 mt-2 text-sm text-slate-600">
+        <div class="sum-line" style="margin-top:10px;font-size:13.5px;color:var(--muted)">
           <span>Référence commande</span>
-          <span id="order-ref" class="font-mono font-bold text-slate-900">—</span>
+          <span id="order-ref" style="font-family:monospace;font-weight:800;color:var(--obs)">—</span>
         </div>
-        <div class="flex items-center justify-between gap-4 border-t border-blue-200 mt-3 pt-3">
-          <div class="font-bold">Total à régler (livraison ou BaridiMob)</div>
-          <div class="text-xl font-extrabold text-blue-700 whitespace-nowrap">29&nbsp;900&nbsp;DA</div>
+        <div class="sum-line" style="border-top:1px solid var(--champ-border);margin-top:12px;padding-top:12px">
+          <div style="font-weight:800">Total à régler (livraison ou BaridiMob)</div>
+          <div class="tabular" style="font-size:22px;font-weight:800;color:var(--teal);white-space:nowrap">29&nbsp;900&nbsp;DA</div>
         </div>
       </div>
     </section>
 
-    <!-- Next steps + WhatsApp fast-track -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mt-6">
-      <h2 class="text-lg font-extrabold mb-4">Et maintenant&nbsp;?</h2>
-      <ol class="space-y-3">
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">1</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Confirmation rapide par téléphone / WhatsApp.</strong> Notre conseiller médical vous contacte au numéro indiqué pour valider votre adresse et planifier votre installation VIP AnyDesk.</p>
+    <section class="card">
+      <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--obs)">Et maintenant&nbsp;?</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <p style="margin:0;color:var(--muted);font-size:14px"><strong style="color:var(--ink)">Confirmation rapide par téléphone / WhatsApp.</strong> Notre conseiller médical vous contacte au numéro indiqué pour valider votre adresse et planifier votre installation VIP AnyDesk.</p>
         </li>
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">2</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Livraison Coffret Clé USB 48h Express (58 wilayas).</strong> Votre coffret part vers votre cabinet dès confirmation.</p>
+        <li>
+          <span class="step-n">2</span>
+          <p style="margin:0;color:var(--muted);font-size:14px"><strong style="color:var(--ink)">Livraison Coffret Clé USB 48h Express (58 wilayas).</strong> Votre coffret part vers votre cabinet dès confirmation.</p>
         </li>
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">3</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison &amp; Garantie 15j BaridiMob.</strong> Vous réglez 29&nbsp;900&nbsp;DA à la réception (ou BaridiMob) et testez 15 jours sans risque.</p>
+        <li>
+          <span class="step-n">3</span>
+          <p style="margin:0;color:var(--muted);font-size:14px"><strong style="color:var(--ink)">Paiement à la livraison &amp; Garantie 15j BaridiMob.</strong> Vous réglez 29&nbsp;900&nbsp;DA à la réception (ou BaridiMob) et testez 15 jours sans risque.</p>
         </li>
       </ol>
-      <a id="merci-wa-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20valider%20ma%20commande%20ClinixOS%20Derma%20%26%20Laser%20(Offre%20Lancement%2029%20900%20DA%20-%203%20PC)%20et%20je%20souhaite%20confirmer%20mon%20exp%C3%A9dition%2048h%20et%20mon%20installation%20VIP%20AnyDesk." target="_blank" rel="noopener">
-        <span>Contacter l'équipe VIP sur WhatsApp</span>
-        <span class="text-sm font-medium opacity-95">Confirmation prioritaire &amp; créneau d'installation AnyDesk</span>
+      <a id="merci-wa-btn" class="wa-btn" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20valider%20ma%20commande%20ClinixOS%20Derma%20%26%20Laser%20(Offre%20Lancement%2029%20900%20DA%20-%203%20PC)%20et%20je%20souhaite%20confirmer%20mon%20exp%C3%A9dition%2048h%20et%20mon%20installation%20VIP%20AnyDesk." target="_blank" rel="noopener">
+        <span style="font-size:16.5px;font-weight:800">Contacter l'équipe VIP sur WhatsApp →</span>
+        <span style="font-size:13px;color:var(--champ-light)">Confirmation prioritaire &amp; créneau d'installation AnyDesk</span>
       </a>
-      <p class="mt-4 text-sm text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">Chaque commande médicale est vérifiée avant expédition. <strong class="text-slate-900">Votre conseiller vous confirme le créneau de livraison 48h Express</strong> dès réception de votre demande.</p>
+      <p class="note-box">Chaque commande médicale est vérifiée avant expédition. <strong style="color:var(--ink)">Votre conseiller vous confirme le créneau de livraison 48h Express</strong> dès réception de votre demande.</p>
     </section>
 
-    <!-- Live demo card -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mt-6">
-      <h2 class="text-lg font-extrabold mb-3">En attendant votre coffret Clé USB…</h2>
-      <p class="text-sm text-slate-600 mb-4">Prenez en main le coffre photo QR AES-256, les séances laser Candela, la cartographie Botox/HA et les ordonnances A5 sur la démo interactive.</p>
-      <a class="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3 transition-colors" href="https://demo-derma.clinixospro.com/" target="_blank" rel="noopener">
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--obs)">En attendant votre coffret Clé USB…</h2>
+      <p style="margin:0 0 16px;font-size:14px;color:var(--muted)">Prenez en main le coffre photo QR AES-256, les séances laser Candela, la cartographie Botox/HA et les ordonnances A5 sur la démo interactive.</p>
+      <a class="demo-btn" href="https://demo-derma.clinixospro.com/" target="_blank" rel="noopener">
         <span>Ouvrir la démo interactive (demo-derma.clinixospro.com) →</span>
       </a>
     </section>
-
   </div>
 </main>
 
-<!-- FOOTER -->
-<footer class="bg-white border-t border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-8">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <div>© 2026 ClinixOS Derma &amp; Laser v3.6.0 — Algérie. Conçu pour les dermatologues et médecins laséristes.</div>
-      <div>29&nbsp;900&nbsp;DA à vie (Offre Lancement · tarif standard 50&nbsp;000&nbsp;DA) · 3 PC LAN · Garantie 15 jours BaridiMob · <a href="/derma/legal.html" class="underline hover:text-blue-700">Mentions légales</a></div>
-    </div>
+<footer>
+  <div class="ftr-in">
+    <div>© 2026 ClinixOS Derma &amp; Laser v3.6.0 — Une édition de l’écosystème ClinixOS · Algérie.</div>
+    <div>29&nbsp;900&nbsp;DA à vie (tarif standard 50&nbsp;000&nbsp;DA) · 3 PC LAN · Garantie 15j BaridiMob · <a href="/derma/legal.html" style="text-decoration:underline;color:#d2a880">Mentions légales</a></div>
   </div>
 </footer>
 
