@@ -826,7 +826,7 @@ tbody tr:hover { background: var(--surface-2); }
         <div class="avatar">OP</div>
         <div>
           <div class="prof-name">Opticien Principal</div>
-          <div class="prof-role">Optique Démo · Admin</div>
+          <div class="prof-role">Optique Lumière · Alger</div>
         </div>
       </div>
     </div>
@@ -977,15 +977,15 @@ tbody tr:hover { background: var(--surface-2); }
           <div class="form-grid" style="margin-bottom:12px;">
             <div class="field">
               <label>Nom du client</label>
-              <input id="rx-client" type="text" value="Client Test 09">
+              <input id="rx-client" type="text" value="Nadia Khelifi">
             </div>
             <div class="field">
               <label>Téléphone mobile</label>
-              <input id="rx-phone" type="text" value="0550 00 00 09">
+              <input id="rx-phone" type="text" value="0551 48 23 19">
             </div>
             <div class="field">
               <label>Ophtalmologue prescripteur</label>
-              <input id="rx-doc" type="text" value="Dr. Ophtalmo Démo">
+              <input id="rx-doc" type="text" value="Dr. S. Kaddour">
             </div>
             <div class="field">
               <label>Type de vision</label>
@@ -1093,7 +1093,8 @@ tbody tr:hover { background: var(--surface-2); }
               <text x="265" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">OG (Œil Gauche)</text>
               <text id="svg-og" x="265" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">-1.75 (-0.50) 80°</text>
               <!-- PD indicator -->
-              <text id="svg-ep" x="180" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">EP 62.5 mm</text>
+              <rect x="146" y="75" width="68" height="19" rx="9.5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+              <text id="svg-ep" x="180" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">EP 62.5 mm</text>
             </svg>
           </div>
 
@@ -1292,14 +1293,14 @@ tbody tr:hover { background: var(--surface-2); }
 const STAGES = ['Commandé verrier', 'Verres reçus', 'En montage', 'Prêt à livrer', 'Livré'];
 
 const ORDERS = [
-  { id: 'OPT-2026-0048', client: 'Client Test 01', initials: 'C1', phone: '0550 00 00 01', od: '-2.50 (-0.75) 90°', og: '-2.00 (-0.50) 85°', verre: 'Aminci 1.61 HMC Anti-Bleu', verrier: 'Verrier Labo Alger', monture: 'Titane Slim Noir', stage: 'Prêt à livrer', total: 21500, acompte: 10000, mode: 'Espèces' },
-  { id: 'OPT-2026-0047', client: 'Client Test 02', initials: 'C2', phone: '0550 00 00 02', od: '+1.25 Add +2.00', og: '+1.50 Add +2.00', verre: 'Progressif Freeform 1.67', verrier: 'OptiGlass Distribution', monture: 'Acétate Classic Écaille', stage: 'En montage', total: 31200, acompte: 15000, mode: 'CIB' },
-  { id: 'OPT-2026-0046', client: 'Client Test 03', initials: 'C3', phone: '0550 00 00 03', od: '-4.25 (-1.25) 170°', og: '-3.75 (-1.00) 10°', verre: 'Aminci 1.67 Super HMC', verrier: 'Verrier Labo Alger', monture: 'Titane Demi-Cerclée', stage: 'Commandé verrier', total: 26800, acompte: 12000, mode: 'Espèces' },
-  { id: 'OPT-2026-0045', client: 'Client Test 04', initials: 'C4', phone: '0550 00 00 04', od: '-1.00', og: '-1.25', verre: 'Photochromique 1.56', verrier: 'Stock Magasin', monture: 'Solaire Polarisée Noir', stage: 'Verres reçus', total: 19500, acompte: 10000, mode: 'Edahabia' },
-  { id: 'OPT-2026-0044', client: 'Client Test 05', initials: 'C5', phone: '0550 00 00 05', od: '-0.75 (-0.50) 180°', og: '-0.75 (-0.25) 175°', verre: 'Organique 1.56 Anti-Bleu', verrier: 'Stock Magasin', monture: 'Enfant TR90 Bleu', stage: 'Prêt à livrer', total: 11300, acompte: 5000, mode: 'Espèces' },
-  { id: 'OPT-2026-0043', client: 'Client Test 06', initials: 'C6', phone: '0550 00 00 06', od: '+2.00', og: '+2.25', verre: 'Organique 1.56 HMC', verrier: 'Stock Magasin', monture: 'Acétate Classique', stage: 'Livré', total: 13700, acompte: 13700, mode: 'Espèces' },
-  { id: 'OPT-2026-0042', client: 'Client Test 07', initials: 'C7', phone: '0550 00 00 07', od: '-3.00 (-0.50) 45°', og: '-2.75 (-0.50) 135°', verre: 'Aminci 1.61 Anti-Bleu', verrier: 'OptiGlass Distribution', monture: 'Monture client', stage: 'Commandé verrier', total: 11500, acompte: 6000, mode: 'Espèces' },
-  { id: 'OPT-2026-0041', client: 'Client Test 08', initials: 'C8', phone: '0550 00 00 08', od: '-1.50', og: '-1.50', verre: 'Lentilles Mensuelles Boîte 6', verrier: 'Stock Magasin', monture: '—', stage: 'Livré', total: 6400, acompte: 6400, mode: 'Espèces' }
+  { id: 'OPT-2026-0048', client: 'Karim Benali', initials: 'KB', phone: '0552 31 84 12', od: '-2.50 (-0.75) 90°', og: '-2.00 (-0.50) 85°', verre: 'Aminci 1.61 HMC Anti-Bleu', verrier: 'Verrier Labo Alger', monture: 'Titane Slim Noir', stage: 'Prêt à livrer', total: 21500, acompte: 10000, mode: 'Espèces' },
+  { id: 'OPT-2026-0047', client: 'Samira Mansouri', initials: 'SM', phone: '0661 74 19 05', od: '+1.25 Add +2.00', og: '+1.50 Add +2.00', verre: 'Progressif Freeform 1.67', verrier: 'OptiGlass Distribution', monture: 'Acétate Classic Écaille', stage: 'En montage', total: 31200, acompte: 15000, mode: 'CIB' },
+  { id: 'OPT-2026-0046', client: 'Yacine Boudiaf', initials: 'YB', phone: '0770 62 41 88', od: '-4.25 (-1.25) 170°', og: '-3.75 (-1.00) 10°', verre: 'Aminci 1.67 Super HMC', verrier: 'Verrier Labo Alger', monture: 'Titane Demi-Cerclée', stage: 'Commandé verrier', total: 26800, acompte: 12000, mode: 'Espèces' },
+  { id: 'OPT-2026-0045', client: 'Meriem Zerrouki', initials: 'MZ', phone: '0558 19 63 40', od: '-1.00', og: '-1.25', verre: 'Photochromique 1.56', verrier: 'Stock Magasin', monture: 'Solaire Polarisée Noir', stage: 'Verres reçus', total: 19500, acompte: 10000, mode: 'Edahabia' },
+  { id: 'OPT-2026-0044', client: 'Amine Amrani', initials: 'AA', phone: '0662 85 10 27', od: '-0.75 (-0.50) 180°', og: '-0.75 (-0.25) 175°', verre: 'Organique 1.56 Anti-Bleu', verrier: 'Stock Magasin', monture: 'Enfant TR90 Bleu', stage: 'Prêt à livrer', total: 11300, acompte: 5000, mode: 'Espèces' },
+  { id: 'OPT-2026-0043', client: 'Farida Haddad', initials: 'FH', phone: '0554 90 12 63', od: '+2.00', og: '+2.25', verre: 'Organique 1.56 HMC', verrier: 'Stock Magasin', monture: 'Acétate Classique', stage: 'Livré', total: 13700, acompte: 13700, mode: 'Espèces' },
+  { id: 'OPT-2026-0042', client: 'Rachid Meziane', initials: 'RM', phone: '0771 28 54 90', od: '-3.00 (-0.50) 45°', og: '-2.75 (-0.50) 135°', verre: 'Aminci 1.61 Anti-Bleu', verrier: 'OptiGlass Distribution', monture: 'Monture client', stage: 'Commandé verrier', total: 11500, acompte: 6000, mode: 'Espèces' },
+  { id: 'OPT-2026-0041', client: 'Ines Belkacem', initials: 'IB', phone: '0559 43 77 18', od: '-1.50', og: '-1.50', verre: 'Lentilles Mensuelles Boîte 6', verrier: 'Stock Magasin', monture: '—', stage: 'Livré', total: 6400, acompte: 6400, mode: 'Espèces' }
 ];
 
 const STOCK = [
@@ -1314,10 +1315,10 @@ const STOCK = [
 ];
 
 const DEVIS = [
-  { id: 'DEV-2026-019', date: '11/12/2026', client: 'Client Test 09', detail: 'Progressif Freeform 1.67 + Monture Titane Slim', total: 33500, status: 'En attente' },
-  { id: 'DEV-2026-018', date: '10/12/2026', client: 'Client Test 02', detail: 'Progressif Freeform 1.67 + Acétate Classic', total: 31200, status: 'Accepté' },
-  { id: 'DEV-2026-017', date: '09/12/2026', client: 'Client Test 10', detail: 'Photochromique 1.56 + Solaire Clip-On', total: 22400, status: 'En attente' },
-  { id: 'DEV-2026-016', date: '08/12/2026', client: 'Client Test 01', detail: 'Aminci 1.61 HMC Anti-Bleu + Titane Slim', total: 21500, status: 'Accepté' }
+  { id: 'DEV-2026-019', date: '11/12/2026', client: 'Nadia Khelifi', detail: 'Progressif Freeform 1.67 + Monture Titane Slim', total: 33500, status: 'En attente' },
+  { id: 'DEV-2026-018', date: '10/12/2026', client: 'Samira Mansouri', detail: 'Progressif Freeform 1.67 + Acétate Classic', total: 31200, status: 'Accepté' },
+  { id: 'DEV-2026-017', date: '09/12/2026', client: 'Sofiane Toumi', detail: 'Photochromique 1.56 + Solaire Clip-On', total: 22400, status: 'En attente' },
+  { id: 'DEV-2026-016', date: '08/12/2026', client: 'Karim Benali', detail: 'Aminci 1.61 HMC Anti-Bleu + Titane Slim', total: 21500, status: 'Accepté' }
 ];
 
 const CA_7D = [
@@ -1542,8 +1543,8 @@ function updateRxPrice() {
 
 function saveOrdonnance() {
   const num = 'OPT-2026-00' + (49 + ORDERS.length - 8);
-  const client = document.getElementById('rx-client').value.trim() || 'Client Test';
-  const phone = document.getElementById('rx-phone').value.trim() || '0550 00 00 99';
+  const client = document.getElementById('rx-client').value.trim() || 'Nadia Khelifi';
+  const phone = document.getElementById('rx-phone').value.trim() || '0551 48 23 19';
   const [verre, vP] = document.getElementById('rx-verre').value.split('|');
   const [monture, mP] = document.getElementById('rx-monture').value.split('|');
   const ac = parseInt(document.getElementById('rx-acompte').value, 10) || 0;
@@ -1650,7 +1651,7 @@ function openReadyMsg(id) {
   document.getElementById('modal-body').innerHTML = `
     <p class="list-meta" style="margin-bottom:10px;">Message prêt à copier / envoyer au client (${o.phone}) :</p>
     <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:13px; line-height:1.6;">
-      Bonjour ${o.client}, vos lunettes (dossier <strong>${o.id}</strong>) sont prêtes et contrôlées à l'atelier Optique Démo. Reste à régler à la remise : <strong>${fmtDA(reste)}</strong>. Nous vous accueillons de 9h à 18h.
+      Bonjour ${o.client}, vos lunettes (dossier <strong>${o.id}</strong>) sont prêtes et contrôlées à l'atelier Optique Lumière. Reste à régler à la remise : <strong>${fmtDA(reste)}</strong>. Nous vous accueillons de 9h à 18h.
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
       <button class="btn btn-primary" onclick="closeModal(); toast('Message copié dans le presse-papiers')">Copier le message</button>

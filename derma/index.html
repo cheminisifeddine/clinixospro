@@ -101,6 +101,7 @@ window.cxGetFbc = function(){
 window.cxSendCapi = function(payload){
   try {
     var body = Object.assign({
+      site: 'derma',
       event_source_url: location.href,
       fbp: window.cxCookie('_fbp'),
       fbc: window.cxGetFbc(),

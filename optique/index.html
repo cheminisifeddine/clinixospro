@@ -23,6 +23,134 @@
 <link href="/img/favicon.png" rel="icon" type="image/png"/>
 <link href="/styles.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClinixOS Optique","url":"https://clinixospro.com/optique/","image":"https://clinixospro.com/optique/screens/optique-dashboard.png","description":"Logiciel Windows 100 % hors-ligne pour magasins d'optique en Algérie : ordonnances OD/OG, suivi atelier et verriers, stock montures et marges, devis PDF, caisse et acomptes sur 2 postes LAN.","inLanguage":"fr-DZ","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10 (64-bit), Windows 11 (64-bit)","offers":{"@type":"Offer","price":"14900","priceCurrency":"DZD","availability":"https://schema.org/InStock","url":"https://clinixospro.com/optique/#commander","priceValidUntil":"2027-12-31"}}</script>
+<script>
+/* Meta Pixel + Post-Andromeda High-EMQ Server CAPI (deduplicated via eventID, ClinixOS Optique) */
+window.CX_OPTIQUE_PIXEL_ID = '3184145215124032';
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;var done=!1;var inject=function(){if(done)return;done=!0;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
+var onInteract=function(){inject();
+['scroll','click','touchstart','keydown'].forEach(function(ev){f.removeEventListener(ev,onInteract)})};
+['scroll','click','touchstart','keydown'].forEach(function(ev){f.addEventListener(ev,onInteract,{passive:!0})});
+f.addEventListener('load',inject);
+f.setTimeout(inject,900)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', window.CX_OPTIQUE_PIXEL_ID);
+fbq('track','PageView');
+
+window.cxMakeEid = function(prefix){
+  try {
+    if (window.crypto && crypto.randomUUID) return (prefix ? prefix + '_' : '') + crypto.randomUUID().replace(/-/g,'').slice(0,24);
+  } catch(e){}
+  return (prefix ? prefix + '_' : '') + Date.now() + '_' + Math.random().toString(36).slice(2,10);
+};
+window.cxCookie = function(name){
+  try {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  } catch(e){ return ''; }
+};
+window.cxExtId = function(){
+  try {
+    var k = 'cx_ext_id';
+    var v = localStorage.getItem(k);
+    if (!v) { v = window.cxMakeEid('cx'); localStorage.setItem(k, v); }
+    return v;
+  } catch(e){ return ''; }
+};
+window.cxOptiqueTracking = (function(){
+  var q = new URLSearchParams(location.search);
+  var out = {
+    utm_source: q.get('utm_source') || '',
+    utm_medium: q.get('utm_medium') || '',
+    utm_campaign: q.get('utm_campaign') || '',
+    utm_content: q.get('utm_content') || '',
+    utm_term: q.get('utm_term') || '',
+    fbclid: q.get('fbclid') || '',
+    landing_url: location.href,
+    referrer: document.referrer || ''
+  };
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('cx_optique_utm') || '{}');
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){
+      if (!out[k] && saved[k]) out[k] = saved[k];
+    });
+    sessionStorage.setItem('cx_optique_utm', JSON.stringify(out));
+  } catch(e){}
+  return out;
+})();
+window.cxGetFbc = function(){
+  try {
+    var fbc = window.cxCookie('_fbc');
+    if (fbc) { try { sessionStorage.setItem('cx_fbc', fbc); } catch(e){} return fbc; }
+    var fbclid = (window.cxOptiqueTracking && window.cxOptiqueTracking.fbclid) || new URLSearchParams(location.search).get('fbclid');
+    if (fbclid) {
+      fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      try { sessionStorage.setItem('cx_fbc', fbc); } catch(e){}
+      return fbc;
+    }
+    return sessionStorage.getItem('cx_fbc') || '';
+  } catch(e){ return ''; }
+};
+window.cxSendCapi = function(payload){
+  try {
+    var body = Object.assign({
+      site: 'optique',
+      event_source_url: location.href,
+      fbp: window.cxCookie('_fbp'),
+      fbc: window.cxGetFbc(),
+      external_id: window.cxExtId(),
+      currency: 'DZD',
+      content_name: 'ClinixOS Optique (2 Postes LAN)',
+      content_ids: ['clinixos-optique-2pc'],
+      content_type: 'product'
+    }, payload || {});
+    var raw = JSON.stringify(body);
+    if (navigator.sendBeacon) {
+      var blob = new Blob([raw], {type: 'application/json'});
+      if (navigator.sendBeacon('/api/capi', blob)) return;
+    }
+    fetch('/api/capi', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: raw,
+      keepalive: true
+    }).catch(function(){});
+  } catch(e){}
+};
+
+(function(){
+  var sent = false;
+  var vcEid = window.cxMakeEid('vc_optique');
+  function fireVC(){
+    if (sent) return;
+    sent = true;
+    try {
+      fbq('track', 'ViewContent', {
+        currency: 'DZD',
+        value: 14900,
+        content_name: 'ClinixOS Optique (2 Postes LAN)',
+        content_ids: ['clinixos-optique-2pc'],
+        content_type: 'product',
+        content_category: 'Optical Store Management Software',
+        num_items: 1
+      }, { eventID: vcEid });
+    } catch(e){}
+    window.cxSendCapi({ event_name: 'ViewContent', event_id: vcEid, value: 14900 });
+  }
+  if (window.cxCookie('_fbp')) { fireVC(); }
+  else {
+    var tries = 0;
+    var poll = setInterval(function(){
+      tries++;
+      if (window.cxCookie('_fbp') || tries >= 5) { clearInterval(poll); fireVC(); }
+    }, 90);
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3184145215124032&ev=PageView&noscript=1"/></noscript>
 <style>
 @font-face {
   font-family: 'Inter';
@@ -231,8 +359,21 @@ body {
 .wa-float:hover { background: #15803D; transform: translateY(-2px); }
 @media (max-width: 640px) {
   .wa-float span { display: none; }
-  .wa-float { padding: 12px; border-radius: 50%; bottom: 16px; right: 14px; }
+  .wa-float { padding: 12px; border-radius: 50%; bottom: 72px; right: 14px; }
 }
+.hp-trap { display: none !important; position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+#sticky-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 44;
+  display: flex; justify-content: center;
+  background: rgba(255,255,255,.97); backdrop-filter: blur(10px);
+  border-top: 1px solid #cbd5e1; padding: 10px 14px;
+  transform: translateY(115%); transition: transform .22s ease;
+}
+@media (min-width: 1024px) { #sticky-cta { display: none; } }
+#sticky-cta.show { transform: translateY(0); }
+#sticky-cta a { max-width: 520px; width: 100%; }
+.fld-valid { border-color: #047857 !important; background-color: #ecfdf5 !important; }
+.fld-bad { border-color: #dc2626 !important; }
 </style>
 </head>
 <body class="overflow-x-hidden antialiased selection:bg-blue-700 selection:text-white">
@@ -353,7 +494,7 @@ body {
             </div>
           </div>
           <div>
-            <img src="/optique/screens/optique-dashboard.png" alt="ClinixOS Optique — tableau de bord complet pour magasin d'optique" class="w-full h-auto block"/>
+            <img src="/optique/screens/optique-dashboard.jpg" alt="ClinixOS Optique — tableau de bord complet pour magasin d'optique" width="1440" height="820" fetchpriority="high" decoding="async" class="w-full h-auto block"/>
           </div>
         </div>
         <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -538,7 +679,7 @@ body {
         </div>
       </div>
       <div>
-        <img id="gal-view" src="/optique/screens/optique-dashboard.png" alt="ClinixOS Optique — Tableau de bord" class="w-full h-auto block"/>
+        <img id="gal-view" src="/optique/screens/optique-dashboard.jpg" alt="ClinixOS Optique — Tableau de bord" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
       </div>
       <div class="px-4 md:px-5 py-3.5 border-t border-slate-200 bg-slate-50">
         <p id="gal-caption" class="text-sm text-slate-700 text-center">Montages en cours, prêts à livrer, acomptes encaissés, soldes clients et accès rapides : tout votre magasin en un coup d'œil.</p>
@@ -546,28 +687,28 @@ body {
     </div>
 
     <div id="gal-thumbs" class="mt-4 gal-grid">
-      <button type="button" data-idx="1" data-tab="dashboard" data-img="/optique/screens/optique-dashboard.png" data-title="Tableau de bord — Module optique" data-caption="Montages en cours, prêts à livrer, acomptes encaissés, soldes clients et accès rapides : tout votre magasin en un coup d'œil." class="gal-thumb rounded-lg overflow-hidden border-2 border-blue-700 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-dashboard.png" alt="Tableau de bord" class="w-full h-auto block"/>
+      <button type="button" data-idx="1" data-tab="dashboard" data-img="/optique/screens/optique-dashboard.jpg" data-title="Tableau de bord — Module optique" data-caption="Montages en cours, prêts à livrer, acomptes encaissés, soldes clients et accès rapides : tout votre magasin en un coup d'œil." class="gal-thumb rounded-lg overflow-hidden border-2 border-blue-700 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-dashboard.jpg" alt="Tableau de bord" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Tableau de bord</span>
       </button>
-      <button type="button" data-idx="2" data-tab="ordonnance" data-img="/optique/screens/optique-ordonnance.png" data-title="Ordonnances OD/OG & schéma de centrage" data-caption="Saisie complète Sphère / Cylindre / Axe / Addition / EP / Hauteur avec schéma visuel OD/OG, calcul d'acompte et bon d'atelier A5." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-ordonnance.png" alt="Ordonnances OD/OG" class="w-full h-auto block"/>
+      <button type="button" data-idx="2" data-tab="ordonnance" data-img="/optique/screens/optique-ordonnance.jpg" data-title="Ordonnances OD/OG & schéma de centrage" data-caption="Saisie complète Sphère / Cylindre / Axe / Addition / EP / Hauteur avec schéma visuel OD/OG, calcul d'acompte et bon d'atelier A5." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-ordonnance.jpg" alt="Ordonnances OD/OG" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Ordonnances OD/OG</span>
       </button>
-      <button type="button" data-idx="3" data-tab="atelier" data-img="/optique/screens/optique-atelier.png" data-title="Atelier & suivi verrier étape par étape" data-caption="Commandé verrier → Verres reçus → En montage → Prêt à livrer → Livré. Avancez d'une étape et préparez le message client en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-atelier.png" alt="Atelier et verrier" class="w-full h-auto block"/>
+      <button type="button" data-idx="3" data-tab="atelier" data-img="/optique/screens/optique-atelier.jpg" data-title="Atelier & suivi verrier étape par étape" data-caption="Commandé verrier → Verres reçus → En montage → Prêt à livrer → Livré. Avancez d'une étape et préparez le message client en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-atelier.jpg" alt="Atelier et verrier" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Atelier &amp; verrier</span>
       </button>
-      <button type="button" data-idx="4" data-tab="stock" data-img="/optique/screens/optique-stock.png" data-title="Stock montures, lentilles & marges DA" data-caption="Suivi des quantités par catégorie (Montures, Solaires, Lentilles, Verres stock), alertes stock bas et marge nette en dinars." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-stock.png" alt="Stock et marges" class="w-full h-auto block"/>
+      <button type="button" data-idx="4" data-tab="stock" data-img="/optique/screens/optique-stock.jpg" data-title="Stock montures, lentilles & marges DA" data-caption="Suivi des quantités par catégorie (Montures, Solaires, Lentilles, Verres stock), alertes stock bas et marge nette en dinars." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-stock.jpg" alt="Stock et marges" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Stock &amp; marges</span>
       </button>
-      <button type="button" data-idx="5" data-tab="devis" data-img="/optique/screens/optique-devis.png" data-title="Devis & factures optiques" data-caption="Devis numérotés clairs pour le client, conversion en commande atelier en 1 clic et impression directe." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-devis.png" alt="Devis et factures" class="w-full h-auto block"/>
+      <button type="button" data-idx="5" data-tab="devis" data-img="/optique/screens/optique-devis.jpg" data-title="Devis & factures optiques" data-caption="Devis numérotés clairs pour le client, conversion en commande atelier en 1 clic et impression directe." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-devis.jpg" alt="Devis et factures" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Devis &amp; factures</span>
       </button>
-      <button type="button" data-idx="6" data-tab="caisse" data-img="/optique/screens/optique-caisse.png" data-title="Caisse, acomptes & soldes clients" data-caption="Espèces, CIB, Edahabia : total facturé, acomptes versés et restes à percevoir suivis au dinar près avec encaissement en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-        <img src="/optique/screens/optique-caisse.png" alt="Caisse et acomptes" class="w-full h-auto block"/>
+      <button type="button" data-idx="6" data-tab="caisse" data-img="/optique/screens/optique-caisse.jpg" data-title="Caisse, acomptes & soldes clients" data-caption="Espèces, CIB, Edahabia : total facturé, acomptes versés et restes à percevoir suivis au dinar près avec encaissement en 1 clic." class="gal-thumb rounded-lg overflow-hidden border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+        <img src="/optique/screens/optique-caisse.jpg" alt="Caisse et acomptes" width="1440" height="820" loading="lazy" decoding="async" class="w-full h-auto block"/>
         <span class="block px-2 py-1.5 text-[11px] font-semibold text-slate-900">Caisse &amp; acomptes</span>
       </button>
     </div>
@@ -630,6 +771,10 @@ body {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         <form id="order-form" novalidate class="space-y-4">
+          <div class="hp-trap" aria-hidden="true">
+            <label for="company_website">Ne pas remplir</label>
+            <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          </div>
           <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm font-medium"></div>
 
           <div class="pb-2 border-b border-slate-200">
@@ -682,7 +827,8 @@ body {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="phone" class="block text-xs font-semibold text-slate-900 mb-1.5">Téléphone mobile *</label>
-              <input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="05 / 06 / 07 XX XX XX XX" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05 / 06 / 07 XX XX XX XX" class="w-full h-12 px-3.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"/>
+              <span id="phone-hint" class="block text-[11px] text-slate-500 mt-1">10 chiffres (05, 06 ou 07).</span>
             </div>
             <div>
               <label for="phone2" class="block text-xs font-semibold text-slate-900 mb-1.5">2ème Téléphone (Optionnel)</label>
@@ -833,15 +979,25 @@ body {
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-white border-t border-slate-200">
+<footer class="bg-white border-t border-slate-200 pb-20 lg:pb-0">
   <div class="max-w-6xl mx-auto px-4 md:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
     <div class="flex items-center gap-3">
       <img src="/optique/logo-trimmed.png" alt="ClinixOS Optique" class="footer-logo"/>
       <span class="text-xs text-slate-500">ClinixOS Optique — 100% hors-ligne · Algérie</span>
     </div>
-    <div class="text-xs text-slate-500">Support &amp; commandes : <a href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ClinixOS%20Optique." target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:underline">Écrire sur WhatsApp →</a></div>
+    <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+      <a href="/optique/legal.html#mentions" class="hover:text-blue-700 hover:underline">Mentions légales</a>
+      <a href="/optique/legal.html#confidentialite" class="hover:text-blue-700 hover:underline">Confidentialité</a>
+      <a href="/optique/legal.html#cgv" class="hover:text-blue-700 hover:underline">CGV</a>
+      <a href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ClinixOS%20Optique." target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:underline">Support WhatsApp →</a>
+    </div>
   </div>
 </footer>
+
+<!-- STICKY MOBILE CTA -->
+<div id="sticky-cta">
+  <a href="#commander" class="inline-flex items-center justify-center py-3 px-5 rounded-lg bg-blue-700 text-white font-bold text-sm text-center">COMMANDER — 14&nbsp;900&nbsp;DA À LA LIVRAISON</a>
+</div>
 
 <!-- FLOATING WHATSAPP -->
 <a class="wa-float" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ClinixOS%20Optique%20(14%20900%20DA%20%C3%A0%20vie)." target="_blank" rel="noopener" aria-label="Contacter ClinixOS Optique sur WhatsApp">
@@ -924,28 +1080,202 @@ if (typeof LOCATIONS_DATA !== 'undefined') {
   });
 }
 
-// 5. Form validation + WhatsApp confirmation
-document.getElementById('order-form').addEventListener('submit', e => {
+// 5. Algerian 05/06/07 live validation + InitiateCheckout + Sticky CTA + Unified ClinixOS Sheet Submit + High-EMQ Purchase
+function normDzPhone(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (d.startsWith('00213')) d = d.slice(2);
+  else if (d.startsWith('0') && d.length === 10) d = '213' + d.slice(1);
+  else if (/^[5-7]\d{8}$/.test(d)) d = '213' + d;
+  return /^213[5-7]\d{8}$/.test(d) ? d : '';
+}
+
+const phoneInp = document.getElementById('phone');
+const phoneHint = document.getElementById('phone-hint');
+if (phoneInp && phoneHint) {
+  phoneInp.addEventListener('input', () => {
+    const ok = !!normDzPhone(phoneInp.value);
+    phoneInp.classList.toggle('fld-valid', ok);
+    phoneHint.textContent = ok ? '✓ Numéro mobile algérien valide.' : '10 chiffres (05, 06 ou 07).';
+    phoneHint.style.color = ok ? '#047857' : '#64748b';
+  });
+}
+
+// Sticky mobile CTA
+const stickyCta = document.getElementById('sticky-cta');
+const orderSec = document.getElementById('commander');
+let orderInView = false;
+function updateSticky() {
+  if (stickyCta) stickyCta.classList.toggle('show', (window.scrollY || 0) > 420 && !orderInView);
+}
+if ('IntersectionObserver' in window && orderSec) {
+  new IntersectionObserver(entries => {
+    orderInView = !!(entries[0] && entries[0].isIntersecting);
+    updateSticky();
+  }, { threshold: 0.05 }).observe(orderSec);
+}
+window.addEventListener('scroll', updateSticky, { passive: true });
+
+// InitiateCheckout once on first form interaction
+const orderForm = document.getElementById('order-form');
+let icFired = false;
+orderForm.addEventListener('focusin', () => {
+  if (icFired) return;
+  icFired = true;
+  const tierVal = (document.querySelector('input[name="tier"]:checked') || { value: 'standard' }).value;
+  const t = TIERS[tierVal] || TIERS.standard;
+  const icEid = window.cxMakeEid('ic_optique');
+  const cid = tierVal === 'multi' ? 'clinixos-optique-3pc' : 'clinixos-optique-2pc';
+  try {
+    if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', {
+        value: t.price, currency: 'DZD',
+        content_name: t.title, content_ids: [cid], content_type: 'product',
+        content_category: 'Optical Store Management Software', num_items: 1
+      }, { eventID: icEid });
+    }
+  } catch(e){}
+  window.cxSendCapi({ event_name: 'InitiateCheckout', event_id: icEid, value: t.price, content_name: t.title, content_ids: [cid] });
+});
+
+// Unified ClinixOS Master Google Sheet + High-EMQ Purchase Pixel/CAPI
+const CLINIXOS_SHEET_EXEC = 'https://script.google.com/macros/s/AKfycbzvjQ9Yjm-oIrKqz1Ii1-XiCvNATamySYDrSEk1Pc0XEcdCBSXVmcVzgD-YoykESeS35w/exec';
+let submitting = false;
+orderForm.addEventListener('submit', async e => {
   e.preventDefault();
+  if (submitting) return;
+  const hp = document.getElementById('company_website');
+  if (hp && hp.value) return;
+
   const err = document.getElementById('form-error');
-  const name = document.getElementById('name').value.trim();
-  const shop = document.getElementById('shop').value.trim();
-  const phone = document.getElementById('phone').value.trim();
+  const nameEl = document.getElementById('name');
+  const shopEl = document.getElementById('shop');
+  const addrEl = document.getElementById('address');
+  const phone2El = document.getElementById('phone2');
+  [nameEl, shopEl, phoneInp, wilayaSel, citySel, addrEl].forEach(el => el && el.classList.remove('fld-bad'));
+
+  const name = nameEl.value.trim();
+  const shop = shopEl.value.trim();
+  const phone = phoneInp.value.trim();
+  const phone2 = phone2El ? phone2El.value.trim() : '';
+  const normPhone = normDzPhone(phone);
   const wilaya = wilayaSel.value;
   const city = citySel.value;
-  const addr = document.getElementById('address').value.trim();
-  const tierVal = document.querySelector('input[name="tier"]:checked').value;
-  const t = TIERS[tierVal];
+  const addr = addrEl.value.trim();
+  const tierVal = (document.querySelector('input[name="tier"]:checked') || { value: 'standard' }).value;
+  const t = TIERS[tierVal] || TIERS.standard;
 
-  if (!name || !shop || phone.replace(/\D/g, '').length < 9 || !wilaya || !city || !addr) {
-    err.textContent = 'Merci de renseigner votre nom, le nom du magasin, un numéro valide, votre wilaya, commune et adresse.';
+  const missing = [];
+  if (!name) { nameEl.classList.add('fld-bad'); missing.push('votre nom'); }
+  if (!shop) { shopEl.classList.add('fld-bad'); missing.push('le nom du magasin'); }
+  if (!normPhone) { phoneInp.classList.add('fld-bad'); missing.push('un numéro mobile valide (05/06/07)'); }
+  if (!wilaya) { wilayaSel.classList.add('fld-bad'); missing.push('votre wilaya'); }
+  if (!city || citySel.disabled) { citySel.classList.add('fld-bad'); missing.push('votre commune'); }
+  if (!addr) { addrEl.classList.add('fld-bad'); missing.push('votre adresse'); }
+
+  if (missing.length) {
+    err.textContent = 'Merci de renseigner : ' + missing.join(', ') + '.';
     err.classList.remove('hidden');
+    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
   err.classList.add('hidden');
-  const msg = encodeURIComponent(`Bonjour ClinixOS, je commande ${t.title} (${t.label} DA COD).\nNom : ${name}\nMagasin : ${shop}\nTél : ${phone}\nWilaya : ${wilaya} (${city})\nAdresse : ${addr}`);
+
+  submitting = true;
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLbl = document.getElementById('submit-label');
+  submitBtn.disabled = true;
+  submitLbl.textContent = 'VALIDATION EN COURS…';
+
+  const dedupeKey = 'cx_optique_phone_72h_' + normPhone;
+  let localDeduped = false;
+  let prevOrderId = '';
+  try {
+    const prev = JSON.parse(localStorage.getItem(dedupeKey) || 'null');
+    if (prev && (Date.now() - prev.ts) <= 72 * 60 * 60 * 1000) {
+      localDeduped = true;
+      prevOrderId = prev.orderId || '';
+    }
+  } catch(ex){}
+
+  const trk = window.cxOptiqueTracking || {};
+  const purEid = window.cxMakeEid('pur_optique');
+  const orderId = prevOrderId || ('CXO-' + Date.now().toString().slice(-6));
+  const cid = tierVal === 'multi' ? 'clinixos-optique-3pc' : 'clinixos-optique-2pc';
+  let serverDeduped = localDeduped;
+
+  const optiqueNote = `[OPTIQUE — Magasin: ${shop} · ${t.title} · ${t.price} DA COD]`;
+  const sheetParams = new URLSearchParams();
+  sheetParams.set('product', `${t.title} - Cle USB`);
+  sheetParams.set('price', String(t.price));
+  sheetParams.set('payment', 'COD');
+  sheetParams.set('carrier', 'Yalidine / Maystro 58 wilayas (COD)');
+  sheetParams.set('name', name);
+  sheetParams.set('phone', phone);
+  sheetParams.set('phone2', phone2);
+  sheetParams.set('wilaya', wilaya);
+  sheetParams.set('city', city);
+  sheetParams.set('address', `${addr} | Magasin: ${shop}`);
+  sheetParams.set('specialty', `Optique — ${shop}`);
+  sheetParams.set('promo_code', tierVal === 'multi' ? 'OPTIQUE-3PC-19900' : 'OPTIQUE-2PC-14900');
+  sheetParams.set('os_version', `OPTIQUE v1.0 (Windows 10/11 · ${tierVal === 'multi' ? '3' : '2'} Postes LAN)`);
+  sheetParams.set('upsells_selected', optiqueNote);
+  sheetParams.set('submission_id', purEid);
+  sheetParams.set('utm_source', trk.utm_source || 'optique_lp');
+  sheetParams.set('utm_medium', trk.utm_medium || 'paid_social');
+  sheetParams.set('utm_campaign', trk.utm_campaign || 'optique_launch_14900');
+  sheetParams.set('utm_content', trk.utm_content || '');
+  sheetParams.set('utm_term', trk.utm_term || '');
+  sheetParams.set('fbclid', trk.fbclid || '');
+  sheetParams.set('landing_url', trk.landing_url || location.href);
+  sheetParams.set('referrer', trk.referrer || document.referrer || '');
+
+  try {
+    const resp = await fetch(CLINIXOS_SHEET_EXEC, { method: 'POST', body: sheetParams });
+    const data = await resp.json().catch(() => ({}));
+    if (data && data.deduped) serverDeduped = true;
+  } catch(ex){}
+
+  try {
+    if (!localDeduped) {
+      localStorage.setItem(dedupeKey, JSON.stringify({ ts: Date.now(), orderId, eid: purEid }));
+    }
+  } catch(ex){}
+
+  if (!serverDeduped) {
+    try {
+      localStorage.setItem('cx_optique_purchase_fired_' + purEid, String(Date.now()));
+      if (typeof fbq === 'function') {
+        fbq('track', 'Purchase', {
+          value: t.price, currency: 'DZD',
+          content_name: t.title, content_ids: [cid], content_type: 'product',
+          content_category: 'Optical Store Management Software', num_items: 1
+        }, { eventID: purEid });
+      }
+    } catch(ex){}
+    window.cxSendCapi({
+      event_name: 'Purchase',
+      event_id: purEid,
+      value: t.price,
+      content_name: t.title,
+      content_ids: [cid],
+      phone: normPhone,
+      name: name,
+      wilaya: wilaya,
+      city: city
+    });
+  }
+
+  const msg = encodeURIComponent(`Bonjour ClinixOS, je commande ${t.title} (${t.label} DA COD).\nRéf : ${orderId}\nNom : ${name}\nMagasin : ${shop}\nTél : ${phone}\nWilaya : ${wilaya} (${city})\nAdresse : ${addr}`);
   document.getElementById('wa-confirm-link').href = `https://wa.me/213558495780?text=${msg}`;
   document.getElementById('confirmation-message').classList.remove('hidden');
+
+  setTimeout(() => {
+    location.href = '/optique/merci.html?order_id=' + encodeURIComponent(orderId) +
+      '&eid=' + encodeURIComponent(purEid) +
+      '&price=' + encodeURIComponent(t.price) +
+      '&tier=' + encodeURIComponent(tierVal) +
+      (serverDeduped ? '&deduped=1' : '');
+  }, 420);
 });
 </script>
 </body>
