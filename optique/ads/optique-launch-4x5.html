@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  src: url('file:///root/clinixospro/fonts/inter-latin.woff2') format('woff2');
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+.top-body {
+  flex: 1;
+  padding: 36px 52px 20px;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 90% 8%, rgba(29,78,216,0.07), transparent 45%), #F8FAFC;
+}
+.hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.ed-pill {
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hdr-meta {
+  text-align: right;
+}
+.hdr-meta .l1 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1D4ED8;
+  text-transform: uppercase;
+}
+.hdr-meta .l2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #475569;
+  margin-top: 3px;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1D4ED8;
+  margin-bottom: 12px;
+}
+.kicker::before {
+  content: "";
+  width: 34px;
+  height: 2.5px;
+  background: #1D4ED8;
+  border-radius: 2px;
+}
+h1 {
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+  margin-bottom: 14px;
+}
+h1 .hl { color: #1D4ED8; }
+.sub {
+  font-size: 21px;
+  line-height: 1.46;
+  color: #334155;
+  font-weight: 450;
+  margin-bottom: 20px;
+  max-width: 940px;
+}
+.sub strong { color: #0F172A; font-weight: 700; }
+
+/* Visual Showcase Container */
+.stage {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  border: 1.5px solid #CBD5E1;
+  border-radius: 22px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 22px 48px -18px rgba(15,23,42,0.16);
+  margin-bottom: 18px;
+}
+.win {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -10px rgba(15,23,42,0.12);
+}
+.win-bar {
+  height: 36px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.win-dots { display: flex; gap: 7px; }
+.win-dots span { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+.win-dots span:nth-child(1) { background: #F87171; }
+.win-dots span:nth-child(2) { background: #FBBF24; }
+.win-dots span:nth-child(3) { background: #34D399; }
+.win-title { font-size: 13px; font-weight: 700; color: #334155; }
+.win-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #ECFDF5; border: 1px solid #A7F3D0;
+  font-size: 12px; font-weight: 700; color: #047857;
+}
+.win-live i { width: 7px; height: 7px; border-radius: 50%; background: #059669; display: inline-block; }
+.win img {
+  width: 100%;
+  height: 445px;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+
+/* Floating pills on stage */
+.float-left {
+  position: absolute;
+  left: 34px;
+  bottom: 28px;
+  background: rgba(255,255,255,0.97);
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  box-shadow: 0 12px 28px rgba(15,23,42,0.16);
+}
+.float-left .dot { width: 11px; height: 11px; border-radius: 50%; background: #059669; }
+.float-right {
+  position: absolute;
+  right: 34px;
+  bottom: 34px;
+  background: #0F172A;
+  border: 1.5px solid #334155;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(15,23,42,0.28);
+}
+.float-right .dot { width: 10px; height: 10px; border-radius: 50%; background: #60A5FA; }
+
+/* 3 Benefit Pills */
+.pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pill {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+}
+.pill-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  color: #1D4ED8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 2px;
+}
+.pill-txt {
+  font-size: 16px;
+  line-height: 1.30;
+  color: #334155;
+}
+.pill-txt strong {
+  display: block;
+  color: #0F172A;
+  font-weight: 750;
+  margin-bottom: 2px;
+}
+
+/* Dark High-Contrast Offer Footer */
+.ftr {
+  background: #0F172A;
+  padding: 26px 52px 28px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 3px solid #1D4ED8;
+}
+.ftr-k {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  margin-bottom: 6px;
+}
+.ftr-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.ftr-price {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  line-height: 1;
+}
+.ftr-old {
+  font-size: 24px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+.ftr-meta {
+  font-size: 17px;
+  color: #CBD5E1;
+  font-weight: 500;
+}
+.ftr-meta strong { color: #FFFFFF; font-weight: 700; }
+.ftr-sub {
+  font-size: 14.5px;
+  color: #93C5FD;
+  margin-top: 6px;
+  font-weight: 600;
+}
+.ftr-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.cta {
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 18px 28px;
+  border-radius: 13px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px rgba(37,99,235,0.42);
+  border: 1.5px solid #60A5FA;
+}
+.url {
+  font-size: 16px;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.02em;
+}
+</style>
+</head>
+<body>
+  <div class="top-body">
+    <div class="hdr">
+      <div class="brand">
+        <img src="file:///root/clinixospro/optique/logo-trimmed.png" alt="ClinixOS"/>
+        <span class="ed-pill">Optique</span>
+      </div>
+      <div class="hdr-meta">
+        <div class="l1">ClinixOS · Édition Magasin d'Optique</div>
+        <div class="l2">Algérie · 100 % Hors-Ligne · 2 Postes LAN</div>
+      </div>
+    </div>
+
+    <div class="kicker">Ordonnances OD/OG · Atelier · Caisse</div>
+    <h1>Fini les cahiers perdus et les <span class="hl">verres oubliés</span> chez le verrier.</h1>
+    <p class="sub">
+      Une seule paire de progressifs mal commandée coûte <strong>15 000 DA</strong>. Avec <strong>ClinixOS Optique</strong>, gérez ordonnances OD/OG, suivi atelier, stock montures et acomptes en 15 sec — <strong>sans Internet ni abonnement.</strong>
+    </p>
+
+    <div class="stage">
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <div class="win-title">ClinixOS Optique — Saisie Ordonnance OD/OG &amp; Centrage</div>
+          <div class="win-live"><i></i>100 % Hors-Ligne</div>
+        </div>
+        <img src="file:///root/clinixospro/optique/screens/optique-ordonnance.jpg" alt="ClinixOS Optique Ordonnance OD/OG"/>
+      </div>
+      <div class="float-left"><span class="dot"></span><span>OD/OG + Bon d'atelier A5 en 15 sec</span></div>
+      <div class="float-right"><span class="dot"></span><span>0 DA / mois · Comptoir + Atelier LAN</span></div>
+    </div>
+
+    <div class="pills">
+      <div class="pill">
+        <div class="pill-ico">✓</div>
+        <div class="pill-txt"><strong>Ordonnances OD/OG</strong>Sph, Cyl, Axe, Add, EP &amp; historique</div>
+      </div>
+      <div class="pill">
+        <div class="pill-ico">✓</div>
+        <div class="pill-txt"><strong>Suivi Atelier &amp; Verrier</strong>5 étapes + alerte client prête</div>
+      </div>
+      <div class="pill">
+        <div class="pill-ico">✓</div>
+        <div class="pill-txt"><strong>Stock, Devis &amp; Caisse</strong>Acomptes &amp; soldes au dinar près</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div>
+      <div class="ftr-k">Offre Lancement · Licence définitive à vie</div>
+      <div class="ftr-price-row">
+        <span class="ftr-price">14 900 DA à vie</span>
+        <span class="ftr-old">35 000 DA</span>
+      </div>
+      <div class="ftr-meta"><strong>2 postes inclus</strong> (Comptoir + Atelier) · 0 DA/mois · Clé USB 58 wilayas</div>
+      <div class="ftr-sub">Paiement à la livraison · Vérifiez avant de payer · Garantie 7j</div>
+    </div>
+    <div class="ftr-right">
+      <div class="cta">Commander sans avance →</div>
+      <div class="url">clinixospro.com/optique</div>
+    </div>
+  </div>
+</body>
+</html>
