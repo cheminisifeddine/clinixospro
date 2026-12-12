@@ -467,7 +467,7 @@ body {
             </a>
             <button type="button" id="open-video-btn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-900 text-white text-sm font-semibold transition-colors cursor-pointer">
               <svg class="lucide" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              <span>Vidéo démo (34 s)</span>
+              <span>Vidéo démo (28 s)</span>
             </button>
           </div>
 
@@ -1052,7 +1052,7 @@ body {
 <div id="vid-modal" class="vid-modal" role="dialog" aria-modal="true" aria-label="Démonstration vidéo ClinixOS Optique">
   <div class="vid-dialog">
     <div style="display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13.5px;font-weight:600">
-      <span>ClinixOS Optique — Démo guidée 34 s</span>
+      <span>ClinixOS Optique — Démo guidée 28 s</span>
       <button id="vid-close" type="button" aria-label="Fermer la vidéo" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:16px">✕</button>
     </div>
     <div class="vid-frame">
@@ -1244,7 +1244,7 @@ if (openVidBtn) openVidBtn.addEventListener('click', openVid);
 if (closeVidBtn) closeVidBtn.addEventListener('click', closeVid);
 if (vidModal) vidModal.addEventListener('click', e => { if (e.target === vidModal) closeVid(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
-if (vidOrderCta) vidOrderCta.addEventListener('click', () => { closeVid(); showDemoBanner('Démo vidéo 34 s'); });
+if (vidOrderCta) vidOrderCta.addEventListener('click', () => { closeVid(); showDemoBanner('Démo vidéo 28 s'); });
 
 const urlParams = new URLSearchParams(location.search);
 if (urlParams.get('from_demo') === '1') {

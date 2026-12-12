@@ -638,7 +638,7 @@ window.cxSendCapi = function(payload){
           </li>
         </ul>
 
-        <button type="button" id="open-video-btn" class="vid-strip" aria-label="Regarder la démonstration vidéo de 35 secondes">
+        <button type="button" id="open-video-btn" class="vid-strip" aria-label="Regarder la démonstration vidéo de 29 secondes">
           <div class="vid-thumb">
             <img src="/img/derma/01_vue_derma_dashboard.png" alt="Aperçu ClinixOS Derma &amp; Laser" width="208" height="124" decoding="async"/>
             <span class="vid-play-dot">
@@ -646,7 +646,7 @@ window.cxSendCapi = function(payload){
             </span>
           </div>
           <div style="min-width:0">
-            <div style="font-size:13.5px;font-weight:600;color:var(--primary-container)">Voir le logiciel en action — Démo vidéo 35 s</div>
+            <div style="font-size:13.5px;font-weight:600;color:var(--primary-container)">Voir le logiciel en action — Démo vidéo 29 s</div>
             <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:2px">QR Photo AES-256 · Laser Candela · Forfaits · Ordonnance A5 (avec son)</div>
           </div>
         </button>
@@ -1062,7 +1062,7 @@ window.cxSendCapi = function(payload){
 <div id="vid-modal" class="vid-modal" role="dialog" aria-modal="true" aria-label="Démonstration vidéo ClinixOS Derma &amp; Laser">
   <div class="vid-dialog">
     <div class="vid-dialog-top">
-      <span>ClinixOS Derma &amp; Laser — Démo 35 s</span>
+      <span>ClinixOS Derma &amp; Laser — Démo 29 s</span>
       <button id="vid-close" class="lb-close" type="button" aria-label="Fermer la vidéo">✕</button>
     </div>
     <div class="vid-frame">
@@ -1198,7 +1198,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if (openVidBtn) openVidBtn.addEventListener('click', openVid);
   if (closeVidBtn) closeVidBtn.addEventListener('click', closeVid);
   if (vidModal) vidModal.addEventListener('click', function(e){ if (e.target === vidModal) closeVid(); });
-  if (vidOrderCta) vidOrderCta.addEventListener('click', function(){ closeVid(); setDemoOrderContext('Démo vidéo 35s'); });
+  if (vidOrderCta) vidOrderCta.addEventListener('click', function(){ closeVid(); setDemoOrderContext('Démo vidéo 29s'); });
 
   /* 4. FAQ Accordion */
   document.querySelectorAll('.faq-item').forEach(function(item){
