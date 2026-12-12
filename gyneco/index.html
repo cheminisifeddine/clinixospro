@@ -239,6 +239,16 @@
     }
     @media (min-width: 640px) { .hero-h1 { font-size: 38px; } }
     @media (min-width: 1024px) { .hero-h1 { font-size: 42px; } }
+    /* Mobile: CTA right under the promise, reality box after it (CTA above the fold at 390x844) */
+    .hero-copy { display: flex; flex-direction: column; }
+    .hero-copy .hero-pill { align-self: flex-start; }
+    @media (max-width: 1023px) {
+      .hero-copy .cta-stack { order: 2; }
+      .hero-copy .reality-box { order: 3; margin: 16px 0 0; }
+      .hero-h1 { font-size: 25px; line-height: 1.16; }
+      .hero-sub { font-size: 15px; margin-bottom: 14px; }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) { .hero-h1 { font-size: 34px; } }
     .hero-h1 .accent { color: var(--brand-600); }
     .hero-h1 .rose { color: var(--brand-700); }
     .hero-sub {
@@ -673,10 +683,10 @@
     <section id="hero" data-section="1" class="hero-sec">
       <div class="container">
         <div class="hero-split">
-          <div>
+          <div class="hero-copy">
             <span class="hero-pill">
               <span class="dot"></span>
-              <span>Fondation ClinixOS · Cabinets de Gynécologie-Obstétrique Algérie</span>
+              <span>Logiciel Gynécologie-Obstétrique · Algérie</span>
             </span>
 
             <h1 class="hero-h1">
@@ -1111,15 +1121,15 @@
           <div class="cod-step"><strong>4. AnyDesk + 15j BaridiMob</strong>Installation 2 PC offerte &amp; garantie 15 jours remboursée.</div>
         </div>
 
-        <!-- Real Verified ClinixOS Ecosystem Proof (Same as Optique & Derma) -->
+        <!-- Risk reversal (no borrowed testimonials) -->
         <div class="proof-eco">
           <div class="proof-eco-item">
-            <div class="proof-eco-stars">★★★★★ Retour praticien vérifié (Écosystème ClinixOS Algérie)</div>
-            <p class="proof-eco-txt">« Oui bien sûr je travaille avec ce logiciel, il est très souple et facile à manipuler. Le logiciel est impeccable. » — <strong>Dr. Blaha Abderrahmane</strong></p>
+            <div class="proof-eco-stars">✓ Garantie 15 jours satisfait ou remboursé</div>
+            <p class="proof-eco-txt">Travaillez avec ClinixOS Gynéco sur vos 2 postes pendant 15 jours. S'il ne convient pas à votre cabinet, <strong>remboursement via BaridiMob / CCP</strong> sur simple message WhatsApp.</p>
           </div>
           <div class="proof-eco-item">
-            <div class="proof-eco-stars">★★★★★ Prise en main &amp; accompagnement technique</div>
-            <p class="proof-eco-txt">« Très facile à prendre en main, très intuitif… L'équipe est professionnelle, ils ont même récupéré ma base de mon ancien logiciel. » — <strong>Ayoub Khelil, Utilisateur ClinixOS</strong></p>
+            <div class="proof-eco-stars">✓ 0 DA d'avance — vérifiez avant de payer</div>
+            <p class="proof-eco-txt">Aucun paiement en ligne. Vous vérifiez la clé USB et la carte licence devant le livreur, puis <strong>réglez 24 900 DA en espèces.</strong></p>
           </div>
         </div>
 

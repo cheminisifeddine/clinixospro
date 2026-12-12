@@ -17,7 +17,8 @@ PAGE_ID = "1302785209587466"
 BASE = "https://graph.facebook.com/v22.0"
 
 DERMA_MSG = (
-    "Docteur, gérez votre cabinet de dermatologie & laser sans abonnement et sans dépendre d'Internet.\n\n"
+    "Docteur, les photos Avant/Après de vos patientes sont encore dans votre téléphone ?\n\n"
+    "Avec ClinixOS Derma & Laser, elles arrivent par QR Wi-Fi local dans un coffre chiffré sur votre PC — invisibles à l'accueil, sans Internet.\n\n"
     "ClinixOS Derma & Laser — 29 900 DA seulement, licence à vie (au lieu de 50 000 DA).\n\n"
     "Un logiciel pensé pour le quotidien des dermatologues et centres laser en Algérie :\n\n"
     "• 100% hors-ligne — aucune connexion Internet nécessaire, conforme Loi 18-07\n"
@@ -34,7 +35,8 @@ DERMA_MSG = (
 )
 
 OPTIQUE_MSG = (
-    "Opticien, gérez votre magasin d'optique sans abonnement et sans dépendre d'Internet.\n\n"
+    "Une seule paire de progressifs mal commandée = 15 000 DA perdus.\n\n"
+    "Fini les cahiers d'ordonnances égarés et les verres oubliés chez le verrier : gérez tout votre magasin sans abonnement et sans Internet.\n\n"
     "ClinixOS Optique — 14 900 DA seulement, licence à vie (au lieu de 35 000 DA).\n\n"
     "Un logiciel pensé pour le quotidien des magasins d'optique en Algérie :\n\n"
     "• 100% hors-ligne — aucune connexion Internet nécessaire, vos données restent sur votre PC\n"
@@ -51,7 +53,8 @@ OPTIQUE_MSG = (
 )
 
 GYNECO_MSG = (
-    "Docteur, gérez votre cabinet de Gynécologie-Obstétrique sans abonnement et sans dépendre d'Internet.\n\n"
+    "Docteur, encore en train de retaper vos comptes-rendus d'écho sur Word entre deux patientes ?\n\n"
+    "Avec ClinixOS Gynéco : DDR → terme et DPA instantanés, EPF Hadlock automatique et compte-rendu A4 imprimé en 30 secondes.\n\n"
     "ClinixOS Gynéco — 24 900 DA seulement, licence à vie 2 PC (au lieu de 45 000 DA).\n\n"
     "Un logiciel conçu pour le rythme réel des gynécologues-obstétriciens en Algérie :\n\n"
     "• 100% hors-ligne — dossiers patientes et clichés d'échographie restent sur votre PC (conforme Loi 18-07)\n"
