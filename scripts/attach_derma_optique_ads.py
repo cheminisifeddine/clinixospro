@@ -91,7 +91,7 @@ ADS = [
         "ad_name": "Derma_Video01_Demo29s_29900DA",
         "video_id": "4953335264893981",
         "image_hash": "5d9e50bf004077b4492829cbbafc41a7",
-        "link": "https://clinixospro.com/derma/?utm_source=facebook&utm_medium=paid_social&utm_campaign=derma_photo_launch_29900&utm_content=video01_demo35s_9x16",
+        "link": "https://clinixospro.com/derma/?utm_source=facebook&utm_medium=paid_social&utm_campaign=derma_photo_launch_29900&utm_content=video01_demo29s_9x16",
         "headline": "ClinixOS Derma & Laser : 29 900 DA Licence à vie",
         "description": "Démo 29s · 3 PC · 100% Hors-ligne · Paiement livraison",
         "cta": "ORDER_NOW",
@@ -118,7 +118,7 @@ ADS = [
         "ad_name": "Optique_Video01_Demo28s_14900DA",
         "video_id": "1861556064749877",
         "image_hash": "7351f8a32ae9077d6f44be642e19c59b",
-        "link": "https://clinixospro.com/optique/?utm_source=facebook&utm_medium=paid_social&utm_campaign=optique_photo_launch_14900&utm_content=video01_demo34s_9x16",
+        "link": "https://clinixospro.com/optique/?utm_source=facebook&utm_medium=paid_social&utm_campaign=optique_photo_launch_14900&utm_content=video01_demo28s_9x16",
         "headline": "ClinixOS Optique : 14 900 DA Licence à vie",
         "description": "Démo 28s · 2 Postes LAN · 100% Hors-ligne · COD 58 wilayas",
         "cta": "ORDER_NOW",
@@ -145,7 +145,7 @@ ADS = [
         "ad_name": "Gyneco_Video01_Demo28s_24900DA",
         "video_id": "1487642613501514",
         "image_hash": "ec7879664c5eb9919ffc495e66f54c64",
-        "link": "https://clinixospro.com/gyneco/?utm_source=facebook&utm_medium=paid_social&utm_campaign=gyneco_launch_24900&utm_content=video01_demo31s_9x16",
+        "link": "https://clinixospro.com/gyneco/?utm_source=facebook&utm_medium=paid_social&utm_campaign=gyneco_launch_24900&utm_content=video01_demo28s_9x16",
         "headline": "ClinixOS Gynéco : 24 900 DA Licence à vie (2 PC)",
         "description": "Démo 28s · Suivi SA/DPA & Écho Hadlock · COD 58 wilayas",
         "cta": "ORDER_NOW",
@@ -233,13 +233,22 @@ def main():
             "name": f"Creative_{item['ad_name']}",
             "object_story_spec": json.dumps(story),
         })
+        ad_status = "ACTIVE" if item["kind"] == "photo" else "PAUSED"
         ad = api_post(token, f"{AD_ACCOUNT}/ads", {
             "name": item["ad_name"],
             "adset_id": item["adset_id"],
             "creative": json.dumps({"creative_id": creative["id"]}),
-            "status": "ACTIVE",
+            "status": ad_status,
         })
-        print(f"[OK] {item['key']}: creative={creative['id']} ad={ad['id']} (campaign {item['campaign_id']} still PAUSED)")
+        print(f"[OK] {item['key']}: creative={creative['id']} ad={ad['id']} status={ad_status}")
+
+    # Activate all 3 Ad Sets and all 3 parent Campaigns so Photo ads go live immediately
+    for adset_id in sorted({item["adset_id"] for item in ADS}):
+        api_post(token, adset_id, {"status": "ACTIVE"})
+        print(f"[ACTIVE] adset={adset_id}")
+    for camp_id in sorted({item["campaign_id"] for item in ADS}):
+        api_post(token, camp_id, {"status": "ACTIVE"})
+        print(f"[ACTIVE] campaign={camp_id}")
 
 
 if __name__ == "__main__":
