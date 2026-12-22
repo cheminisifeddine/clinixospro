@@ -10,7 +10,7 @@
 // BEGIN TRIAL_REDIRECTS
 const TRIAL_VERSION = '3.5.3';
 const TRIAL_REDIRECTS = {
-  '/win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Windows.exe',
+  '/win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Essai-7Jours-3.5.3-Universal-Win7-11.exe',
   '/mac': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Mac-Intel.zip',
   '/mac-m': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-3.5.3-Mac-AppleSilicon.zip',
   '/dental-win': 'https://dl.clinixospro.com/dental/ClinixOS-Dental-3.5.3-Windows.exe',
@@ -25,8 +25,18 @@ const LIFETIME_REDIRECTS = {
   '/pro-win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Windows.exe',
   '/win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
   '/lifetime-win7': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
+  '/universal': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Lifetime-3.5.3-Win7.exe',
+  '/test': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Essai-7Jours-3.5.3-Universal-Win7-11.exe',
+  '/essai-win': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Essai-7Jours-3.5.3-Universal-Win7-11.exe',
+  '/universal-essai': 'https://dl.clinixospro.com/pro/ClinixOS-Pro-Essai-7Jours-3.5.3-Universal-Win7-11.exe',
   '/gyneco-win': 'https://dl.clinixospro.com/gyneco/ClinixOS-Gyneco-3.6.0-Windows.exe',
   '/gyneco-essai': 'https://dl.clinixospro.com/gyneco/ClinixOS-Gyneco-Trial-3.6.0-Windows.exe',
+  '/optique-win': 'https://dl.clinixospro.com/optique/ClinixOS-Optique-3.6.0-Windows.exe',
+  '/optique-essai': 'https://dl.clinixospro.com/optique/ClinixOS-Optique-Trial-3.6.0-Windows.exe',
+  '/derma-win': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-Setup-3.6.2-Windows.exe',
+  '/derma-mac': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.dmg',
+  '/derma-mac-m': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.dmg',
+  '/derma-mac-zip': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.zip',
 };
 
 export async function onRequest(context) {
