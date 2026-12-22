@@ -33,10 +33,10 @@ const LIFETIME_REDIRECTS = {
   '/gyneco-essai': 'https://dl.clinixospro.com/gyneco/ClinixOS-Gyneco-Trial-3.6.0-Windows.exe',
   '/optique-win': 'https://dl.clinixospro.com/optique/ClinixOS-Optique-3.6.0-Windows.exe',
   '/optique-essai': 'https://dl.clinixospro.com/optique/ClinixOS-Optique-Trial-3.6.0-Windows.exe',
-  '/derma-win': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-Setup-3.6.2-Windows.exe',
-  '/derma-mac': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.dmg',
-  '/derma-mac-m': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.dmg',
-  '/derma-mac-zip': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.2-Mac-M1.zip',
+  '/derma-win': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-Setup-3.6.3-Windows.exe',
+  '/derma-mac': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.3-Mac-M1.dmg',
+  '/derma-mac-m': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.3-Mac-M1.dmg',
+  '/derma-mac-zip': 'https://dl.clinixospro.com/derma/ClinixOS-Derma-Laser-3.6.3-Mac-M1.zip',
 };
 
 export async function onRequest(context) {
