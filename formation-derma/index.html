@@ -137,7 +137,7 @@
 <section class="hero">
   <div class="container hero-inner">
     <span class="kicker">Démonstration Réelle Pas à Pas &bull; ClinixOS Derma &amp; Laser v3.6.3</span>
-    <h1>Maîtrisez le Circuit Complet de A à Z sur vos 3 Postes en 8 Minutes</h1>
+    <h1>Maîtrisez le Circuit Complet de A à Z sur vos 3 Postes en 10 Minutes</h1>
     <p>5 vidéos courtes en Full HD avec démonstrations réelles (« on clique ici, puis là ») pour toute votre équipe : parcours complet d’une patiente sur les 3 postes, formation dédiée Réception, formation Laséristes, espace Médecin sur MacBook, et guide express pour relier votre 3ᵉ PC Laser.</p>
     <div class="hero-stats">
       <span class="h-stat">&#10003; 5 Vidéos HD 1080p · Audio Français</span>
@@ -188,7 +188,7 @@
       <aside class="playlist-card">
         <div class="playlist-head">
           <h3>Programme Équipe v3.6.3</h3>
-          <span class="playlist-count" id="pl-count">5 vidéos · 8 min 39</span>
+          <span class="playlist-count" id="pl-count">5 vidéos · 10 min 11</span>
         </div>
         <div class="ep-list" id="ep-list"></div>
       </aside>
@@ -233,7 +233,7 @@ const EPISODES = [
     title: '1. Parcours Complet d’une Patiente de A à Z (3 Postes)',
     subtitle: 'Suivez une patiente en direct sur vos 3 postes : arrivée Réception → Consultation sur MacBook (Toxine Botulique + Annuler consultation 0 DA) → Encaissement Réception → Laser Multi-Zones autonome → Total Général.',
     highlights: ['Création & Salle d’attente', 'Annuler frais consultation (0 DA)', 'Envoi exact Réception', 'Laser Multi-Zones autonome', 'Total Général automatique'],
-    durLabel: '2 min 36 · 11,8 Mo'
+    durLabel: '3 min 21 · 13,1 Mo'
   },
   {
     id: '02', cat: 'reception',
@@ -243,7 +243,7 @@ const EPISODES = [
     title: '2. Formation Poste Réception : Accueil, Agenda & Caisse',
     subtitle: 'Tout le quotidien de la réceptionniste en 90 secondes : recherche instantanée, anti-doublon, modifier un numéro de téléphone, agenda anti-collision, forfaits, filtres caisse et messagerie interne.',
     highlights: ['Recherche & Modifier téléphone', 'Agenda anti-collision', 'Forfaits & Reste à payer', 'Filtres Réception / Laser', 'Consentements A4 & Chat'],
-    durLabel: '1 min 29 · 6,5 Mo'
+    durLabel: '1 min 57 · 7,1 Mo'
   },
   {
     id: '03', cat: 'cabine',
@@ -253,7 +253,7 @@ const EPISODES = [
     title: '3. Formation Postes Laser : Multi-Zones & Encaissement Autonome',
     subtitle: 'Le guide complet de vos laséristes : filtrer Salle Laser 1 ou 2, checklist sécurité pré-tir 3 points, sélection multi-zones, bouton « Reprendre Séance » (+1 J/cm²), encaissement autonome et photo QR.',
     highlights: ['File Salle Laser 1 & 2', 'Sécurité Fitzpatrick 3/3', 'Sélection Multi-Zones', 'Reprendre Séance (+1 J/cm²)', 'Encaissement autonome & QR'],
-    durLabel: '1 min 40 · 8,0 Mo'
+    durLabel: '1 min 33 · 7,1 Mo'
   },
   {
     id: '04', cat: 'medecin',
@@ -263,7 +263,7 @@ const EPISODES = [
     title: '4. Formation Poste Médecin : Clinique, Zones Laser & Pilotage',
     subtitle: 'Vos outils médicaux sur MacBook : ordonnances A5 bilingues FR/AR + ANPP, coffre photos chiffré, injectables, cartographie 2D, suivi Roaccutane, ajout/modification libre des zones laser, messagerie et mises à jour.',
     highlights: ['Ordonnance A5 FR/AR + ANPP', 'Photos AES-256 & Injectables', 'Gérer les zones & tarifs laser', 'Messagerie sur MacBook', 'Workflow & Mises à jour v3.6.3'],
-    durLabel: '1 min 36 · 7,2 Mo'
+    durLabel: '1 min 55 · 6,7 Mo'
   },
   {
     id: '05', cat: 'setup',
@@ -273,7 +273,7 @@ const EPISODES = [
     title: '5. Relier le Nouveau 3ᵉ PC Laser au MacBook en 60 Secondes',
     subtitle: 'Guide ultra-simple sans aucune manipulation technique pour connecter le nouveau PC Windows de vos laséristes sur le Wi-Fi du cabinet aujourd’hui.',
     highlights: ['Même Wi-Fi Cabinet (0 Internet)', 'Lire IP:3789 sur MacBook', 'Poste secondaire → Tester (vert)', 'Identifiants cabine / cabine'],
-    durLabel: '1 min 18 · 4,6 Mo'
+    durLabel: '1 min 27 · 4,8 Mo'
   }
 ];
 
@@ -289,8 +289,8 @@ function filteredEpisodes() {
 
 function selectEpisode(ep, autoplay, updateHash = true) {
   currentIdx = EPISODES.findIndex((x) => x.id === ep.id);
-  const src = BASE + ep.file;
-  player.poster = BASE + ep.poster;
+  const src = BASE + ep.file + '?v=sync2';
+  player.poster = BASE + ep.poster + '?v=sync2';
   player.src = src;
   document.getElementById('cur-badge').textContent = ep.roleBadge;
   document.getElementById('cur-badge').style.background = ep.roleColor;
@@ -310,7 +310,7 @@ function selectEpisode(ep, autoplay, updateHash = true) {
 
 function renderList() {
   const items = filteredEpisodes();
-  document.getElementById('pl-count').textContent = items.length + ' vidéo' + (items.length > 1 ? 's' : '') + (items.length === 5 ? ' · 8 min 39' : '');
+  document.getElementById('pl-count').textContent = items.length + ' vidéo' + (items.length > 1 ? 's' : '') + (items.length === 5 ? ' · 10 min 11' : '');
   listEl.innerHTML = items.map((ep) => {
     const active = EPISODES[currentIdx]?.id === ep.id ? ' active' : '';
     return '<button type="button" class="ep-item' + active + '" data-id="' + ep.id + '">' +
