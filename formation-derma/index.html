@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr-DZ">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Formation Vidéo Équipe (3 Postes) — ClinixOS Derma &amp; Laser v3.6.3</title>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<meta name="theme-color" content="#0b1120"/>
+<link rel="icon" type="image/png" href="/img/favicon.png"/>
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png"/>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<style>
+  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  :root{
+    --navy:#0b1120;
+    --navy-2:#0f172a;
+    --slate:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --surface:#ffffff;
+    --bg:#f8fafc;
+    --teal:#0f766e;
+    --teal-dark:#115e59;
+    --teal-soft:#f0fdfa;
+    --teal-border:#99f6e4;
+    --blue:#1d4ed8;
+    --purple:#7c3aed;
+    --amber:#d97706;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--navy-2);background:var(--bg);line-height:1.55}
+  a{color:var(--teal);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand img{height:30px;width:auto;display:block}
+  .pill-dark{background:var(--navy-2);color:#f8fafc;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  .btn-soft{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#f1f5f9;border:1px solid #cbd5e1;color:var(--navy-2)!important;font-size:13px;font-weight:700}
+  .btn-soft:hover{background:#e2e8f0}
+  .btn-wa{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fff!important;font-size:13px;font-weight:700}
+  .btn-wa:hover{background:var(--teal-dark)}
+
+  .hero{background:radial-gradient(circle at 18% 20%,rgba(29,78,216,.28) 0%,transparent 48%),linear-gradient(135deg,#0b1120 0%,#0f172a 55%,#134e4a 100%);color:#f8fafc;padding:36px 0 32px}
+  .hero-inner{max-width:920px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(20,184,166,.18);border:1px solid rgba(94,234,212,.38);color:#5eead4;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+  .hero h1{margin:14px 0 10px;font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.15;font-weight:900;letter-spacing:-.03em}
+  .hero p{margin:0;color:#cbd5e1;font-size:15.5px;max-width:780px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .h-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;color:#e2e8f0}
+
+  .main{padding:26px 0 54px}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .f-btn{border:1px solid #cbd5e1;background:#fff;color:var(--slate);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;transition:all .15s}
+  .f-btn:hover{border-color:#94a3b8;color:var(--navy-2)}
+  .f-btn.active{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+
+  .academy-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:22px;align-items:start}
+  .player-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 34px rgba(15,23,42,.06)}
+  .video-wrap{background:#020617;aspect-ratio:16/9;width:100%;position:relative}
+  .video-wrap video{width:100%;height:100%;display:block;object-fit:contain;background:#020617}
+  .player-meta{padding:20px 22px}
+  .meta-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .role-badge{display:inline-flex;padding:4px 12px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .ep-dur{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .player-meta h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--navy-2)}
+  .player-meta p{margin:0 0 14px;font-size:14.2px;color:var(--slate)}
+  .hl-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .hl{background:#f1f5f9;border:1px solid #e2e8f0;color:var(--navy-2);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px}
+  .player-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+  .nav-btns,.dl-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-nav{padding:8px 14px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:var(--navy-2);font-size:13px;font-weight:700}
+  .btn-nav:hover{background:#f1f5f9}
+  .btn-copy{padding:8px 13px;border-radius:9px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:700}
+  .btn-copy:hover{background:#dbeafe}
+  .btn-dl{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal-dark)!important;font-size:13px;font-weight:800}
+  .btn-dl:hover{background:#ccfbf1}
+
+  .playlist-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+  .playlist-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .playlist-head h3{margin:0;font-size:15px;font-weight:800;color:var(--navy-2)}
+  .playlist-count{font-size:12px;font-weight:700;color:var(--muted)}
+  .ep-list{display:flex;flex-direction:column;gap:9px}
+  .ep-item{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;transition:all .15s}
+  .ep-item:hover{background:#f1f5f9;border-color:#cbd5e1}
+  .ep-item.active{background:var(--teal-soft);border-color:var(--teal);box-shadow:0 4px 14px rgba(15,118,110,.1)}
+  .ep-num{width:32px;height:32px;border-radius:9px;background:var(--navy-2);color:#fff;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+  .ep-item.active .ep-num{background:var(--teal)}
+  .ep-info{min-width:0;flex:1}
+  .ep-role{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+  .ep-name{font-size:13.5px;font-weight:800;color:var(--navy-2);line-height:1.3}
+  .ep-time{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px}
+
+  .cheat{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .cheat h3{margin:0 0 14px;font-size:17px;font-weight:800;color:var(--navy-2)}
+  .cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .c-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .c-box b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+  .c-box div{font-size:13.5px;color:var(--slate)}
+  .c-box code{background:#e2e8f0;padding:2px 7px;border-radius:5px;font-weight:800;color:var(--navy-2)}
+  .c-tip{margin-top:14px;padding:12px 15px;border-radius:11px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13.2px;font-weight:600}
+
+  .footer{text-align:center;padding:24px 20px 36px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+
+  @media (max-width:960px){
+    .academy-grid{grid-template-columns:1fr}
+    .cheat-grid{grid-template-columns:1fr}
+    .pill-dark,.btn-soft{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <picture>
+        <source srcset="/img/logo-v2.webp" type="image/webp"/>
+        <img src="/img/logo-v2.png" alt="ClinixOS" width="128" height="30"/>
+      </picture>
+      <span class="pill-dark">Formation Officielle Équipe &bull; Derma &amp; Laser v3.6.3</span>
+    </div>
+    <div class="header-actions">
+      <a class="btn-soft" href="/vip-derma">Installateurs Mac &amp; Windows</a>
+      <a class="btn-wa" href="https://wa.me/213558495780?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20la%20formation%20ClinixOS%20Derma%20%26%20Laser%20v3.6.3." target="_blank" rel="noopener">
+        Support : 0558 495 780
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="kicker">Démonstration Réelle Pas à Pas &bull; ClinixOS Derma &amp; Laser v3.6.3</span>
+    <h1>Maîtrisez le Circuit Complet de A à Z sur vos 3 Postes en 8 Minutes</h1>
+    <p>5 vidéos courtes en Full HD avec démonstrations réelles (« on clique ici, puis là ») pour toute votre équipe : parcours complet d’une patiente sur les 3 postes, formation dédiée Réception, formation Laséristes, espace Médecin sur MacBook, et guide express pour relier votre 3ᵉ PC Laser.</p>
+    <div class="hero-stats">
+      <span class="h-stat">&#10003; 5 Vidéos HD 1080p · Audio Français</span>
+      <span class="h-stat">&#10003; Écran complet + Zooms sur chaque clic</span>
+      <span class="h-stat">&#10003; Partageable par rôle à votre équipe</span>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="container">
+
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par poste">
+      <button type="button" class="f-btn active" data-filter="all">Toutes les vidéos (5)</button>
+      <button type="button" class="f-btn" data-filter="az">Parcours Complet A à Z</button>
+      <button type="button" class="f-btn" data-filter="reception">Poste Réception</button>
+      <button type="button" class="f-btn" data-filter="cabine">Postes Laser</button>
+      <button type="button" class="f-btn" data-filter="medecin">Poste Médecin (Mac)</button>
+      <button type="button" class="f-btn" data-filter="setup">Relier le 3ᵉ PC Laser</button>
+    </div>
+
+    <div class="academy-grid">
+      <section class="player-card">
+        <div class="video-wrap">
+          <video id="player" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="player-meta">
+          <div class="meta-top">
+            <span class="role-badge" id="cur-badge">TOUTE L’ÉQUIPE · 3 POSTES</span>
+            <span class="ep-dur" id="cur-dur"></span>
+          </div>
+          <h2 id="cur-title">Chargement…</h2>
+          <p id="cur-sub"></p>
+          <div class="hl-list" id="cur-hl"></div>
+          <div class="player-actions">
+            <div class="nav-btns">
+              <button type="button" class="btn-nav" id="btn-prev">&larr; Précédente</button>
+              <button type="button" class="btn-nav" id="btn-next">Vidéo suivante &rarr;</button>
+            </div>
+            <div class="dl-btns">
+              <button type="button" class="btn-copy" id="btn-copy">Copier le lien direct</button>
+              <a class="btn-dl" id="btn-dl" href="#" download>Télécharger (.mp4)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="playlist-card">
+        <div class="playlist-head">
+          <h3>Programme Équipe v3.6.3</h3>
+          <span class="playlist-count" id="pl-count">5 vidéos · 8 min 39</span>
+        </div>
+        <div class="ep-list" id="ep-list"></div>
+      </aside>
+    </div>
+
+    <section class="cheat" aria-label="Mémo rapide 3 postes">
+      <h3>Mémo Rapide des 3 Postes &amp; Identifiants (À garder au cabinet)</h3>
+      <div class="cheat-grid">
+        <div class="c-box">
+          <b style="color:#1d4ed8">Poste 1 · Bureau Médecin (MacBook)</b>
+          <div>Identifiant : <code>admin</code> &bull; Mot de passe : <code>admin</code><br/>Poste Principal (serveur local) · Accès complet, validation actes, zones laser &amp; paramètres.</div>
+        </div>
+        <div class="c-box">
+          <b style="color:#7c3aed">Poste 3 · Réception (PC Windows)</b>
+          <div>Identifiant : <code>secretaire</code> &bull; Mot de passe : <code>secretaire</code><br/>Accueil, création patiente, agenda, encaissement consultation &amp; Total Général.</div>
+        </div>
+        <div class="c-box">
+          <b style="color:#0f766e">Poste 2 · Salles Laser (PC Windows)</b>
+          <div>Identifiant : <code>cabine</code> &bull; Mot de passe : <code>cabine</code><br/>File Salle Laser 1 &amp; 2, Multi-Zones, Reprendre Séance &amp; encaissement autonome.</div>
+        </div>
+      </div>
+      <div class="c-tip">
+        Astuce partage équipe : cliquez sur <strong>« Copier le lien direct »</strong> sous la Vidéo 02 pour l’envoyer à votre réceptionniste, et sous la Vidéo 03 pour l’envoyer à vos laséristes !
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  ClinixOS Derma &amp; Laser v3.6.3 &bull; Logiciel médical 100 % hors-ligne conforme Loi 18-07 &bull; <a href="/vip-derma">Télécharger les installateurs Windows &amp; MacBook M1</a>
+</footer>
+
+<script>
+const BASE = 'https://dl.clinixospro.com/derma-formation-v363/';
+const EPISODES = [
+  {
+    id: '01', cat: 'az',
+    file: '01_Parcours_Complet_A_a_Z_3_Postes.mp4',
+    poster: '01_Parcours_Complet_A_a_Z_3_Postes.jpg',
+    roleBadge: 'TOUTE L’ÉQUIPE · 3 POSTES', roleColor: '#0f766e',
+    title: '1. Parcours Complet d’une Patiente de A à Z (3 Postes)',
+    subtitle: 'Suivez une patiente en direct sur vos 3 postes : arrivée Réception → Consultation sur MacBook (Toxine Botulique + Annuler consultation 0 DA) → Encaissement Réception → Laser Multi-Zones autonome → Total Général.',
+    highlights: ['Création & Salle d’attente', 'Annuler frais consultation (0 DA)', 'Envoi exact Réception', 'Laser Multi-Zones autonome', 'Total Général automatique'],
+    durLabel: '2 min 36 · 11,8 Mo'
+  },
+  {
+    id: '02', cat: 'reception',
+    file: '02_Formation_Poste_Reception.mp4',
+    poster: '02_Formation_Poste_Reception.jpg',
+    roleBadge: 'SPÉCIAL RÉCEPTIONNISTE', roleColor: '#7c3aed',
+    title: '2. Formation Poste Réception : Accueil, Agenda & Caisse',
+    subtitle: 'Tout le quotidien de la réceptionniste en 90 secondes : recherche instantanée, anti-doublon, modifier un numéro de téléphone, agenda anti-collision, forfaits, filtres caisse et messagerie interne.',
+    highlights: ['Recherche & Modifier téléphone', 'Agenda anti-collision', 'Forfaits & Reste à payer', 'Filtres Réception / Laser', 'Consentements A4 & Chat'],
+    durLabel: '1 min 29 · 6,5 Mo'
+  },
+  {
+    id: '03', cat: 'cabine',
+    file: '03_Formation_Poste_Laseristes.mp4',
+    poster: '03_Formation_Poste_Laseristes.jpg',
+    roleBadge: 'SPÉCIAL LASÉRISTES', roleColor: '#0f766e',
+    title: '3. Formation Postes Laser : Multi-Zones & Encaissement Autonome',
+    subtitle: 'Le guide complet de vos laséristes : filtrer Salle Laser 1 ou 2, checklist sécurité pré-tir 3 points, sélection multi-zones, bouton « Reprendre Séance » (+1 J/cm²), encaissement autonome et photo QR.',
+    highlights: ['File Salle Laser 1 & 2', 'Sécurité Fitzpatrick 3/3', 'Sélection Multi-Zones', 'Reprendre Séance (+1 J/cm²)', 'Encaissement autonome & QR'],
+    durLabel: '1 min 40 · 8,0 Mo'
+  },
+  {
+    id: '04', cat: 'medecin',
+    file: '04_Formation_Poste_Medecin_Docteure.mp4',
+    poster: '04_Formation_Poste_Medecin_Docteure.jpg',
+    roleBadge: 'SPÉCIAL DOCTEURE · MACBOOK', roleColor: '#1d4ed8',
+    title: '4. Formation Poste Médecin : Clinique, Zones Laser & Pilotage',
+    subtitle: 'Vos outils médicaux sur MacBook : ordonnances A5 bilingues FR/AR + ANPP, coffre photos chiffré, injectables, cartographie 2D, suivi Roaccutane, ajout/modification libre des zones laser, messagerie et mises à jour.',
+    highlights: ['Ordonnance A5 FR/AR + ANPP', 'Photos AES-256 & Injectables', 'Gérer les zones & tarifs laser', 'Messagerie sur MacBook', 'Workflow & Mises à jour v3.6.3'],
+    durLabel: '1 min 36 · 7,2 Mo'
+  },
+  {
+    id: '05', cat: 'setup',
+    file: '05_Connecter_3eme_PC_Laser_60s.mp4',
+    poster: '05_Connecter_3eme_PC_Laser_60s.jpg',
+    roleBadge: 'INSTALLATION · 3ᵉ PC LASER', roleColor: '#d97706',
+    title: '5. Relier le Nouveau 3ᵉ PC Laser au MacBook en 60 Secondes',
+    subtitle: 'Guide ultra-simple sans aucune manipulation technique pour connecter le nouveau PC Windows de vos laséristes sur le Wi-Fi du cabinet aujourd’hui.',
+    highlights: ['Même Wi-Fi Cabinet (0 Internet)', 'Lire IP:3789 sur MacBook', 'Poste secondaire → Tester (vert)', 'Identifiants cabine / cabine'],
+    durLabel: '1 min 18 · 4,6 Mo'
+  }
+];
+
+let currentFilter = 'all';
+let currentIdx = 0;
+
+const player = document.getElementById('player');
+const listEl = document.getElementById('ep-list');
+
+function filteredEpisodes() {
+  return currentFilter === 'all' ? EPISODES : EPISODES.filter((e) => e.cat === currentFilter);
+}
+
+function selectEpisode(ep, autoplay, updateHash = true) {
+  currentIdx = EPISODES.findIndex((x) => x.id === ep.id);
+  const src = BASE + ep.file;
+  player.poster = BASE + ep.poster;
+  player.src = src;
+  document.getElementById('cur-badge').textContent = ep.roleBadge;
+  document.getElementById('cur-badge').style.background = ep.roleColor;
+  document.getElementById('cur-dur').textContent = 'Vidéo ' + ep.id + ' / 05 · ' + ep.durLabel;
+  document.getElementById('cur-title').textContent = ep.title;
+  document.getElementById('cur-sub').textContent = ep.subtitle;
+  document.getElementById('cur-hl').innerHTML = ep.highlights.map((h) => '<span class="hl">&#10003; ' + h + '</span>').join('');
+  const dl = document.getElementById('btn-dl');
+  dl.href = src;
+  dl.setAttribute('download', ep.file);
+  if (updateHash) {
+    try { history.replaceState(null, '', '#ep=' + ep.id); } catch {}
+  }
+  renderList();
+  if (autoplay) player.play().catch(() => {});
+}
+
+function renderList() {
+  const items = filteredEpisodes();
+  document.getElementById('pl-count').textContent = items.length + ' vidéo' + (items.length > 1 ? 's' : '') + (items.length === 5 ? ' · 8 min 39' : '');
+  listEl.innerHTML = items.map((ep) => {
+    const active = EPISODES[currentIdx]?.id === ep.id ? ' active' : '';
+    return '<button type="button" class="ep-item' + active + '" data-id="' + ep.id + '">' +
+      '<span class="ep-num">' + ep.id + '</span>' +
+      '<span class="ep-info">' +
+        '<span class="ep-role" style="display:block;color:' + ep.roleColor + '">' + ep.roleBadge + '</span>' +
+        '<span class="ep-name" style="display:block">' + ep.title.replace(/^\d+\.\s*/, '') + '</span>' +
+        '<span class="ep-time" style="display:block">' + ep.durLabel + ' · Full HD</span>' +
+      '</span></button>';
+  }).join('');
+  listEl.querySelectorAll('.ep-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ep = EPISODES.find((x) => x.id === btn.dataset.id);
+      if (ep) selectEpisode(ep, true);
+    });
+  });
+}
+
+document.getElementById('filters').querySelectorAll('.f-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    document.getElementById('filters').querySelectorAll('.f-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    const items = filteredEpisodes();
+    if (items.length && !items.some((x) => x.id === EPISODES[currentIdx]?.id)) {
+      selectEpisode(items[0], false);
+    } else {
+      renderList();
+    }
+  });
+});
+
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (currentIdx > 0) selectEpisode(EPISODES[currentIdx - 1], true);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (currentIdx < EPISODES.length - 1) selectEpisode(EPISODES[currentIdx + 1], true);
+});
+document.getElementById('btn-copy').addEventListener('click', () => {
+  const ep = EPISODES[currentIdx];
+  const url = window.location.origin + window.location.pathname + '#ep=' + ep.id;
+  const btn = document.getElementById('btn-copy');
+  navigator.clipboard?.writeText(url).then(() => {
+    btn.textContent = 'Lien copié !';
+    setTimeout(() => { btn.textContent = 'Copier le lien direct'; }, 2000);
+  }).catch(() => {
+    window.prompt('Copiez ce lien pour votre équipe :', url);
+  });
+});
+player.addEventListener('ended', () => {
+  if (currentIdx < EPISODES.length - 1) selectEpisode(EPISODES[currentIdx + 1], true);
+});
+
+const hashMatch = (window.location.hash || '').match(/ep=(\d{2})/);
+const initialEp = (hashMatch && EPISODES.find((x) => x.id === hashMatch[1])) || EPISODES[0];
+selectEpisode(initialEp, false, false);
+</script>
+</body>
+</html>
