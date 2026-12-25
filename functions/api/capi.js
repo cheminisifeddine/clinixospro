@@ -16,7 +16,15 @@
 
 const DEFAULT_PIXEL_ID = '3184145215124032';
 const GRAPH_API_VERSION = 'v21.0';
-const ALLOWED_EVENTS = new Set(['ViewContent', 'InitiateCheckout', 'Purchase', 'Lead']);
+const ALLOWED_EVENTS = new Set([
+  'ViewContent',
+  'InitiateCheckout',
+  'Purchase',
+  'Lead',
+  'SubmitApplication',
+  'ApplicationStarted',
+  'VoiceNoteRecorded',
+]);
 
 const NO_STORE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -123,7 +131,7 @@ export async function onRequestPost(context) {
 
   // Lightweight origin guard
   const origin = request.headers.get('Origin') || '';
-  if (origin && !/^https:\/\/(www\.)?clinixospro\.com$|^https:\/\/[a-z0-9-]+\.clinixospro\.pages\.dev$|^http:\/\/127\.0\.0\.1(:\d+)?$/i.test(origin)) {
+  if (origin && !/^https:\/\/(www\.)?clinixospro\.com$|^https:\/\/[a-z0-9-]+\.clinixospro\.pages\.dev$|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin)) {
     return jsonRes({ ok: false, error: 'forbidden_origin' }, 403);
   }
 
@@ -149,6 +157,7 @@ export async function onRequestPost(context) {
   const isDerma = site === 'derma';
   const isOptique = site === 'optique';
   const isGyneco = site === 'gyneco';
+  const isRecrutement = site === 'recrutement';
 
   const token = isDental
     ? ((env && (env.META_DENTAL_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
@@ -158,7 +167,9 @@ export async function onRequestPost(context) {
         ? ((env && (env.META_OPTIQUE_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
         : isGyneco
           ? ((env && (env.META_GYNECO_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
-          : (env && env.META_CAPI_TOKEN);
+          : isRecrutement
+            ? ((env && (env.META_RECRUTEMENT_CAPI_TOKEN || env.META_CAPI_TOKEN)) || '')
+            : (env && env.META_CAPI_TOKEN);
   if (!token) {
     console.warn('[CAPI] token not configured; skipping', eventName, eventId);
     return jsonRes({ ok: true, skipped: 'missing_token', event_id: eventId }, 200);
@@ -172,7 +183,9 @@ export async function onRequestPost(context) {
         ? ((env && (env.META_OPTIQUE_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
         : isGyneco
           ? ((env && (env.META_GYNECO_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
-          : ((env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID);
+          : isRecrutement
+            ? ((env && (env.META_RECRUTEMENT_PIXEL_ID || env.META_PIXEL_ID)) || DEFAULT_PIXEL_ID)
+            : ((env && env.META_PIXEL_ID) || DEFAULT_PIXEL_ID);
   const cookies = parseCookies(request.headers.get('Cookie') || '');
   const clientIp = request.headers.get('CF-Connecting-IP') || '';
   const clientUa = request.headers.get('User-Agent') || '';
@@ -229,7 +242,7 @@ export async function onRequestPost(context) {
     : isDerma
       ? 'clinixos-derma-v360'
       : isOptique
-        ? 'clinixos-optique-2pc'
+        ? 'clinixos-optique-3pc'
         : isGyneco
           ? 'clinixos-gyneco-2pc'
           : 'clinixos-pro-usb';
@@ -248,15 +261,25 @@ export async function onRequestPost(context) {
   const customContentIds = Array.isArray(body.content_ids) && body.content_ids.length > 0
     ? body.content_ids.map((x) => String(x || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64)).filter(Boolean)
     : [contentId];
-  const customData = {
-    currency: 'DZD',
-    value,
-    content_name: customContentName,
-    content_ids: customContentIds.length ? customContentIds : [contentId],
-    content_type: 'product',
-    content_category: contentCategory,
-    num_items: 1,
-  };
+  const customData = isRecrutement
+    ? {
+        content_name:
+          typeof body.content_name === 'string' && body.content_name.trim()
+            ? body.content_name.trim().slice(0, 128)
+            : 'ClinixOS_Recrutement_Sales_Support',
+        content_ids: customContentIds.length ? customContentIds : ['clinixos-recrutement-sales-support'],
+        content_type: 'job_application',
+        content_category: 'Employment',
+      }
+    : {
+        currency: 'DZD',
+        value,
+        content_name: customContentName,
+        content_ids: customContentIds.length ? customContentIds : [contentId],
+        content_type: 'product',
+        content_category: contentCategory,
+        num_items: 1,
+      };
 
   const capiPayload = {
     data: [
