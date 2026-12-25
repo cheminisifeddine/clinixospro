@@ -464,7 +464,7 @@
       <a href="#fonctions">Fonctions clés</a>
       <a href="#postes">2 PC &amp; Tarif</a>
       <a href="#faq">Questions</a>
-      <a href="tel:+213558495780" class="tabular" style="font-weight:600;color:var(--primary-container)">0558 495 780</a>
+      <a href="#checkout" style="font-weight:600;color:var(--primary-container)">Commander</a>
     </nav>
     <div class="hdr-acts">
       <a class="btn btn-primary tabular" href="#commander">
@@ -692,7 +692,7 @@
     </div>
 
     <div class="cod-steps">
-      <div class="cod-step"><strong>1. Confirmation WhatsApp</strong>Validation rapide (0558 495 780) avant expédition.</div>
+      <div class="cod-step"><strong>1. Confirmation rapide</strong>Validation par notre équipe avant expédition.</div>
       <div class="cod-step"><strong>2. Livraison 48h ou Stop-Desk</strong>Au cabinet, domicile ou bureau Yalidine / Maystro.</div>
       <div class="cod-step"><strong>3. Paiement à réception</strong>Ouvrez et vérifiez la Clé USB avant de payer 14&nbsp;900&nbsp;DA.</div>
       <div class="cod-step"><strong>4. Prêt en 2 minutes</strong>Installation en quelques clics sur clé USB + Garantie 15j BaridiMob.</div>
@@ -801,9 +801,6 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00513E" stroke-width="2" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
               <span>Zéro avance · Vous vérifiez le colis avant de payer</span>
             </span>
-            <a id="wa-checkout-btn" class="btn btn-wa" href="https://wa.me/213558495780" target="_blank" rel="noopener">
-              <span>WhatsApp : <span class="tabular">0558 495 780</span></span>
-            </a>
           </div>
         </form>
       </div>
@@ -893,8 +890,7 @@
     <div class="ftr-links">
       <a href="#commander" style="color:var(--secondary-fixed-dim);font-weight:700">Commander</a>
       <a href="/dental/legal.html">Mentions légales</a>
-      <a href="tel:+213558495780" class="tabular">0558 495 780</a>
-      <a href="https://wa.me/213558495780" target="_blank" rel="noopener">Support WhatsApp</a>
+      <a href="#checkout">Commander</a>
     </div>
   </div>
 </footer>
@@ -1142,7 +1138,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if (citySel && citySel.value) parts.push('Commune : ' + citySel.value);
     if (delivInp && delivInp.value) parts.push('Mode : ' + delivInp.value);
     if (addrInp && addrInp.value.trim()) parts.push('Adresse : ' + addrInp.value.trim());
-    waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(parts.join(' | '));
+    if (waBtn) waBtn.style.display = 'none';
   }
   [nameInp, wilayaSel, citySel, addrInp].forEach(function(el){
     if (el) { el.addEventListener('input', refreshWaFallback); el.addEventListener('change', refreshWaFallback); }
