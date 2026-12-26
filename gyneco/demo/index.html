@@ -1010,7 +1010,7 @@
     <div class="demo-header-inner">
       <div class="demo-brand" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%;">
         <a href="../" style="display:inline-flex;align-items:center;gap:6px;min-width:0;" title="Retour à la présentation ClinixOS Gynéco">
-          <img src="../logo-clinixos.png" alt="ClinixOS" style="height:22px;width:auto;display:block;">
+          <img src="../logo-clinixos.webp" alt="ClinixOS" width="400" height="99" style="height:22px;width:auto;display:block;" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='../logo-clinixos-sm.png'}">
           <span class="brand-title" style="padding:2px 7px;border-radius:999px;background:#FDF2F8;border:1px solid #FBCFE8;color:#BE185D;font-size:10.5px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;" data-brand="productName">ClinixOS Gynéco</span>
         </a>
         <span class="live-badge">● Démo Interactive</span>
@@ -1025,8 +1025,8 @@
             Vue Secrétaire (Notes privées verrouillées)
           </button>
         </div>
-        <a href="tel:+213558495780" data-brand-tel class="header-back tabular">
-          ☎ <span data-brand="supportPhone">0558 495 780</span>
+        <a href="https://wa.me/213558495780" target="_blank" rel="noopener" data-brand-tel class="header-back tabular">
+          💬 <span data-brand="supportPhone">WhatsApp officiel</span>
         </a>
         <a href="../" class="header-back">← Offre &amp; Tarif</a>
       </div>
@@ -2741,8 +2741,30 @@
         }
       } catch (_e) {}
 
+      // Forward UTMs/fbclid + active demo module cleanly back to /gyneco/#commander (Derma/Optique winning bridge)
+      function syncDemoOrderBridge() {
+        try {
+          var cta = document.getElementById('sticky-order-cta');
+          if (!cta) return;
+          var incoming = new URLSearchParams(window.location.search);
+          var out = new URLSearchParams();
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+            var v = incoming.get(k);
+            if (v) out.set(k, v);
+          });
+          out.set('from_demo', '1');
+          out.set('demo_module', 'gyneco/' + (state.activeTab || 'grossesse'));
+          cta.setAttribute('href', '/gyneco/?' + out.toString() + '#commander');
+        } catch (_e) {}
+      }
+
+      document.addEventListener('click', function () {
+        setTimeout(syncDemoOrderBridge, 20);
+      });
+
       // Boot initial state
       renderAll();
+      syncDemoOrderBridge();
     })();
   </script>
 </body>

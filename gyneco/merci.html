@@ -1,77 +1,147 @@
 <!DOCTYPE html>
 <html lang="fr-DZ">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Commande enregistrée ! | ClinixOS Gynéco</title>
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#9D174D">
-  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="theme-color" content="#240B17"/>
+  <link rel="icon" type="image/png" href="/gyneco/favicon.png"/>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <script>
+  /* Meta Pixel 3184145215124032 — Anti-duplicate backup Purchase guard (HTTPS production only) */
+  (function(){
+    if (location.protocol !== 'https:') return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3184145215124032');
+    fbq('track', 'PageView');
+
+    try {
+      var q = new URLSearchParams(location.search);
+      var eid = q.get('eid') || '';
+      var deduped = q.get('deduped') === '1';
+      var alreadyFired = eid && localStorage.getItem('cx_gyneco_purchase_fired_' + eid);
+      if (eid && !deduped && !alreadyFired) {
+        localStorage.setItem('cx_gyneco_purchase_fired_' + eid, String(Date.now()));
+        fbq('track', 'Purchase', {
+          value: 24900,
+          currency: 'DZD',
+          content_name: 'ClinixOS Gynéco v3.6.0 (2 PC)',
+          content_ids: ['clinixos-gyneco-2pc'],
+          content_type: 'product',
+          content_category: 'Gynecology & Obstetrics Clinic Software',
+          num_items: 1
+        }, { eventID: eid });
+      }
+    } catch(e){}
+  })();
+  </script>
   <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+      src:url('/fonts/inter-latin.woff2') format('woff2');}
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: #FAF7F8; color: #1C1118; line-height: 1.55; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FCF9FA;
+      color: #1C1317;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
     a { color: inherit; text-decoration: none; }
     .num { font-variant-numeric: tabular-nums; }
-    header { background: #FFFFFF; border-bottom: 1px solid #E8DEE3; padding: 14px 16px; }
+    header { background: #FFFFFF; border-bottom: 1px solid #E4D8DE; padding: 14px 16px; }
     .hdr-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .hdr-in img { height: 28px; width: auto; }
-    .back { padding: 8px 14px; border-radius: 8px; border: 1px solid #D6C7CF; font-size: 13px; font-weight: 600; color: #3E2F38; background: #FFFFFF; }
-    main { max-width: 720px; margin: 36px auto 60px; padding: 0 16px; }
-    .card { background: #FFFFFF; border: 1px solid #E8DEE3; border-radius: 14px; padding: 28px 24px; box-shadow: 0 10px 30px -12px rgba(38,12,24,.08); }
+    .hdr-in img { height: 26px; width: auto; }
+    .ed-badge { padding: 3px 8px; border-radius: 4px; background: #FDF2F8; border: 1px solid #F5C2D7; color: #9D174D; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .back { padding: 8px 14px; border-radius: 8px; border: 1px solid #D5C8CE; font-size: 13px; font-weight: 600; color: #4C3F45; background: #FFFFFF; }
+    main { max-width: 720px; margin: 32px auto 60px; padding: 0 16px; }
+    .card { background: #FFFFFF; border: 1px solid #E4D8DE; border-radius: 14px; padding: 26px 22px; box-shadow: 0 12px 32px -12px rgba(36,11,23,.08); }
+    @media (min-width: 640px) { .card { padding: 30px 28px; } }
     .card + .card { margin-top: 18px; }
-    .ok-icon { width: 56px; height: 56px; border-radius: 999px; margin: 0 auto 14px; background: #ECFDF5; border: 2px solid #A7F3D0; color: #047857; display: flex; align-items: center; justify-content: center; }
-    h1 { margin: 0 0 8px; text-align: center; font-size: 26px; font-weight: 800; color: #1C1118; }
-    .sub { margin: 0; text-align: center; font-size: 15px; color: #574650; }
-    .sum { margin-top: 20px; background: #FAF7F8; border: 1px solid #E8DEE3; border-radius: 10px; padding: 16px; display: grid; gap: 8px; font-size: 14px; }
-    .sum-row { display: flex; justify-content: space-between; gap: 12px; }
-    .wa-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; padding: 15px 18px; border-radius: 10px; background: #15803D; color: #FFFFFF; font-size: 15px; font-weight: 700; text-align: center; }
+    .ok-icon { width: 54px; height: 54px; border-radius: 999px; margin: 0 auto 14px; background: #EDF6F2; border: 2px solid rgba(0,81,62,.25); color: #00513E; display: flex; align-items: center; justify-content: center; }
+    h1 { margin: 0 0 8px; text-align: center; font-size: 25px; font-weight: 700; letter-spacing: -.02em; color: #240B17; }
+    .sub { margin: 0; text-align: center; font-size: 15px; color: #4C3F45; }
+    .sum { margin-top: 20px; background: #FCF9FA; border: 1px solid #E4D8DE; border-radius: 10px; padding: 16px; display: grid; gap: 9px; font-size: 14px; }
+    .sum-row { display: flex; justify-content: space-between; gap: 12px; color: #4C3F45; }
+    .sum-row strong { color: #240B17; text-align: right; }
+
+    /* Proven ClinixOS Pro 100%-Self-Confirm Urgency Block */
+    .wa-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #EDF6F2;
+      border: 1.5px solid rgba(0,81,62,.28);
+      text-align: center;
+    }
+    .wa-cta {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; min-height: 52px; padding: 14px 18px; border-radius: 10px;
+      background: #15803D; color: #FFFFFF; font-size: 15.5px; font-weight: 700;
+      box-shadow: 0 8px 20px -8px rgba(21,128,61,.45);
+      transition: background .15s;
+    }
     .wa-cta:hover { background: #166534; }
-    .steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
-    .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3E2F38; }
-    .sn { width: 26px; height: 26px; border-radius: 999px; background: #9D174D; color: #FFFFFF; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .demo-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 16px; border-radius: 8px; border: 1px solid #D6C7CF; background: #FAF7F8; color: #1C1118; font-size: 14px; font-weight: 700; }
+    .wa-fast { margin: 10px 0 4px; font-size: 13px; font-weight: 700; color: #00513E; }
+    .wa-warn { margin: 0; font-size: 12.5px; line-height: 1.45; color: #4C3F45; }
+
+    .steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 13px; }
+    .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #4C3F45; }
+    .steps strong { color: #240B17; }
+    .sn { width: 26px; height: 26px; border-radius: 999px; background: #240B17; color: #F6B8D0; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .demo-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 16px; border-radius: 8px; border: 1px solid #D5C8CE; background: #FCF9FA; color: #240B17; font-size: 14px; font-weight: 600; }
+    .demo-cta:hover { background: #F5EFF2; }
   </style>
 </head>
 <body>
   <header>
     <div class="hdr-in">
-      <a href="./" style="display:inline-flex;align-items:center;gap:8px">
-        <img src="./logo-clinixos.png" alt="ClinixOS">
-        <span style="padding:2px 8px;border-radius:999px;background:#FDF2F8;border:1px solid #FBCFE8;color:#BE185D;font-size:11px;font-weight:700">GYNÉCO</span>
+      <a href="/gyneco/" style="display:inline-flex;align-items:center;gap:10px">
+        <img src="/gyneco/logo-clinixos.webp" alt="ClinixOS" width="400" height="99" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/gyneco/logo-clinixos-sm.png'}"/>
+        <span class="ed-badge">Gynéco</span>
       </a>
-      <a href="./" class="back">← Retour à l'offre</a>
+      <a href="/gyneco/" class="back">← Retour à l’offre</a>
     </div>
   </header>
 
   <main>
-    <div class="card">
-      <div class="ok-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>
+    <div class="card" style="border:2px solid #F59E0B">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px">
+        ⚠️ Étape obligatoire · Expédition en attente
       </div>
-      <h1>Commande ClinixOS Gynéco enregistrée !</h1>
-      <p class="sub">Merci Docteur. Notre équipe vous contactera rapidement depuis le <strong class="num">0558 495 780</strong> pour confirmer l'expédition 48h Express.</p>
+      <h1>Dernière étape obligatoire&nbsp;: confirmez sur WhatsApp</h1>
+      <p class="sub">Merci Docteur — votre commande <strong>ClinixOS Gynéco (Pack 2&nbsp;PC)</strong> est pré-enregistrée mais <strong>ne sera pas expédiée sans votre confirmation sur WhatsApp</strong> (confirmation automatique en 1 clic — aucun appel téléphonique).</p>
 
-      <div class="sum">
-        <div class="sum-row"><span>Référence</span><strong id="m-ref" class="num">CXG-2026</strong></div>
+      <div class="wa-box" style="margin-top:16px">
+        <a id="m-wa" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Gyn%C3%A9co%20(24%20900%20DA%20COD).%20Je%20confirme%20ma%20commande." class="wa-cta" target="_blank" rel="noopener">
+          <span>✓ CONFIRMER MA COMMANDE SUR WHATSAPP (OBLIGATOIRE) →</span>
+        </a>
+        <p class="wa-fast">1 clic suffit · Envoi automatique · Débloque l'expédition 48h Express</p>
+        <p class="wa-warn"><strong>Important :</strong> aucun appel téléphonique n'est passé pour confirmer. <strong>Toute commande non confirmée sur WhatsApp est automatiquement annulée.</strong></p>
+      </div>
+
+      <div class="sum" style="margin-top:18px">
+        <div class="sum-row"><span>Référence commande</span><strong id="m-ref" class="num">CXG-2026</strong></div>
         <div class="sum-row"><span>Médecin</span><strong id="m-name">—</strong></div>
         <div class="sum-row"><span>Téléphone</span><strong id="m-phone" class="num">—</strong></div>
-        <div class="sum-row"><span>Wilaya &amp; Livraison</span><strong id="m-wilaya">—</strong></div>
-        <div class="sum-row"><span>Pack Cabinet 2 PC (Clé USB)</span><strong class="num" style="color:#9D174D">24 900 DA (COD)</strong></div>
+        <div class="sum-row"><span>Destination &amp; Mode</span><strong id="m-wilaya">—</strong></div>
+        <div class="sum-row"><span>Total à régler à la livraison</span><strong class="num" style="color:#9D174D"><span style="text-decoration:line-through;color:#7D6E75;font-weight:400;margin-right:6px">45&nbsp;000&nbsp;DA</span>24&nbsp;900&nbsp;DA</strong></div>
       </div>
-
-      <a id="m-wa" href="https://wa.me/213558495780" class="wa-cta" target="_blank" rel="noopener">
-        Accélérer l'expédition via WhatsApp (0558 495 780) →
-      </a>
     </div>
 
     <div class="card">
-      <h2 style="margin:0;font-size:18px;font-weight:800">Prochaines étapes jusqu'à l'installation au cabinet</h2>
+      <h2 style="margin:0;font-size:18px;font-weight:700;color:#240B17">Comment se déroule la suite&nbsp;?</h2>
       <ol class="steps">
-        <li><span class="sn">1</span><div><strong>Appel de confirmation (sous 15–30 min ouvrées) :</strong> nous validons votre adresse / Stop-Desk et le modèle de votre en-tête bilingue FR/AR.</div></li>
-        <li><span class="sn">2</span><div><strong>Livraison Clé USB 48h Express :</strong> vous vérifiez la clé USB (Win 7/8/10/11) et la carte licence 2 PC avant de régler 24 900 DA en espèces.</div></li>
-        <li><span class="sn">3</span><div><strong>Installation AnyDesk offerte + Garantie 15j BaridiMob :</strong> notre technicien installe le Poste Médecin et le Poste Secrétaire et calibre vos ordonnances A5 pré-imprimées.</div></li>
+        <li><span class="sn" style="background:#16A34A;color:#fff">1</span><div><strong>Confirmation automatique sur WhatsApp (obligatoire) :</strong> cliquez sur le bouton vert ci-dessus pour valider immédiatement votre expédition.</div></li>
+        <li><span class="sn">2</span><div><strong>Livraison Clé USB 48h Express (58 wilayas) :</strong> vous ouvrez et vérifiez la clé USB (Win 7/8/10/11) et la carte licence 2 PC avant de régler 24&nbsp;900&nbsp;DA en espèces.</div></li>
+        <li><span class="sn">3</span><div><strong>Installation simple en 2 minutes + Garantie 15 jours remboursé :</strong> guide vidéo pas-à-pas inclus sur la clé USB et garantie satisfait ou remboursé 15 jours.</div></li>
       </ol>
-      <a href="./demo/" class="demo-cta">Explorer la démo interactive en attendant →</a>
+      <a href="/gyneco/demo/" class="demo-cta">Explorer la démo interactive en attendant →</a>
     </div>
   </main>
 
@@ -82,12 +152,23 @@
       var name = q.get('name') || 'Docteur';
       var phone = q.get('phone') || '';
       var wilaya = q.get('wilaya') || '';
+      var city = q.get('city') || '';
       var delivery = q.get('delivery') || '48h Express';
       document.getElementById('m-ref').textContent = ref;
       document.getElementById('m-name').textContent = name;
-      document.getElementById('m-phone').textContent = phone || 'Confirmé par SMS/Appel';
-      document.getElementById('m-wilaya').textContent = (wilaya ? wilaya + ' · ' : '') + delivery;
-      var msg = 'Bonjour, je confirme ma commande ClinixOS Gynéco (24 900 DA COD — Pack 2 PC).\nRéf : ' + ref + '\nMédecin : ' + name + (phone ? '\nTél : ' + phone : '') + (wilaya ? '\nWilaya : ' + wilaya : '') + '\nLivraison : ' + delivery;
+      document.getElementById('m-phone').textContent = phone || 'À confirmer sur WhatsApp';
+      var locParts = [];
+      if (city) locParts.push(city);
+      if (wilaya) locParts.push(wilaya);
+      locParts.push(delivery);
+      document.getElementById('m-wilaya').textContent = locParts.join(' · ');
+
+      var msg = 'Bonjour, je viens de commander ClinixOS Gynéco (24 900 DA COD — Pack 2 PC). Je confirme ma commande.\n' +
+        '• Réf : ' + ref + '\n' +
+        '• Médecin : ' + name +
+        (phone ? '\n• Tél : ' + phone : '') +
+        (wilaya ? '\n• Wilaya : ' + wilaya + (city ? ' (' + city + ')' : '') : '') +
+        '\n• Réception : ' + delivery;
       document.getElementById('m-wa').href = 'https://wa.me/213558495780?text=' + encodeURIComponent(msg);
     })();
   </script>

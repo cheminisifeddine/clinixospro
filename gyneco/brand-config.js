@@ -8,9 +8,9 @@
   var PRODUCT_EDITION = 'Gynécologie-Obstétrique';
   var PRODUCT_VERSION = '3.6.0';
 
-  var SUPPORT_PHONE = '0558 495 780';
-  var SUPPORT_PHONE_INTL = '+213 558 495 780';
-  var SUPPORT_PHONE_E164 = '+213558495780';
+  var SUPPORT_PHONE = 'WhatsApp officiel';
+  var SUPPORT_PHONE_INTL = 'WhatsApp officiel';
+  var SUPPORT_PHONE_E164 = '';
   var SUPPORT_WHATSAPP_DIGITS = '213558495780';
   var WHATSAPP_URL = 'https://wa.me/213558495780';
 
@@ -92,7 +92,7 @@
 
     var telLinks = container.querySelectorAll('[data-brand-tel]');
     for (var j = 0; j < telLinks.length; j++) {
-      telLinks[j].setAttribute('href', 'tel:' + brand.supportPhoneE164);
+      telLinks[j].setAttribute('href', ''https://wa.me/213558495780');
     }
 
     var waLinks = container.querySelectorAll('[data-brand-whatsapp]');

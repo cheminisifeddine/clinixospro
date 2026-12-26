@@ -103,13 +103,23 @@ try {
 <main>
   <div class="max-w-3xl mx-auto px-4 md:px-6 merci-main">
 
-    <!-- Confirmation card -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm text-center">
-      <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center mx-auto mb-4">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+    <!-- Mandatory WhatsApp confirmation card (ABOVE THE FOLD) -->
+    <section class="bg-white border-2 border-amber-400 rounded-2xl p-6 md:p-8 shadow-sm text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-4">
+        <span>⚠️ Étape obligatoire · Expédition en attente</span>
       </div>
-      <h1 class="merci-h1 font-extrabold tracking-tight">Commande enregistrée&nbsp;!</h1>
-      <p class="text-slate-600 mt-2">Merci Docteur — votre demande a bien été prise en compte.</p>
+      <h1 class="merci-h1 font-extrabold tracking-tight">Dernière étape obligatoire&nbsp;: confirmez sur WhatsApp</h1>
+      <p class="text-slate-600 mt-2 max-w-xl mx-auto">Merci Docteur — votre demande est pré-enregistrée, mais <strong class="text-slate-900">votre colis ne peut pas partir sans votre confirmation sur WhatsApp</strong> (confirmation automatique en 1 clic — aucun appel téléphonique).</p>
+
+      <a id="pro-wa-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-base sm:text-lg rounded-xl px-6 py-4 transition-colors shadow-md" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Pro%20(9%20900%20DA%20COD).%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
+        <span>✓ CONFIRMER MA COMMANDE SUR WHATSAPP (OBLIGATOIRE) →</span>
+        <span class="text-xs sm:text-sm font-medium opacity-95">1 clic suffit · Envoi du message automatique · Débloque l'expédition 48h</span>
+      </a>
+
+      <p class="mt-4 text-xs sm:text-sm text-amber-950 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-left">
+        <strong class="font-bold">Important :</strong> aucun appel téléphonique n'est effectué pour confirmer. <strong class="font-bold">Toute commande non confirmée sur WhatsApp est automatiquement annulée.</strong> Cliquez sur le bouton vert ci-dessus et appuyez sur «&nbsp;Envoyer&nbsp;».
+      </p>
+
       <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-left">
         <div class="font-bold mb-2">Récapitulatif de votre commande</div>
         <div class="flex items-center justify-between gap-4">
@@ -126,28 +136,23 @@ try {
       </div>
     </section>
 
-    <!-- Next steps + WhatsApp fast-track -->
+    <!-- Next steps -->
     <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mt-6">
-      <h2 class="text-lg font-extrabold mb-4">Et maintenant&nbsp;?</h2>
+      <h2 class="text-lg font-extrabold mb-4">Comment se déroule la suite&nbsp;?</h2>
       <ol class="space-y-3">
         <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">1</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Confirmation rapide sur WhatsApp.</strong> Notre équipe vous contacte très vite sur WhatsApp au numéro indiqué pour confirmer votre commande.</p>
+          <span class="flex-none w-7 h-7 rounded-full bg-emerald-600 text-white text-sm font-extrabold flex items-center justify-center">1</span>
+          <p class="text-slate-600"><strong class="text-slate-900">Confirmation automatique sur WhatsApp (obligatoire).</strong> Cliquez sur le bouton vert ci-dessus : votre message pré-rempli valide instantanément votre commande.</p>
         </li>
         <li class="flex gap-3 items-start">
           <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">2</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Livraison rapide 58 wilayas (48h Express, du samedi au jeudi).</strong> Votre clé USB part vers votre wilaya dès confirmation.</p>
+          <p class="text-slate-600"><strong class="text-slate-900">Livraison rapide 58 wilayas (48h Express, du samedi au jeudi).</strong> Dès confirmation WhatsApp reçue, votre clé USB part vers votre wilaya.</p>
         </li>
         <li class="flex gap-3 items-start">
           <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">3</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison.</strong> Vous payez <span id="pay-amount">9&nbsp;900&nbsp;DA</span> à la réception, après avoir vérifié le colis.</p>
+          <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison &amp; installation en 2 minutes.</strong> Vous vérifiez le colis, payez <span id="pay-amount">9&nbsp;900&nbsp;DA</span> en espèces et installez facilement grâce au guide vidéo inclus.</p>
         </li>
       </ol>
-      <a class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Pro.%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
-        <span>⚡ Confirmer maintenant sur WhatsApp</span>
-        <span class="text-sm font-medium opacity-95">Le moyen le plus rapide — votre colis part en priorité</span>
-      </a>
-      <p class="mt-4 text-sm text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">Chaque commande est vérifiée avant expédition. <strong class="text-slate-900">Sans votre confirmation, l'envoi peut être retardé</strong> — un simple message suffit pour débloquer l'expédition.</p>
     </section>
 
   </div>
@@ -212,6 +217,11 @@ try {
   el = document.getElementById('sum-base');  if (el) el.textContent = fmt(CX_PRICE);
   el = document.getElementById('sum-total'); if (el) el.textContent = fmt(CX_PRICE);
   el = document.getElementById('pay-amount'); if (el) el.textContent = fmt(CX_PRICE);
+  var waBtn = document.getElementById('pro-wa-btn');
+  if (waBtn) {
+    var msg = 'Bonjour, je viens de commander ClinixOS Pro (' + CX_PRICE + ' DA COD). Je confirme ma commande.';
+    waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(msg);
+  }
 })();
 </script>
 </body>

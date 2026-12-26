@@ -134,19 +134,25 @@ fbq('track','PageView');
 
 <main>
   <div class="wrap">
-    <section class="card" style="text-align:center">
-      <div class="ok-ring">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4bb8b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+    <section class="card" style="text-align:center;border:2px solid #F59E0B">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px">
+        ⚠️ Étape obligatoire · Expédition en attente
       </div>
-      <h1>Commande enregistrée&nbsp;!</h1>
-      <p style="color:var(--on-surface-variant);margin:8px 0 0">Merci Docteur — votre commande ClinixOS Derma &amp; Laser a bien été prise en compte.</p>
+      <h1>Dernière étape obligatoire&nbsp;: confirmez sur WhatsApp</h1>
+      <p style="color:var(--on-surface-variant);margin:8px 0 0">Merci Docteur — votre commande ClinixOS Derma &amp; Laser est pré-enregistrée mais <strong style="color:var(--on-surface)">ne sera pas expédiée sans votre confirmation sur WhatsApp</strong> (confirmation automatique en 1 clic — aucun appel téléphonique).</p>
+
+      <a id="merci-wa-btn" class="wa-btn" style="background:#16A34A;color:#fff;margin-top:20px" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Derma%20%26%20Laser%20(29%20900%20DA%20-%203%20PC%20COD).%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
+        <span style="font-size:15.5px;font-weight:700">✓ CONFIRMER MA COMMANDE SUR WHATSAPP (OBLIGATOIRE) →</span>
+        <span style="font-size:12.5px;color:#ECFDF5">1 clic suffit · Envoi automatique · Débloque l'expédition 48h Express</span>
+      </a>
+      <p class="note-box" style="text-align:left;margin-top:14px"><strong style="color:var(--on-surface)">Important :</strong> aucun appel téléphonique n'est effectué pour confirmer. <strong style="color:var(--on-surface)">Toute commande non confirmée sur WhatsApp est automatiquement annulée.</strong></p>
 
       <div class="sum-box">
         <div style="font-weight:600;font-size:14px;color:var(--primary-container);margin-bottom:10px">Récapitulatif de votre commande</div>
         <div class="sum-line">
           <div>
             <div style="font-weight:600;font-size:14.5px">Coffret USB ClinixOS Derma &amp; Laser v3.6</div>
-            <div style="font-size:13px;color:var(--on-surface-variant)">Licence à vie · 3 PC LAN inclus · Installation AnyDesk offerte</div>
+            <div style="font-size:13px;color:var(--on-surface-variant)">Licence à vie · 3 PC LAN inclus · Installation simple en 2 minutes</div>
           </div>
           <div class="tabular" style="font-weight:600;white-space:nowrap"><s style="color:#727876;font-weight:400;margin-right:6px">50&nbsp;000&nbsp;DA</s>29&nbsp;900&nbsp;DA</div>
         </div>
@@ -155,41 +161,36 @@ fbq('track','PageView');
           <span id="order-ref" style="font-family:monospace;font-weight:600;color:var(--primary-container)">—</span>
         </div>
         <div class="sum-line" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
-          <div style="font-weight:600">Total à régler (livraison ou BaridiMob)</div>
+          <div style="font-weight:600">Total à régler à la livraison</div>
           <div class="font-disp tabular" style="font-size:22px;font-weight:600;color:var(--emerald);white-space:nowrap">29&nbsp;900&nbsp;DA</div>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="font-disp" style="margin:0;font-size:20px;font-weight:600;color:var(--primary-container)">Et maintenant&nbsp;?</h2>
+      <h2 class="font-disp" style="margin:0;font-size:20px;font-weight:600;color:var(--primary-container)">Comment se déroule la suite&nbsp;?</h2>
       <ol class="steps">
         <li>
-          <span class="step-n">1</span>
-          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Confirmation par téléphone / WhatsApp.</strong> Notre conseiller vous contacte pour valider votre adresse et planifier votre installation AnyDesk.</p>
+          <span class="step-n" style="background:#16A34A;color:#fff">1</span>
+          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Confirmation automatique sur WhatsApp (obligatoire).</strong> Cliquez sur le bouton vert ci-dessus pour valider votre expédition immédiatement.</p>
         </li>
         <li>
           <span class="step-n">2</span>
-          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Livraison Coffret USB 48h Express (58 wilayas).</strong> Votre coffret part vers votre cabinet dès confirmation.</p>
+          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Livraison Coffret USB 48h Express (58 wilayas).</strong> Votre coffret part vers votre cabinet dès réception de votre message WhatsApp.</p>
         </li>
         <li>
           <span class="step-n">3</span>
-          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Paiement à la livraison &amp; Garantie 15j BaridiMob.</strong> Vous réglez 29&nbsp;900&nbsp;DA à réception et testez 15 jours sans risque.</p>
+          <p style="margin:0;color:var(--on-surface-variant);font-size:14px"><strong style="color:var(--on-surface)">Paiement à la livraison &amp; Garantie 15 jours remboursé.</strong> Vous réglez 29&nbsp;900&nbsp;DA à réception et testez 15 jours sans risque.</p>
         </li>
       </ol>
-      <a id="merci-wa-btn" class="wa-btn" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20valider%20ma%20commande%20ClinixOS%20Derma%20%26%20Laser%20(Offre%20Lancement%2029%20900%20DA%20-%203%20PC)%20et%20je%20souhaite%20confirmer%20mon%20exp%C3%A9dition%2048h%20et%20mon%20installation%20AnyDesk." target="_blank" rel="noopener">
-        <span style="font-size:15.5px;font-weight:600">Contacter l'équipe sur WhatsApp →</span>
-        <span style="font-size:13px;color:var(--secondary-fixed-dim)">Confirmation prioritaire &amp; créneau d'installation AnyDesk</span>
-      </a>
-      <p class="note-box">Chaque commande médicale est vérifiée avant expédition. <strong style="color:var(--on-surface)">Votre conseiller vous confirme le créneau de livraison 48h Express</strong> dès réception.</p>
     </section>
 
     <section class="card">
-      <h2 class="font-disp" style="margin:0 0 10px;font-size:19px;font-weight:600;color:var(--primary-container)">Préparez votre installation VIP (2 min avant l'arrivée du coffret)</h2>
+      <h2 class="font-disp" style="margin:0 0 10px;font-size:19px;font-weight:600;color:var(--primary-container)">Préparez votre installation en 2 minutes (guide vidéo inclus)</h2>
       <ul style="margin:0 0 18px;padding-left:18px;font-size:14px;color:var(--on-surface-variant);display:flex;flex-direction:column;gap:8px">
-        <li><strong style="color:var(--on-surface)">En-tête FR/AR &amp; cachet :</strong> gardez une photo de votre ordonnance actuelle — notre technicien l'intègre gratuitement par AnyDesk.</li>
+        <li><strong style="color:var(--on-surface)">En-tête FR/AR &amp; cachet :</strong> personnalisez facilement votre en-tête d'ordonnance directement dans les paramètres en 1 minute.</li>
         <li><strong style="color:var(--on-surface)">Vos 3 PC sur le même Wi-Fi / câble :</strong> Bureau Médecin, Cabine Laser et Réception prêts à être reliés en réseau local hors-ligne.</li>
-        <li><strong style="color:var(--on-surface)">Vérification à la réception :</strong> gardez votre téléphone joignable (48h Express) — vous ouvrez et vérifiez le coffret USB avant de payer 29&nbsp;900&nbsp;DA.</li>
+        <li><strong style="color:var(--on-surface)">Vérification à la réception :</strong> gardez votre téléphone joignable pour le livreur (48h Express) — vous ouvrez et vérifiez le coffret USB avant de payer 29&nbsp;900&nbsp;DA.</li>
       </ul>
       <div style="display:grid;grid-template-columns:1fr;gap:14px;align-items:center">
         <div style="max-width:260px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--outline-variant);background:#000">
@@ -210,7 +211,7 @@ fbq('track','PageView');
 <footer>
   <div class="ftr-in">
     <div>© 2026 ClinixOS Derma &amp; Laser v3.6.0 — Écosystème ClinixOS · Algérie.</div>
-    <div>29&nbsp;900&nbsp;DA à vie · 3 PC LAN · Garantie 15j BaridiMob · <a href="/derma/legal.html" style="text-decoration:underline;color:#f4bb8b">Mentions légales</a></div>
+    <div>29&nbsp;900&nbsp;DA à vie · 3 PC LAN · Garantie 15 jours remboursé · <a href="/derma/legal.html" style="text-decoration:underline;color:#f4bb8b">Mentions légales</a></div>
   </div>
 </footer>
 
@@ -225,7 +226,7 @@ fbq('track','PageView');
   var waBtn = document.getElementById('merci-wa-btn');
   if (waBtn && orderId) {
     waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(
-      'Bonjour, je viens de valider ma commande ClinixOS Derma & Laser (Réf : ' + orderId + ' · Offre Lancement 29 900 DA · 3 PC). Merci de confirmer ma livraison 48h Express et mon installation AnyDesk.'
+      'Bonjour, je viens de commander ClinixOS Derma & Laser (Réf : ' + orderId + ' · 29 900 DA COD · 3 PC). Je confirme ma commande.'
     );
   }
 

@@ -1,248 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr-DZ">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Commande enregistrée ! | ClinixOS Dental</title>
-<meta name="description" content="Votre commande ClinixOS Dental est enregistrée. Confirmez-la sur WhatsApp pour une expédition prioritaire."/>
-<meta name="robots" content="noindex, nofollow"/>
-<meta name="theme-color" content="#1D4ED8"/>
-<link rel="canonical" href="https://clinixospro.com/dental/merci.html"/>
-<link rel="icon" type="image/png" href="/img/favicon.png"/>
-<link rel="stylesheet" href="/styles.css"/>
-<style>
-  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;
-    src:url('/fonts/inter-latin-ext.woff2') format('woff2');
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;
-    src:url('/fonts/inter-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-  html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
-  @media(min-width:768px){body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}}
-  .wa-btn{background:#16A34A}
-  .wa-btn:hover{background:#15803D}
-  .bg-amber-50{background-color:#fffbeb}
-  .bg-blue-50{background-color:#eff6ff}
-  .border-amber-200{border-color:#fde68a}
-  .border-blue-200{border-color:#bfdbfe}
-  .flex-none{flex:none}
-  .font-extrabold{font-weight:800}
-  .gap-1{gap:.25rem}
-  .h-16{height:4rem}.w-16{width:4rem}
-  .h-7{height:1.75rem}.w-7{width:1.75rem}
-  .mt-6{margin-top:1.5rem}
-  .opacity-95{opacity:.95}
-  .p-5{padding:1.25rem}
-  .rounded-2xl{border-radius:1rem}
-  .shadow-sm{box-shadow:0 1px 2px 0 rgb(0 0 0/.05)}
-  .whitespace-nowrap{white-space:nowrap}
-  .space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}
-  .space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}
-  .merci-main{padding-top:2.5rem;padding-bottom:2.5rem}
-  .merci-h1{font-size:1.5rem;line-height:2rem}
-  .backbtn:hover{border-color:#1d4ed8;color:#1d4ed8}
-  .ytcard:hover{border-color:#fca5a5}
-  .ytbtn{background:#dc2626}
-  .ytbtn:hover{background:#b91c1c}
-  @media (min-width:768px){
-    .merci-main{padding-top:3.5rem;padding-bottom:3.5rem}
-    .merci-h1{font-size:1.875rem;line-height:2.25rem}
-  }
-</style>
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-try {
-  var advMatch = {country: 'dz'};
-  var orderSummary = null;
-  try {
-    orderSummary = JSON.parse(sessionStorage.getItem('cx_order_summary') || 'null');
-    if (orderSummary) {
-      var rawPh = String(orderSummary.phone || '').replace(/\D/g, '');
-      if (rawPh.indexOf('00213') === 0) rawPh = rawPh.slice(2);
-      else if (rawPh.indexOf('0') === 0 && rawPh.length === 10) rawPh = '213' + rawPh.slice(1);
-      else if (/^[5-7]\d{8}$/.test(rawPh)) rawPh = '213' + rawPh;
-      if (/^213[5-7]\d{8}$/.test(rawPh)) advMatch.ph = rawPh;
-      var cleanNm = String(orderSummary.name || '').replace(/^\s*(dr\.?|docteur)\s+/i, '').trim().toLowerCase();
-      if (cleanNm) {
-        var np = cleanNm.split(/\s+/);
-        advMatch.fn = np[0];
-        if (np.length > 1) advMatch.ln = np.slice(1).join(' ');
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Commande enregistrée ! | ClinixOS Dental</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="theme-color" content="#0B162C"/>
+  <link rel="icon" type="image/png" href="/dental/favicon.png"/>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <script>
+  /* Meta Pixel 1676469174046374 — Anti-duplicate backup Purchase guard (HTTPS production only) */
+  (function(){
+    if (location.protocol !== 'https:') return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1676469174046374');
+    fbq('track', 'PageView');
+
+    try {
+      var q = new URLSearchParams(location.search);
+      var eid = q.get('eid') || '';
+      var deduped = q.get('deduped') === '1';
+      var alreadyFired = eid && localStorage.getItem('cx_dental_purchase_fired_' + eid);
+      if (eid && !deduped && !alreadyFired) {
+        localStorage.setItem('cx_dental_purchase_fired_' + eid, String(Date.now()));
+        fbq('track', 'Purchase', {
+          value: 14900,
+          currency: 'DZD',
+          content_name: 'ClinixOS Dental (2 PC)',
+          content_ids: ['clinixos-dental-usb'],
+          content_type: 'product',
+          content_category: 'Dental Practice Software',
+          num_items: 1
+        }, { eventID: eid });
       }
-      var cleanSt = String(orderSummary.wilaya || '').replace(/^\s*\d+\s*[-–—]\s*/, '').trim().toLowerCase();
-      if (cleanSt) advMatch.st = cleanSt;
-      var cleanCt = String(orderSummary.city || '').trim().toLowerCase();
-      if (cleanCt) advMatch.ct = cleanCt;
-      if (orderSummary.external_id) advMatch.external_id = String(orderSummary.external_id).slice(0, 64);
+    } catch(e){}
+  })();
+  </script>
+  <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+      src:url('/fonts/inter-latin.woff2') format('woff2');}
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FBF9F5;
+      color: #141821;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-  } catch(e){}
-  fbq('init','1676469174046374', advMatch);
-  fbq('track','PageView');
-  var params = new URLSearchParams(location.search);
-  var rawPrice = params.get('price');
-  var CX_PRICE = (rawPrice && /^\d{3,6}$/.test(rawPrice)) ? parseInt(rawPrice, 10) : 14900;
-  window.CX_PRICE = CX_PRICE;
-  var CX_EID = (params.get('eid') || (window.sessionStorage && sessionStorage.getItem('cx_submission_id')) || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  if (window.sessionStorage &&
-      sessionStorage.getItem('cx_order_ok') === '1' &&
-      sessionStorage.getItem('cx_purchase_fired') !== '1') {
-    var purPayload = {
-      currency: 'DZD',
-      value: CX_PRICE,
-      content_name: 'ClinixOS Dental - Cle USB',
-      content_ids: ['clinixos-dental-usb'],
-      content_type: 'product',
-      content_category: 'Dental Practice Software',
-      num_items: 1
-    };
-    if (CX_EID) {
-      fbq('track','Purchase', purPayload, {eventID: CX_EID});
-    } else {
-      fbq('track','Purchase', purPayload);
+    a { color: inherit; text-decoration: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    header { background: #FFFFFF; border-bottom: 1px solid #E2E6EE; padding: 14px 16px; }
+    .hdr-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr-in img { height: 26px; width: auto; }
+    .ed-badge { display: none; padding: 3px 8px; border-radius: 4px; background: #FEF8EC; border: 1px solid #F0D29C; color: #7C4D12; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    @media (min-width: 480px) { .ed-badge { display: inline-flex; } }
+    .back { padding: 8px 13px; border-radius: 8px; border: 1px solid #CBD2DE; font-size: 13px; font-weight: 600; color: #454C59; background: #FFFFFF; white-space: nowrap; }
+    main { max-width: 720px; margin: 32px auto 60px; padding: 0 16px; }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px 22px; box-shadow: 0 12px 32px -12px rgba(11,22,44,.08); }
+    @media (min-width: 640px) { .card { padding: 30px 28px; } }
+    .card + .card { margin-top: 18px; }
+    .ok-icon { width: 54px; height: 54px; border-radius: 999px; margin: 0 auto 14px; background: #EDF6F2; border: 2px solid rgba(0,81,62,.25); color: #00513E; display: flex; align-items: center; justify-content: center; }
+    h1 { margin: 0 0 8px; text-align: center; font-size: 25px; font-weight: 800; letter-spacing: -.02em; color: #0B162C; }
+    .sub { margin: 0; text-align: center; font-size: 15px; color: #475569; }
+    .sum { margin-top: 20px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; display: grid; gap: 9px; font-size: 14px; }
+    .sum-row { display: flex; justify-content: space-between; gap: 12px; color: #475569; }
+    .sum-row strong { color: #0B162C; text-align: right; }
+
+    /* High-Urgency WhatsApp Self-Confirm Block */
+    .wa-box { margin-top: 22px; padding: 18px; border-radius: 12px; background: #EDF6F2; border: 1.5px solid rgba(0,81,62,.28); text-align: center; }
+    .wa-cta {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; min-height: 52px; padding: 14px 18px; border-radius: 10px;
+      background: #15803D; color: #FFFFFF; font-size: 15.5px; font-weight: 700;
+      box-shadow: 0 8px 20px -8px rgba(21,128,61,.45); transition: background .15s;
     }
-    sessionStorage.setItem('cx_purchase_fired','1');
-  }
-} catch(e){}
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1676469174046374&ev=PageView&noscript=1"/></noscript>
+    .wa-cta:hover { background: #166534; }
+    .wa-fast { margin: 10px 0 4px; font-size: 13px; font-weight: 700; color: #00513E; }
+    .wa-warn { margin: 0; font-size: 12.5px; line-height: 1.45; color: #475569; }
+
+    .steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 13px; }
+    .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #475569; }
+    .steps strong { color: #0B162C; }
+    .sn { width: 26px; height: 26px; border-radius: 999px; background: #0B162C; color: #F4C47C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body>
+  <header>
+    <div class="hdr-in">
+      <a href="/dental/" style="display:inline-flex;align-items:center;gap:10px">
+        <img src="/dental/logo.webp" alt="ClinixOS Dental" width="400" height="127" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/dental/logo-sm.png'}"/>
+        <span class="ed-badge">Dental · 2 PC</span>
+      </a>
+      <a href="/dental/" class="back">← Retour à l’offre</a>
+    </div>
+  </header>
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
-    <a href="/dental/" class="flex items-center gap-3" aria-label="ClinixOS Dental — Accueil">
-      <img src="/img/dental/logo-dental.webp" alt="ClinixOS Dental" width="400" height="127" fetchpriority="high" decoding="async" class="h-9 md:h-10 w-auto object-contain" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/dental/logo-dental.png'}else{this.style.display='none';document.getElementById('brand-fb').style.display='block'}"/>
-      <span id="brand-fb" style="display:none" class="text-lg font-bold tracking-tight">ClinixOS Dental</span>
-    </a>
-    <a href="/dental/" class="backbtn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold text-sm transition-colors">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-      <span>Retour à l'accueil</span>
-    </a>
-  </div>
-</header>
-
-<main>
-  <div class="max-w-3xl mx-auto px-4 md:px-6 merci-main">
-
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm text-center">
-      <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center mx-auto mb-4">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+  <main>
+    <div class="card" style="border:2px solid #F59E0B">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px">
+        ⚠️ Étape obligatoire · Expédition en attente
       </div>
-      <h1 class="merci-h1 font-extrabold tracking-tight">Commande enregistrée&nbsp;!</h1>
-      <p class="text-slate-600 mt-2">Merci Docteur — votre demande a bien été prise en compte.</p>
-      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-left">
-        <div class="font-bold mb-2">Récapitulatif de votre commande</div>
-        <div class="flex items-center justify-between gap-4">
-          <div>
-            <div class="font-semibold">Pack ClinixOS Dental — Clé USB</div>
-            <div class="text-sm text-slate-500">Licence à vie · 2 postes inclus · 100&nbsp;% hors-ligne (Loi 18-07)</div>
-          </div>
-          <div id="sum-base" class="font-bold whitespace-nowrap">14&nbsp;900&nbsp;DA</div>
-        </div>
-        <div class="flex items-center justify-between gap-4 border-t border-blue-200 mt-3 pt-3">
-          <div class="font-bold">Total à payer à la livraison</div>
-          <div id="sum-total" class="text-xl font-extrabold text-blue-700 whitespace-nowrap">14&nbsp;900&nbsp;DA</div>
-        </div>
-      </div>
-    </section>
+      <h1>Dernière étape obligatoire&nbsp;: confirmez sur WhatsApp</h1>
+      <p class="sub">Merci Docteur — votre commande <strong>ClinixOS Dental (Pack 2&nbsp;PC)</strong> est pré-enregistrée mais <strong>ne sera pas expédiée sans votre confirmation sur WhatsApp</strong> (confirmation automatique en 1 clic — aucun appel téléphonique).</p>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mt-6">
-      <h2 class="text-lg font-extrabold mb-4">Et maintenant&nbsp;?</h2>
-      <ol class="space-y-3">
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">1</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Confirmation.</strong> Notre équipe vous contacte très vite au numéro indiqué pour confirmer votre commande.</p>
-        </li>
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">2</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Livraison rapide (58 wilayas, samedi au jeudi).</strong> Votre clé USB part vers votre wilaya dès confirmation.</p>
-        </li>
-        <li class="flex gap-3 items-start">
-          <span class="flex-none w-7 h-7 rounded-full bg-blue-700 text-white text-sm font-extrabold flex items-center justify-center">3</span>
-          <p class="text-slate-600"><strong class="text-slate-900">Paiement à la livraison &amp; garantie 15 jours BaridiMob.</strong> Vous payez <span id="pay-amount">14&nbsp;900&nbsp;DA</span> à la réception, après avoir vérifié le colis.</p>
-        </li>
+      <div class="wa-box" style="margin-top:16px">
+        <a id="m-wa" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Dental%20(14%20900%20DA%20COD).%20Je%20confirme%20ma%20commande." class="wa-cta" target="_blank" rel="noopener">
+          <span>✓ CONFIRMER MA COMMANDE SUR WHATSAPP (OBLIGATOIRE) →</span>
+        </a>
+        <p class="wa-fast">1 clic suffit · Envoi automatique · Débloque l'expédition 48h Express</p>
+        <p class="wa-warn"><strong>Important :</strong> aucun appel téléphonique n'est passé pour confirmer. <strong>Toute commande non confirmée sur WhatsApp est automatiquement annulée.</strong></p>
+      </div>
+
+      <div class="sum" style="margin-top:18px">
+        <div class="sum-row"><span>Référence commande</span><strong id="m-ref" class="num">CX-2026</strong></div>
+        <div class="sum-row"><span>Praticien</span><strong id="m-name">—</strong></div>
+        <div class="sum-row"><span>Téléphone</span><strong id="m-phone" class="num">—</strong></div>
+        <div class="sum-row"><span>Destination &amp; Mode</span><strong id="m-wilaya">—</strong></div>
+        <div class="sum-row"><span>Total à régler à la livraison</span><strong class="num" style="color:#1D4ED8;white-space:nowrap"><span style="text-decoration:line-through;color:#6E7685;font-weight:400;margin-right:6px">29&nbsp;000&nbsp;DA</span>14&nbsp;900&nbsp;DA</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0;font-size:18px;font-weight:700;color:#0B162C">Comment se déroule la suite&nbsp;?</h2>
+      <ol class="steps">
+        <li><span class="sn" style="background:#16A34A;color:#fff">1</span><div><strong>Confirmation automatique sur WhatsApp (obligatoire) :</strong> cliquez sur le bouton vert ci-dessus pour valider immédiatement votre expédition.</div></li>
+        <li><span class="sn">2</span><div><strong>Livraison Clé USB 48h Express (58 wilayas) :</strong> vous ouvrez et vérifiez la clé USB et la carte licence avant de régler 14&nbsp;900&nbsp;DA en espèces.</div></li>
+        <li><span class="sn">3</span><div><strong>Installation simple en 2 minutes + Garantie 15 jours remboursé :</strong> guide vidéo pas-à-pas inclus sur la clé USB et garantie satisfait ou remboursé 15 jours.</div></li>
       </ol>
-      <a id="wa-confirm-btn" class="wa-btn mt-6 flex flex-col items-center justify-center gap-1 text-white font-extrabold text-lg rounded-xl px-6 py-4 transition-colors shadow-sm" href="https://wa.me/213558495780?text=Bonjour%2C%20je%20viens%20de%20commander%20ClinixOS%20Dental%20(14%20900%20DA%20%C3%A0%20la%20livraison).%20Je%20confirme%20ma%20commande." target="_blank" rel="noopener">
-        <span>Confirmer maintenant sur WhatsApp</span>
-        <span class="text-sm font-medium opacity-95">Le moyen le plus rapide — votre colis part en priorité</span>
-      </a>
-      <p class="mt-4 text-sm text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">Chaque commande est vérifiée avant expédition. <strong class="text-slate-900">Sans votre confirmation, l'envoi peut être retardé</strong> — un simple message suffit pour débloquer l'expédition.</p>
-    </section>
-
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mt-6">
-      <h2 class="text-lg font-extrabold mb-4">En attendant votre colis…</h2>
-      <a class="ytcard block border border-slate-200 rounded-xl p-5 transition-colors" href="https://www.youtube.com/playlist?list=PLHjF8zjJDdfk" target="_blank" rel="noopener">
-        <div class="font-extrabold flex items-center gap-2">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.2 3.3-6.2 3.3z"/></svg>
-          Tutoriels vidéo pas-à-pas ClinixOS Dental
-        </div>
-        <p class="text-sm text-slate-600 mt-1">Prenez en main le logiciel avant même de le recevoir : odontogramme, plans de traitement, devis, caisse, laboratoire — tout est expliqué pas à pas.</p>
-        <span class="ytbtn inline-flex items-center gap-2 mt-3 text-white font-bold text-sm rounded-lg px-5 py-2.5 transition-colors">Voir la playlist YouTube</span>
-      </a>
-    </section>
-
-  </div>
-</main>
-
-<footer class="bg-white border-t border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 pt-10 pb-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-200">
-      <div>
-        <img src="/img/dental/logo-dental.webp" alt="ClinixOS Dental" width="400" height="127" loading="lazy" decoding="async" class="h-9 w-auto object-contain mb-3" onerror="if(!this.dataset.fbk){this.dataset.fbk=1;this.src='/img/dental/logo-dental.png'}else{this.style.display='none'}"/>
-        <p class="text-xs text-slate-600 leading-relaxed">Logiciel de gestion dentaire autonome 100&nbsp;% hors-ligne (Loi 18-07) pour cabinets dentaires en Algérie.</p>
-      </div>
-      <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">Produit</h3>
-        <ul class="space-y-2 text-xs text-slate-600">
-          <li><a class="hover:text-blue-700 transition-colors" href="/dental/#workflow">Modules dentaires</a></li>
-          <li><a class="hover:text-blue-700 transition-colors" href="/dental/#captures">Captures &amp; Démo</a></li>
-          <li><a class="hover:text-blue-700 transition-colors" href="/dental/#tarif">Tarif — 14&nbsp;900&nbsp;DA</a></li>
-          <li><a class="hover:text-blue-700 transition-colors" href="/dental/#checkout">Commander</a></li>
-          <li><a class="hover:text-blue-700 transition-colors" href="/dental/#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">Support Praticiens Algérie</h3>
-        <ul class="space-y-2 text-xs text-slate-600">
-          <li>Assistance WhatsApp : 0558 495 780</li>
-          <li>Livraison rapide 58 wilayas (samedi au jeudi)</li>
-        </ul>
-      </div>
     </div>
-    <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <div>© 2026 ClinixOS Dental Algérie. Tous droits réservés.</div>
-      <div>Paiement à la livraison · Garantie 15 jours BaridiMob · 58 wilayas (sam–jeu).</div>
-    </div>
-  </div>
-</footer>
+  </main>
 
-<script>
-(function(){
-  var params = new URLSearchParams(location.search);
-  var rawPrice = params.get('price');
-  var CX_PRICE = (typeof window.CX_PRICE === 'number' && window.CX_PRICE > 0)
-    ? window.CX_PRICE
-    : ((rawPrice && /^\d{3,6}$/.test(rawPrice)) ? parseInt(rawPrice, 10) : 14900);
-  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0DA'; }
-  var el;
-  el = document.getElementById('sum-base'); if (el) el.textContent = fmt(CX_PRICE);
-  el = document.getElementById('sum-total'); if (el) el.textContent = fmt(CX_PRICE);
-  el = document.getElementById('pay-amount'); if (el) el.textContent = fmt(CX_PRICE);
-  try {
-    var summary = JSON.parse(sessionStorage.getItem('cx_order_summary') || 'null');
-    var waBtn = document.getElementById('wa-confirm-btn');
-    if (summary && waBtn) {
-      var parts = ['Bonjour, je viens de commander ClinixOS Dental (14 900 DA à la livraison). Je confirme ma commande.'];
-      if (summary.name) parts.push('Nom : ' + summary.name);
-      if (summary.wilaya) parts.push('Wilaya : ' + summary.wilaya + (summary.city ? ' (' + summary.city + ')' : ''));
-      waBtn.href = 'https://wa.me/213558495780?text=' + encodeURIComponent(parts.join(' — '));
-    }
-  } catch(e){}
-})();
-</script>
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search);
+      var ref = q.get('order_id') || 'CX-2026';
+      var name = q.get('name') || 'Docteur';
+      var phone = q.get('phone') || '';
+      var wilaya = q.get('wilaya') || '';
+      var city = q.get('city') || '';
+      var delivery = q.get('delivery') || '48h Express';
+      document.getElementById('m-ref').textContent = ref;
+      document.getElementById('m-name').textContent = name;
+      document.getElementById('m-phone').textContent = phone || 'À confirmer sur WhatsApp';
+      var locParts = [];
+      if (city) locParts.push(city);
+      if (wilaya) locParts.push(wilaya);
+      locParts.push(delivery);
+      document.getElementById('m-wilaya').textContent = locParts.join(' · ');
+
+      var msg = 'Bonjour, je viens de commander ClinixOS Dental (14 900 DA COD — Pack 2 PC). Je confirme ma commande.\n' +
+        '• Réf : ' + ref + '\n' +
+        '• Nom : ' + name +
+        (phone ? '\n• Tél : ' + phone : '') +
+        (wilaya ? '\n• Wilaya : ' + wilaya + (city ? ' (' + city + ')' : '') : '') +
+        '\n• Réception : ' + delivery;
+      document.getElementById('m-wa').href = 'https://wa.me/213558495780?text=' + encodeURIComponent(msg);
+    })();
+  </script>
 </body>
 </html>
