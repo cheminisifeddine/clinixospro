@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démonstration Vidéo — ClinixOS Optique v3.6 (Logiciel Magasin d'Optique Algérie)</title>
+  <meta name="description" content="Regardez la démonstration réelle complète de ClinixOS Optique v3.6 : ordonnances OD/OG, centrage, Bon d'Atelier A5, suivi atelier & WhatsApp, factures CNAS A4, stock code-barres & marges. 100 % hors-ligne, licence à vie." />
+  <link rel="canonical" href="https://clinixospro.com/optique/demo-video/" />
+  <link rel="icon" type="image/png" href="/optique/favicon.png" />
+
+  <!-- Rich WhatsApp / Social Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clinixospro.com/optique/demo-video/" />
+  <meta property="og:title" content="Démonstration Vidéo Officielle — ClinixOS Optique v3.6" />
+  <meta property="og:description" content="Découvrez le logiciel réel en 1 min 25 : OD/OG & Centrage, Bon d'Atelier A5, Suivi Atelier + WhatsApp, Caisse Douchette, Factures CNAS A4 & Stock Marges. 100 % hors-ligne." />
+  <meta property="og:image" content="https://clinixospro.com/optique/demo-video/poster.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Démonstration Vidéo Officielle — ClinixOS Optique v3.6" />
+  <meta name="twitter:description" content="Démonstration réelle du logiciel ClinixOS Optique v3.6 pour opticiens en Algérie (100 % hors-ligne, 0 DA/mois)." />
+  <meta name="twitter:image" content="https://clinixospro.com/optique/demo-video/poster.jpg" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #07152B;
+      --navy2: #0F2347;
+      --blue: #2563EB;
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Trust Bar */
+    .topbar {
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 12px;
+    }
+    .topbar span { color: #6EE7B7; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-in {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { height: 28px; width: auto; display: block; }
+    .pill-ver {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #0F172A;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .btn-sm:hover { opacity: 0.9; }
+
+    /* Hero + Video Stage */
+    .hero {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(7, 21, 43, 0) 70%),
+        linear-gradient(180deg, #07152B 0%, #0D2245 100%);
+      color: #fff;
+      padding: 28px 16px 36px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(22px, 4.5vw, 34px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #CBD5E1;
+      font-size: 14.5px;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    /* Video Player Frame */
+    .player-shell {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #020617;
+      border: 2px solid rgba(96, 165, 250, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .player-shell video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #020617;
+    }
+
+    /* Chapter Bar */
+    .chapters-wrap {
+      margin-top: 14px;
+    }
+    .chapters-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #93C5FD;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ch-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 35, 71, 0.85);
+      color: #E2E8F0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ch-btn span {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: #38BDF8;
+    }
+    .ch-btn:hover, .ch-btn.active {
+      background: #2563EB;
+      border-color: #93C5FD;
+      color: #fff;
+    }
+    .ch-btn.active span { color: #FEF08A; }
+
+    /* Action Buttons under Player */
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 640px) {
+      .cta-row { grid-template-columns: 1fr; }
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      text-align: center;
+    }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Sections */
+    .sec {
+      padding: 30px 16px;
+    }
+    .sec-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Real Screens Grid */
+    .grid-screens {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid-screens { grid-template-columns: 1fr; }
+    }
+    .sc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sc-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #F1F5F9;
+    }
+    .sc-body {
+      padding: 14px 16px;
+    }
+    .sc-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sc-body h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .sc-body p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* USB Box Reassurance */
+    .usb-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .usb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .usb-grid { grid-template-columns: 1fr; }
+    }
+    .usb-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: #DCFCE7;
+      color: #15803D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .usb-item b { display: block; font-size: 13.5px; color: var(--text); }
+    .usb-item span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 16px 32px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+    footer a { color: #1D4ED8; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>100 % Hors-Ligne</span> &bull; Windows 10/11 &bull; <span>0 DA/mois</span> &bull; Paiement à la livraison (58 wilayas)
+  </div>
+
+  <header>
+    <div class="hdr-in">
+      <a href="/optique/" class="brand">
+        <img src="/optique/logo.webp" alt="ClinixOS Optique" />
+        <span class="pill-ver">Optique v3.6</span>
+      </a>
+      <a href="/optique/demo/" class="btn-sm">Tester la démo →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker"><span class="dot"></span> Démonstration Vidéo Réelle · 1 min 25</div>
+      <h1>Découvrez ClinixOS Optique v3.6 en action</h1>
+      <p class="sub">
+        Captures réelles du logiciel installé sur Windows : ordonnances OD/OG, centrage, Bon d’Atelier A5, suivi atelier &amp; WhatsApp, caisse douchette, factures CNAS A4 et protection des marges.
+      </p>
+
+      <div class="player-shell">
+        <video
+          id="demo-player"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/optique/demo-video/poster.jpg"
+        >
+          <source src="/optique/demo-video/clinixos-optique-demo-hd.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture vidéo HTML5.
+        </video>
+      </div>
+
+      <div class="chapters-wrap">
+        <div class="chapters-lbl">
+          <span>Accès direct par module (cliquez pour avancer) :</span>
+          <a href="/optique/demo-video/clinixos-optique-demo-hd.mp4" download style="color:#6EE7B7;text-decoration:underline;">Télécharger MP4</a>
+        </div>
+        <div class="chapters" id="chapter-list">
+          <button type="button" class="ch-btn active" data-t="0"><span>0:00</span> Présentation</button>
+          <button type="button" class="ch-btn" data-t="12"><span>0:12</span> OD/OG &amp; Centrage</button>
+          <button type="button" class="ch-btn" data-t="23"><span>0:23</span> Bon d’Atelier A5</button>
+          <button type="button" class="ch-btn" data-t="35.2"><span>0:35</span> Atelier &amp; WhatsApp</button>
+          <button type="button" class="ch-btn" data-t="45.3"><span>0:45</span> Caisse &amp; Douchette</button>
+          <button type="button" class="ch-btn" data-t="54.3"><span>0:54</span> Facture CNAS A4</button>
+          <button type="button" class="ch-btn" data-t="63.3"><span>1:03</span> Stock &amp; Marges</button>
+          <button type="button" class="ch-btn" data-t="72.1"><span>1:12</span> Clé USB &amp; Garantie</button>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="/optique/demo/" class="btn-primary">
+          Tester la démo interactive sur votre téléphone →
+        </a>
+        <a href="/optique/" class="btn-secondary">
+          Voir la fiche complète &amp; tarifs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="sec-title">Captures réelles des écrans clés</h2>
+      <p class="sec-sub">Exactement l’interface que vous recevez sur votre clé USB officielle ClinixOS Optique v3.6.</p>
+
+      <div class="grid-screens">
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/odog.webp" alt="Vente OD/OG & Centrage" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 1</span>
+            <h3>Ordonnance OD/OG, Transposition &amp; Centrage</h3>
+            <p>Saisie Sphère/Cylindre/Axe/Add/EP/H, transposition cylindre (+ ↔ −) en 1 clic, calcul VP automatique et schéma de montage temps réel.</p>
+          </div>
+        </div>
+
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/bon.webp" alt="Bon d'Atelier A5" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 2</span>
+            <h3>Bon d’Atelier Montage A5 &amp; Checklist QC</h3>
+            <p>Impression instantanée format A5 avec schéma visuel OD/OG, consignes verrier et checklist contrôle qualité frontofocomètre.</p>
+          </div>
+        </div>
+
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/atelier.webp" alt="Suivi Atelier Kanban et WhatsApp" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 3</span>
+            <h3>Suivi Atelier 5 Étapes &amp; Alerte WhatsApp</h3>
+            <p>Tableau visuel de la commande verrier jusqu’au retrait, bouton WhatsApp 1 clic « Lunettes prêtes » et verrouillage automatique du reste à payer.</p>
+          </div>
+        </div>
+
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/cnas.webp" alt="Facture Normalisée CNAS A4" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 4</span>
+            <h3>Factures &amp; Devis Normalisés CNAS / CASNOS A4</h3>
+            <p>En-tête bilingue français/arabe de votre magasin, RC / NIF / NIS / AI, régime IFU exonéré TVA et numéro d’assuré social.</p>
+          </div>
+        </div>
+
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/caisse.webp" alt="Vente Comptoir Douchette Code-Barres" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 5</span>
+            <h3>Caisse Rapide Comptoir &amp; Douchette USB</h3>
+            <p>Scan code-barres pour solaires, lentilles et solutions d’entretien, ticket 80mm/A5, suivi des acomptes et clôture de caisse Z.</p>
+          </div>
+        </div>
+
+        <div class="sc-card">
+          <img src="/optique/demo-video/img/stock.webp" alt="Stock Montures et Marges Nettes" loading="lazy" />
+          <div class="sc-body">
+            <span class="sc-tag">Module 6</span>
+            <h3>Stock Montures &amp; Marges Protégées</h3>
+            <p>Inventaire temps réel, alertes stock bas, étiquettes code-barres et calcul de marge nette visible uniquement sur le poste Direction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:4px;">
+    <div class="wrap">
+      <div class="usb-box">
+        <h2 class="sec-title">Ce que vous recevez dans votre colis officiel</h2>
+        <p class="sec-sub" style="margin-bottom:0;">Livraison express 58 wilayas — vous ouvrez et vérifiez votre colis devant le livreur avant de payer.</p>
+
+        <div class="usb-grid">
+          <div class="usb-item">
+            <span class="chk">✓</span>
+            <div>
+              <b>Clé USB officielle ClinixOS Optique v3.6</b>
+              <span>Installation simple en quelques clics sur Windows 10 &amp; Windows 11 (fonctionne 100 % hors-ligne).</span>
+            </div>
+          </div>
+          <div class="usb-item">
+            <span class="chk">✓</span>
+            <div>
+              <b>6 vidéos de formation HD incluses sur la clé</b>
+              <span>Formation pratique complète (7 min 40 + 6 épisodes module par module) pour prendre en main le logiciel dès le 1er jour.</span>
+            </div>
+          </div>
+          <div class="usb-item">
+            <span class="chk">✓</span>
+            <div>
+              <b>Carte d’activation Licence à Vie (0 DA/mois)</b>
+              <span>Synchronisation temps réel en réseau local (2 postes Standard ou 3 postes Multi-Postes selon votre pack).</span>
+            </div>
+          </div>
+          <div class="usb-item">
+            <span class="chk">✓</span>
+            <div>
+              <b>Garantie 15 jours satisfait ou remboursé</b>
+              <span>Essayez ClinixOS Optique tranquillement dans votre magasin sans aucun risque.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ClinixOS Optique v3.6 &bull; Algérie &bull;
+    <a href="/optique/">Page officielle</a> &bull;
+    <a href="/optique/demo/">Démo interactive</a>
+  </footer>
+
+  <script>
+    (function () {
+      const video = document.getElementById('demo-player');
+      const btns = Array.from(document.querySelectorAll('#chapter-list .ch-btn'));
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = parseFloat(btn.dataset.t || '0');
+          video.currentTime = t;
+          video.play().catch(() => {});
+          btns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+      video.addEventListener('timeupdate', () => {
+        const cur = video.currentTime;
+        let activeIdx = 0;
+        btns.forEach((b, idx) => {
+          if (cur >= parseFloat(b.dataset.t || '0') - 0.15) activeIdx = idx;
+        });
+        btns.forEach((b, idx) => b.classList.toggle('active', idx === activeIdx));
+      });
+    })();
+  </script>
+</body>
+</html>
